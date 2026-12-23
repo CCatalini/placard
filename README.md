@@ -2,19 +2,24 @@
 
 App web instalable de guardarropa inteligente. «Ya tenés con qué».
 
-Estamos en el **MVP 1 (placard digital sin IA)**. Por ahora está la base del proyecto y una pantalla provisoria que confirma que el celular llega a Supabase.
+Estamos en el **MVP 1 (placard digital sin IA)**. Ya se puede crear una cuenta, entrar y moverse por las pestañas Placard, Looks, Cerca y Resumen.
 
 ## Estructura
 
 ```text
 apps/mobile        app: Expo SDK 58 + Expo Router, TypeScript estricto
   src/app/         pantallas (cada archivo es una ruta)
+    (auth)/        entrar, crear cuenta y cambiar la contraseña
+    (tabs)/        las cuatro pestañas; solo con la sesión iniciada
+  src/components/  botones, campos y otras piezas de pantalla
+  src/features/    lógica de cada parte de la app (hoy, el login)
   src/lib/         código de apoyo
   public/          página base, ícono y datos para instalar la versión web
 packages/shared    código compartido (hoy, la paleta de marca)
 supabase/
   config.jsonc     configuración del Supabase local
   migrations/      migraciones SQL
+  templates/       mails con el código para entrar
   tests/           pruebas de las tablas y sus permisos
   functions/       Edge Functions
 vercel.json        configuración para publicar la web en Vercel
@@ -41,7 +46,24 @@ Con las dependencias instaladas (`npm install`):
 npm run web
 ```
 
-Se abre en <http://localhost:8081>. No hace falta Expo Go. Para que diga «Supabase conectado», seguí los pasos 2 y 3 de la sección siguiente.
+Se abre en <http://localhost:8081>. No hace falta Expo Go. Para poder entrar, seguí antes los pasos 2 y 3 de [Correrla en tu celular con Expo Go](#correrla-en-tu-celular-con-expo-go).
+
+## Crear una cuenta de prueba
+
+1. Tocá **Crear una cuenta** y completá nombre, mail y contraseña. En tu computadora sirve cualquier mail inventado.
+2. Buscá el código en <http://127.0.0.1:54324>. Ahí llegan los mails de prueba: no salen a internet.
+3. Escribilo en la app. Quedás adentro hasta que toques **Cerrar sesión**, en Resumen.
+
+Los mails traen un código y no un link porque en iPhone el link abre Safari, y Safari no comparte la sesión con la app instalada.
+
+## Antes de abrir el login al público
+
+Esto se configura en el Supabase de la nube, cuando exista:
+
+- **Google:** se activa en los proveedores de **Authentication**, con las credenciales de Google. El botón «Continuar con Google» aparece solo cuando está activado, por ahora únicamente en la versión web.
+- **Dirección de la app:** va en la configuración de URL de **Authentication**. Sin eso, Google no puede volver a la app.
+- **Mails:** el servicio incluido solo escribe a miembros del equipo, hasta 2 por hora, y en el plan gratis no deja cambiar el texto. Para mandar los códigos a otras personas hace falta [conectar un servicio de mails](https://supabase.com/docs/guides/auth/auth-smtp) y pegar los textos de `supabase/templates/`.
+- **Contraseñas:** poné 8 caracteres como mínimo, igual que en `supabase/config.jsonc`.
 
 ## Correrla en tu celular con Expo Go
 
@@ -77,11 +99,11 @@ Todos los comandos van desde la raíz del repositorio.
 
 5. Escaneá el QR: en iPhone con la cámara, en Android desde Expo Go.
 
-**Está bien si** ves «Placard» sobre fondo rosado y el mensaje «Supabase conectado».
+**Está bien si** ves «Placard» sobre fondo rosado y el formulario para entrar.
 
 ## Probar la carga de fotos
 
-Con `npm run web` andando, entrá a <http://localhost:8081/garments/new>. Por ahora prepara la foto pero no la guarda: falta el login. El aviso de foto movida, oscura o con mucha luz se ajusta en `apps/mobile/src/lib/photo/quality.ts`.
+Con `npm run web` andando, entrá a <http://localhost:8081/garments/new>. Hay que entrar con una cuenta. Por ahora prepara la foto pero no la guarda. El aviso de foto movida, oscura o con mucha luz se ajusta en `apps/mobile/src/lib/photo/quality.ts`.
 
 Las fotos van a un espacio privado de Supabase (`garment-photos`). Si ya tenías la base local, sumalo con `npx supabase migration up`, que no borra tus datos.
 
@@ -132,6 +154,6 @@ Para sumar una librería a la app, usá `npx expo install NOMBRE` dentro de `app
 ## Si algo falla
 
 - **«Te falta completar apps/mobile/.env»:** creá el archivo, completá las dos variables y reiniciá con `npm run mobile -- --clear`.
-- **«No llego a Supabase»:** fijate si cambió tu IP, si Docker está abierto y si `npm run db:status` responde. Desde el navegador del celular, `http://TU_IP:54321/auth/v1/health` tiene que contestar algo, aunque sea un error de clave.
+- **«No pudimos conectarnos» al entrar:** fijate si cambió tu IP, si Docker está abierto y si `npm run db:status` responde. Desde el navegador del celular, `http://TU_IP:54321/auth/v1/health` tiene que contestar algo, aunque sea un error de clave.
 - **El QR no carga:** revisá que ambos estén en la misma Wi-Fi y que el firewall de la Mac permita conexiones entrantes a Node. En redes que aíslan los dispositivos (como las de la facu), compartí internet desde el celular y volvé a poner la IP nueva.
 - **Expo Go dice que el proyecto es incompatible:** la versión de las tiendas soporta un solo SDK de Expo. Cuando pase al 59 hay que actualizar el proyecto: `npx expo install expo@^59.0.0 --fix` dentro de `apps/mobile`.

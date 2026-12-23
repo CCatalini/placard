@@ -14,10 +14,16 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@expo-google-fonts/inter": "^0.4.3",
+    "@expo-google-fonts/playfair-display": "^0.4.2",
+    "@expo/vector-icons": "^15.0.2",
     "@placard/shared": "*",
+    "@react-native-async-storage/async-storage": "2.2.0",
     "@supabase/supabase-js": "^2.121.0",
+    "@tanstack/react-query": "^5.108.9",
     "expo": "~58.1.5",
     "expo-constants": "~58.0.16",
+    "expo-font": "~58.0.12",
     "expo-image-picker": "~58.0.10",
     "expo-linking": "~58.0.18",
     "expo-router": "~58.1.2",
