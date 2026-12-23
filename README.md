@@ -14,6 +14,7 @@ packages/shared    código compartido (hoy, la paleta de marca)
 supabase/
   config.jsonc     configuración del Supabase local
   migrations/      migraciones SQL
+  tests/           pruebas de las tablas y sus permisos
   functions/       Edge Functions
 ```
 
@@ -74,6 +75,7 @@ Todos los comandos van desde la raíz del repositorio.
 | `npm run db:start`  | Levanta Supabase local                                 |
 | `npm run db:status` | Muestra las URLs y claves locales                      |
 | `npm run db:reset`  | Borra la base local y vuelve a aplicar las migraciones |
+| `npm run db:test`   | Prueba las tablas y sus permisos en la base local      |
 | `npm run db:stop`   | Apaga Supabase local (conserva los datos)              |
 
 Con Supabase corriendo, el panel para ver la base está en <http://127.0.0.1:54323> y los mails de prueba en <http://127.0.0.1:54324>.
