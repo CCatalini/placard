@@ -137,6 +137,41 @@ export function useSetWorn(garmentId: string) {
   });
 }
 
+/**
+ * Logs a use today of every garment of an outfit. Returns the ones that weren't
+ * logged yet, so undoing it doesn't take away a use logged before.
+ */
+export function useWearOutfit(garmentIds: string[]) {
+  const queryClient = useQueryClient();
+  const refreshUsage = () => queryClient.invalidateQueries({ queryKey: USAGE_KEY });
+  const wear = useMutation({
+    mutationFn: async (day: string) => {
+      const { data, error } = await supabase
+        .from('wear_logs')
+        .upsert(
+          garmentIds.map((garment_id) => ({ garment_id, worn_on: day })),
+          { onConflict: 'garment_id,worn_on', ignoreDuplicates: true },
+        )
+        .select('id')
+        .overrideTypes<{ id: string }[], { merge: false }>();
+      if (error) throw error;
+      return data.map(({ id }) => id);
+    },
+    onSuccess: refreshUsage,
+  });
+  const undo = useMutation({
+    mutationFn: async (logIds: string[]) => {
+      const { error } = await supabase.from('wear_logs').delete().in('id', logIds);
+      if (error) throw error;
+    },
+    onSuccess: async () => {
+      await refreshUsage();
+      wear.reset();
+    },
+  });
+  return { wear, undo };
+}
+
 async function fetchGarments(): Promise<GarmentWithThumb[]> {
   const { data: garments, error } = await supabase
     .from('garments')

@@ -2,7 +2,7 @@
 
 App web instalable de guardarropa inteligente. «Ya tenés con qué».
 
-Estamos en el **MVP 1 (placard digital sin IA)**. Ya se puede crear una cuenta, cargar prendas con foto, buscarlas y filtrarlas, ver las olvidadas, marcar «Lo uso hoy» en la ficha de cada una y ver en Resumen cuánto usás tu ropa.
+Estamos en el **MVP 2a (outfits por reglas)**. Ya se puede crear una cuenta, cargar prendas con foto, buscarlas y filtrarlas, ver las olvidadas, marcar «Lo uso hoy» en la ficha de cada una y ver en Resumen cuánto usás tu ropa. La pestaña Outfits arma conjuntos con tus prendas según la ocasión y el clima, sin IA.
 
 ## Estructura
 
@@ -106,6 +106,12 @@ Todos los comandos van desde la raíz del repositorio.
 Con `npm run web` andando, entrá con tu cuenta y tocá **Sumar prenda** en la pestaña Placard. El aviso de foto movida, oscura o con mucha luz se ajusta en `apps/mobile/src/lib/photo/quality.ts`. El que avisa si no se ve una prenda corre en el propio teléfono; [acá](apps/mobile/public/models/README.md) está de dónde sale.
 
 Las fotos van a un espacio privado de Supabase (`garment-photos`). Si ya tenías la base local, sumalo con `npx supabase migration up`, que no borra tus datos.
+
+## Cómo se arman los outfits
+
+Las reglas están en `apps/mobile/src/features/outfits/rules.ts`. Cada outfit es un vestido, o una prenda de arriba y una de abajo, más calzado, abrigo y accesorio si corresponden. Primero van las prendas menos usadas que sirven para el clima y la ocasión. Las que no tienen temporada o estilo cargados también entran.
+
+En la base, los outfits se llaman `looks`. Se guardan todos los que la app muestra, y `saved` marca los que elegiste: así se mide cuántos se guardan (la meta del MVP 2 es 1 de cada 3).
 
 ## Publicarla en internet
 

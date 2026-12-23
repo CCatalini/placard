@@ -78,6 +78,13 @@ function GarmentPage({ garment }: { garment: Garment }) {
       <Details garment={garment} />
 
       <Button
+        label="Armar un outfit con esta"
+        variant="secondary"
+        onPress={() =>
+          router.dismissTo({ pathname: '/outfits', params: { garmentId: garment.id } })
+        }
+      />
+      <Button
         label="Editar"
         variant="secondary"
         onPress={() => router.push({ pathname: '/garments/[id]/edit', params: { id: garment.id } })}
