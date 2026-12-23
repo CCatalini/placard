@@ -79,6 +79,12 @@ Todos los comandos van desde la raíz del repositorio.
 
 **Está bien si** ves «Placard» sobre fondo rosado y el mensaje «Supabase conectado».
 
+## Probar la carga de fotos
+
+Con `npm run web` andando, entrá a <http://localhost:8081/garments/new>. Por ahora prepara la foto pero no la guarda: falta el login. El aviso de foto movida, oscura o con mucha luz se ajusta en `apps/mobile/src/lib/photo/quality.ts`.
+
+Las fotos van a un espacio privado de Supabase (`garment-photos`). Si ya tenías la base local, sumalo con `npx supabase migration up`, que no borra tus datos.
+
 ## Publicarla en internet
 
 Se publica gratis en Cloudflare Workers. Se configura una sola vez; después, cada cambio que entra a `main` se publica solo.
@@ -101,18 +107,19 @@ Para guardarla en la pantalla de inicio:
 
 ## Comandos
 
-| Comando             | Qué hace                                               |
-| ------------------- | ------------------------------------------------------ |
-| `npm run mobile`    | Arranca la app para Expo Go                            |
-| `npm run web`       | Abre la app en el navegador                            |
-| `npm run build:web` | Genera la web para publicar, en `apps/mobile/dist`     |
-| `npm run check`     | Revisa formato, ESLint y tipos. Correlo antes de subir |
-| `npm run format`    | Corrige el formato con Prettier                        |
-| `npm run db:start`  | Levanta Supabase local                                 |
-| `npm run db:status` | Muestra las URLs y claves locales                      |
-| `npm run db:reset`  | Borra la base local y vuelve a aplicar las migraciones |
-| `npm run db:test`   | Prueba las tablas y sus permisos en la base local      |
-| `npm run db:stop`   | Apaga Supabase local (conserva los datos)              |
+| Comando             | Qué hace                                                        |
+| ------------------- | --------------------------------------------------------------- |
+| `npm run mobile`    | Arranca la app para Expo Go                                     |
+| `npm run web`       | Abre la app en el navegador                                     |
+| `npm run build:web` | Genera la web para publicar, en `apps/mobile/dist`              |
+| `npm run check`     | Revisa formato, ESLint, tipos y pruebas. Correlo antes de subir |
+| `npm run test`      | Corre las pruebas de la app                                     |
+| `npm run format`    | Corrige el formato con Prettier                                 |
+| `npm run db:start`  | Levanta Supabase local                                          |
+| `npm run db:status` | Muestra las URLs y claves locales                               |
+| `npm run db:reset`  | Borra la base local y vuelve a aplicar las migraciones          |
+| `npm run db:test`   | Prueba las tablas y sus permisos en la base local               |
+| `npm run db:stop`   | Apaga Supabase local (conserva los datos)                       |
 
 Con Supabase corriendo, el panel para ver la base está en <http://127.0.0.1:54323> y los mails de prueba en <http://127.0.0.1:54324>.
 

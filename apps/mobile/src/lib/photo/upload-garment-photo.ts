@@ -1,0 +1,35 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+
+import type { ProcessedPhoto } from './types';
+
+const BUCKET = 'garment-photos';
+
+/** Column values for the garments table. */
+export type GarmentPhotoPaths = { photo_path: string; thumb_path: string };
+
+/**
+ * Uploads both versions to the user's private folder. Every photo gets its own
+ * folder, so replacing one never shows the old version from a cache.
+ */
+export async function uploadGarmentPhoto(
+  supabase: SupabaseClient,
+  userId: string,
+  { photo, thumb }: Pick<ProcessedPhoto, 'photo' | 'thumb'>,
+): Promise<GarmentPhotoPaths> {
+  const folder = `${userId}/${crypto.randomUUID()}`;
+  const paths = { photo_path: `${folder}/photo.jpg`, thumb_path: `${folder}/thumb.jpg` };
+  const bucket = supabase.storage.from(BUCKET);
+  const options = { contentType: 'image/jpeg', cacheControl: '31536000' };
+
+  const results = await Promise.all([
+    bucket.upload(paths.photo_path, photo, options),
+    bucket.upload(paths.thumb_path, thumb, options),
+  ]);
+  const failed = results.find((result) => result.error);
+  if (failed?.error) {
+    // Best effort: don't leave half a photo using up space.
+    await bucket.remove(Object.values(paths));
+    throw failed.error;
+  }
+  return paths;
+}
