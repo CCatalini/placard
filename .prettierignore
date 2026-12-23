@@ -1,0 +1,5 @@
+package-lock.json
+dist/
+.expo/
+supabase/config.jsonc
+supabase/README.md

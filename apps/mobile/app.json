@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Placard",
+    "slug": "placard",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "placard",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FBEEF0",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "bundleIdentifier": "ar.placard.app",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "ar.placard.app"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FBEEF0"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
