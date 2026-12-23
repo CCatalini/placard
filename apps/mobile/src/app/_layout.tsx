@@ -47,6 +47,8 @@ function RootNavigator() {
       <Stack.Protected guard={session !== null}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="garments/new" />
+        <Stack.Screen name="garments/[id]/index" />
+        <Stack.Screen name="garments/[id]/edit" />
       </Stack.Protected>
       <Stack.Protected guard={session === null}>
         <Stack.Screen name="(auth)" />

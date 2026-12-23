@@ -5,6 +5,7 @@ import { removeGarmentPhoto, uploadGarmentPhoto } from '@/lib/photo/upload-garme
 import { supabase } from '@/lib/supabase';
 
 import type { Category, Formality, Season } from './options';
+import type { Usage } from './usage';
 
 export type GarmentDetails = {
   name: string;
@@ -15,18 +16,62 @@ export type GarmentDetails = {
   formality: Formality;
 };
 
-export type GarmentSummary = { id: string; name: string; thumbUrl: string | null };
+type GarmentRow = GarmentDetails & {
+  id: string;
+  photo_path: string | null;
+  thumb_path: string | null;
+};
+
+type GarmentWithThumb = GarmentRow & { thumbUrl: string | null };
+
+export type Garment = GarmentWithThumb & Usage;
 
 const GARMENTS_KEY = ['garments'];
-const THUMB_URL_SECONDS = 60 * 60;
+// Apart from the garments, so logging a use doesn't download the photos again.
+const USAGE_KEY = ['garment-usage'];
+const PHOTO_URL_SECONDS = 60 * 60;
+// Every fetch signs new URLs, which downloads the photos again. Half the life
+// of a URL keeps them cached and always renewed in time.
+const PHOTO_STALE_TIME = (PHOTO_URL_SECONDS / 2) * 1000;
 
+/** Every active garment with its usage, newest first. */
 export function useGarments() {
-  return useQuery({
+  const garments = useQuery({
     queryKey: GARMENTS_KEY,
     queryFn: fetchGarments,
-    // Every fetch signs new URLs, which downloads the thumbnails again. Half
-    // the life of a URL keeps them cached and always renewed in time.
-    staleTime: (THUMB_URL_SECONDS / 2) * 1000,
+    staleTime: PHOTO_STALE_TIME,
+  });
+  const usage = useQuery({ queryKey: USAGE_KEY, queryFn: fetchUsage });
+
+  const data: Garment[] | undefined =
+    garments.data &&
+    usage.data &&
+    garments.data.map((garment) => ({
+      ...garment,
+      ...(usage.data[garment.id] ?? { wearCount: 0, lastWornOn: null }),
+    }));
+
+  return {
+    data,
+    // With data on screen, a failed refresh is not worth an error.
+    isError: !data && (garments.isError || usage.isError),
+    refetch: () => Promise.all([garments.refetch(), usage.refetch()]),
+  };
+}
+
+/** URL of the large photo, for the garment page. */
+export function useGarmentPhoto(path: string | null) {
+  return useQuery({
+    queryKey: ['garment-photo', path],
+    queryFn: async () => {
+      const { data, error } = await supabase.storage
+        .from('garment-photos')
+        .createSignedUrl(path!, PHOTO_URL_SECONDS);
+      if (error) throw error;
+      return data.signedUrl;
+    },
+    enabled: path !== null,
+    staleTime: PHOTO_STALE_TIME,
   });
 }
 
@@ -39,13 +84,60 @@ export function useCreateGarment(userId: string) {
   });
 }
 
-async function fetchGarments(): Promise<GarmentSummary[]> {
+export function useUpdateGarment(id: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (details: GarmentDetails) => {
+      // single() fails if the garment no longer exists, instead of saving nothing.
+      const { error } = await supabase
+        .from('garments')
+        .update(details)
+        .eq('id', id)
+        .select('id')
+        .single();
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: GARMENTS_KEY }),
+  });
+}
+
+export function useDeleteGarment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: deleteGarment,
+    onSuccess: (_data, { id }) => {
+      queryClient.setQueryData<GarmentWithThumb[]>(GARMENTS_KEY, (garments) =>
+        garments?.filter((garment) => garment.id !== id),
+      );
+    },
+  });
+}
+
+/** Adds or removes the use of a day. There is at most one per garment and day. */
+export function useSetWorn(garmentId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ day, isWorn }: { day: string; isWorn: boolean }) => {
+      const logs = supabase.from('wear_logs');
+      const { error } = isWorn
+        ? await logs.upsert(
+            { garment_id: garmentId, worn_on: day },
+            { onConflict: 'garment_id,worn_on', ignoreDuplicates: true },
+          )
+        : await logs.delete().eq('garment_id', garmentId).eq('worn_on', day);
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: USAGE_KEY }),
+  });
+}
+
+async function fetchGarments(): Promise<GarmentWithThumb[]> {
   const { data: garments, error } = await supabase
     .from('garments')
-    .select('id, name, thumb_path')
+    .select('id, name, category, color_name, color_hex, seasons, formality, photo_path, thumb_path')
     .eq('status', 'active')
     .order('created_at', { ascending: false })
-    .overrideTypes<{ id: string; name: string; thumb_path: string | null }[], { merge: false }>();
+    .overrideTypes<GarmentRow[], { merge: false }>();
   if (error) throw error;
 
   const paths = garments.flatMap(({ thumb_path }) => thumb_path ?? []);
@@ -53,15 +145,31 @@ async function fetchGarments(): Promise<GarmentSummary[]> {
   if (paths.length > 0) {
     const signed = await supabase.storage
       .from('garment-photos')
-      .createSignedUrls(paths, THUMB_URL_SECONDS);
+      .createSignedUrls(paths, PHOTO_URL_SECONDS);
     if (signed.error) throw signed.error;
     for (const { path, signedUrl } of signed.data) if (signedUrl) urls.set(path, signedUrl);
   }
-  return garments.map(({ id, name, thumb_path }) => ({
-    id,
-    name,
-    thumbUrl: urls.get(thumb_path) ?? null,
+  return garments.map((garment) => ({
+    ...garment,
+    thumbUrl: urls.get(garment.thumb_path) ?? null,
   }));
+}
+
+async function fetchUsage(): Promise<Record<string, Usage>> {
+  const { data, error } = await supabase
+    .from('garment_usage')
+    .select('garment_id, wear_count, last_worn_on')
+    .overrideTypes<
+      { garment_id: string; wear_count: number; last_worn_on: string | null }[],
+      { merge: false }
+    >();
+  if (error) throw error;
+  return Object.fromEntries(
+    data.map(({ garment_id, wear_count, last_worn_on }) => [
+      garment_id,
+      { wearCount: wear_count, lastWornOn: last_worn_on },
+    ]),
+  );
 }
 
 async function createGarment(
@@ -75,4 +183,16 @@ async function createGarment(
     await removeGarmentPhoto(supabase, paths);
     throw error;
   }
+}
+
+async function deleteGarment({
+  id,
+  photo_path,
+  thumb_path,
+}: Pick<GarmentRow, 'id' | 'photo_path' | 'thumb_path'>): Promise<void> {
+  // The database deletes its wear logs too.
+  const { error } = await supabase.from('garments').delete().eq('id', id);
+  if (error) throw error;
+  // After the row: if this fails, a stray file is better than a garment without photo.
+  if (photo_path && thumb_path) await removeGarmentPhoto(supabase, { photo_path, thumb_path });
 }

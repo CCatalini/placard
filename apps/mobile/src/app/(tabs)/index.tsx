@@ -1,39 +1,64 @@
 import { router } from 'expo-router';
-import { ActivityIndicator } from 'react-native';
+import { useState } from 'react';
 
 import { Button } from '@/components/button';
 import { EmptyState } from '@/components/empty-state';
-import { FormMessage } from '@/components/form-message';
 import { TabScreen } from '@/components/tab-screen';
+import { filterGarments, NO_FILTERS } from '@/features/garments/filters';
+import { GarmentFilterBar } from '@/features/garments/garment-filter-bar';
 import { GarmentGrid } from '@/features/garments/garment-grid';
-import { useGarments } from '@/features/garments/garments';
-import { colors } from '@/lib/theme';
+import { GarmentLoader } from '@/features/garments/garment-loader';
+import type { Garment } from '@/features/garments/garments';
+import { isForgotten } from '@/features/garments/usage';
+import { useToday } from '@/lib/use-today';
 
 export default function WardrobeScreen() {
-  const { data: garments, isPending, isError, refetch } = useGarments();
-
   return (
     <TabScreen title="Tu placard">
-      {isPending && <ActivityIndicator color={colors.cherry} />}
-      {isError && (
-        <>
-          <FormMessage text="No pude traer tus prendas. Fijate la conexión y probá de nuevo." />
-          <Button label="Reintentar" variant="secondary" onPress={() => refetch()} />
-        </>
-      )}
-      {garments && (
-        <>
-          {garments.length === 0 && (
-            <EmptyState
-              icon="shirt-outline"
-              title="Todavía está vacío"
-              text="Sacale una foto a tu primera prenda y empezá a armarlo."
-            />
-          )}
-          <Button label="Sumar prenda" onPress={() => router.push('/garments/new')} />
-          {garments.length > 0 && <GarmentGrid garments={garments} />}
-        </>
-      )}
+      <GarmentLoader select={(garments) => garments}>
+        {(garments) => <Wardrobe garments={garments} />}
+      </GarmentLoader>
     </TabScreen>
+  );
+}
+
+function Wardrobe({ garments }: { garments: Garment[] }) {
+  const today = useToday();
+  const [filters, setFilters] = useState(NO_FILTERS);
+  const addButton = <Button label="Sumar prenda" onPress={() => router.push('/garments/new')} />;
+
+  if (garments.length === 0) {
+    return (
+      <>
+        <EmptyState
+          icon="shirt-outline"
+          title="Todavía está vacío"
+          text="Sacale una foto a tu primera prenda y empezá a armarlo."
+        />
+        {addButton}
+      </>
+    );
+  }
+
+  const visible = filterGarments(garments, filters, today);
+  const forgottenCount = garments.filter((garment) => isForgotten(garment, today)).length;
+
+  return (
+    <>
+      {addButton}
+      <GarmentFilterBar filters={filters} onChange={setFilters} forgottenCount={forgottenCount} />
+      {visible.length > 0 ? (
+        <GarmentGrid garments={visible} today={today} />
+      ) : (
+        <>
+          <EmptyState
+            icon="search-outline"
+            title="No hay ninguna así"
+            text="Ninguna de tus prendas coincide con lo que elegiste."
+          />
+          <Button label="Ver todas" variant="secondary" onPress={() => setFilters(NO_FILTERS)} />
+        </>
+      )}
+    </>
   );
 }

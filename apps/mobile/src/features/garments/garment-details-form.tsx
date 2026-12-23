@@ -18,18 +18,27 @@ import {
 } from './options';
 
 type Props = {
+  /** Starting values, to edit a garment that already exists. */
+  initialDetails?: GarmentDetails;
+  submitLabel?: string;
   onSubmit: (details: GarmentDetails) => void;
   isSaving: boolean;
   /** Error from the last attempt to save. */
   error: string | null;
 };
 
-export function GarmentDetailsForm({ onSubmit, isSaving, error }: Props) {
-  const [name, setName] = useState('');
-  const [category, setCategory] = useState<Category | null>(null);
-  const [colorName, setColorName] = useState<string | null>(null);
-  const [seasons, setSeasons] = useState<Season[]>([]);
-  const [formality, setFormality] = useState<Formality | null>(null);
+export function GarmentDetailsForm({
+  initialDetails,
+  submitLabel = 'Guardar prenda',
+  onSubmit,
+  isSaving,
+  error,
+}: Props) {
+  const [name, setName] = useState(initialDetails?.name ?? '');
+  const [category, setCategory] = useState<Category | null>(initialDetails?.category ?? null);
+  const [colorName, setColorName] = useState<string | null>(initialDetails?.color_name ?? null);
+  const [seasons, setSeasons] = useState<Season[]>(initialDetails?.seasons ?? []);
+  const [formality, setFormality] = useState<Formality | null>(initialDetails?.formality ?? null);
   const [invalid, setInvalid] = useState<string | null>(null);
 
   const toggleSeason = (season: Season) =>
@@ -89,7 +98,7 @@ export function GarmentDetailsForm({ onSubmit, isSaving, error }: Props) {
         onToggle={setFormality}
       />
       <FormMessage text={invalid ?? error} />
-      <Button label="Guardar prenda" isLoading={isSaving} onPress={submit} />
+      <Button label={submitLabel} isLoading={isSaving} onPress={submit} />
     </View>
   );
 }

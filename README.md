@@ -2,7 +2,7 @@
 
 App web instalable de guardarropa inteligente. «Ya tenés con qué».
 
-Estamos en el **MVP 1 (placard digital sin IA)**. Ya se puede crear una cuenta, entrar y moverse por las pestañas Placard, Looks, Cerca y Resumen.
+Estamos en el **MVP 1 (placard digital sin IA)**. Ya se puede crear una cuenta, cargar prendas con foto, buscarlas y filtrarlas, ver las olvidadas y marcar «Lo uso hoy» en la ficha de cada una.
 
 ## Estructura
 
