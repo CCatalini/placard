@@ -11,7 +11,7 @@ import {
 import { AppState, Platform } from 'react-native';
 
 import { queryClient } from '@/lib/query-client';
-import { supabase } from '@/lib/supabase';
+import { readSavedSession, supabase } from '@/lib/supabase';
 
 type SessionContextValue = {
   /** null when signed out. */
@@ -28,16 +28,46 @@ export function SessionProvider({ children }: PropsWithChildren) {
   const userIdRef = useRef<string | null>(null);
 
   useEffect(() => {
-    // Fires once with the saved session, then on every sign-in, refresh and sign-out.
-    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    let isActive = true;
+    // Once supabase-js has spoken, what was read from storage is old news.
+    let hasSettled = false;
+
+    const apply = (nextSession: Session | null) => {
       const nextUserId = nextSession?.user.id ?? null;
       // Never show one user's cached data to another.
       if (userIdRef.current !== nextUserId) queryClient.clear();
       userIdRef.current = nextUserId;
       setSession(nextSession);
       setIsLoading(false);
+    };
+
+    // Opens the app right away with the saved session. Requests wait on their
+    // own until supabase-js renews it.
+    void readSavedSession().then((saved) => {
+      if (isActive && !hasSettled && saved) apply(saved);
     });
-    return () => data.subscription.unsubscribe();
+
+    // Fires once at startup, then on every sign-in, refresh and sign-out.
+    const { data } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (event !== 'INITIAL_SESSION' || nextSession) {
+        hasSettled = true;
+        apply(nextSession);
+        // Loads what failed while the session couldn't be renewed.
+        if (event === 'TOKEN_REFRESHED') {
+          void queryClient.refetchQueries({ predicate: (query) => query.state.status === 'error' });
+        }
+        return;
+      }
+      // No session at startup can also mean that it couldn't be renewed. Only a
+      // real sign-out, or a session the server rejects, empties the storage.
+      void readSavedSession().then((saved) => {
+        if (isActive && !hasSettled) apply(saved);
+      });
+    });
+    return () => {
+      isActive = false;
+      data.subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {

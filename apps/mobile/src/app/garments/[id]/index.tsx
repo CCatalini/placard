@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { FormMessage } from '@/components/form-message';
@@ -36,13 +36,15 @@ export default function GarmentScreen() {
 
 function GarmentPage({ garment }: { garment: Garment }) {
   const today = useToday();
+  const { height } = useWindowDimensions();
   const { data: photoUrl } = useGarmentPhoto(garment.photo_path);
   const setWorn = useSetWorn(garment.id);
   const isWornToday = garment.lastWornOn === today;
 
   return (
     <>
-      <View style={styles.photo}>
+      {/* Leaves the usage button in view on short phones. */}
+      <View style={[styles.photo, { maxWidth: Math.max(160, height * 0.45 * FRAME_ASPECT_RATIO) }]}>
         {/* The thumbnail is already downloaded: it shows until the large photo arrives. */}
         {[garment.thumbUrl, photoUrl].map(
           (uri, index) =>
@@ -147,7 +149,6 @@ function DeleteGarment({ garment }: { garment: Garment }) {
 const styles = StyleSheet.create({
   photo: {
     width: '100%',
-    maxWidth: 300,
     alignSelf: 'center',
     aspectRatio: FRAME_ASPECT_RATIO,
     borderRadius: 20,
