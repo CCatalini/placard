@@ -17,7 +17,7 @@ supabase/
   migrations/      migraciones SQL
   tests/           pruebas de las tablas y sus permisos
   functions/       Edge Functions
-wrangler.jsonc     configuración para publicar la web en Cloudflare
+vercel.json        configuración para publicar la web en Vercel
 ```
 
 La versión web sale primero. El mismo código sirve después para App Store y Google Play.
@@ -87,18 +87,16 @@ Las fotos van a un espacio privado de Supabase (`garment-photos`). Si ya tenías
 
 ## Publicarla en internet
 
-Se publica gratis en Cloudflare Workers. Se configura una sola vez; después, cada cambio que entra a `main` se publica solo.
+Se publica en Vercel. Se configura una sola vez; después, cada cambio que entra a `main` se publica solo.
 
-1. Creá una cuenta gratis en <https://dash.cloudflare.com/sign-up>.
-2. Entrá a **Workers & Pages**, **Create application**, elegí **GitHub** y después el repositorio `placard`.
-3. Completá:
-   - Nombre del proyecto: `placard` (tiene que ser igual al `name` de `wrangler.jsonc`).
-   - Build command: `npm run build:web`
-   - Deploy command: `npx wrangler deploy` (viene puesto).
-   - Root directory: dejalo como está (la raíz del repositorio).
-4. Tocá **Save and Deploy**. La dirección queda como `https://placard.TU-CUENTA.workers.dev`.
+1. Entrá a <https://vercel.com/new> con tu cuenta de GitHub.
+2. Buscá el repositorio `placard` y tocá **Import**. Si no aparece, dale permiso a Vercel sobre ese repositorio.
+3. Dejá **Root Directory** en la raíz del repositorio (`./`). El resto sale de `vercel.json`.
+4. Tocá **Deploy**. Al terminar te muestra la dirección, que termina en `.vercel.app`.
 
-Hasta que haya un Supabase en la nube, la versión publicada muestra «Muy pronto». La web publicada no puede usar el Supabase de tu computadora. Cuando exista, cargá `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` en **Settings > Build > Build variables and secrets** y volvé a publicar.
+El plan gratis (Hobby) es solo para uso personal o no comercial. Antes de que Placard cobre algo hay que pasar al plan Pro (US$ 20 por mes) o mudarse a otro hosting.
+
+Hasta que haya un Supabase en la nube, la versión publicada muestra «Muy pronto». La web publicada no puede usar el Supabase de tu computadora. Cuando exista, cargá `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` en **Settings > Environment Variables** del proyecto y volvé a publicar.
 
 Para guardarla en la pantalla de inicio:
 
