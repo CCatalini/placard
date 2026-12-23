@@ -5,15 +5,17 @@ import { removeGarmentPhoto, uploadGarmentPhoto } from '@/lib/photo/upload-garme
 import { supabase } from '@/lib/supabase';
 
 import type { Category, Formality, Season } from './options';
+import { getGarmentTitle } from './title';
 import type { Usage } from './usage';
 
 export type GarmentDetails = {
-  name: string;
+  /** null when the user left it blank, like the seasons and the formality. */
+  name: string | null;
   category: Category;
   color_name: string | null;
   color_hex: string | null;
-  seasons: Season[];
-  formality: Formality;
+  seasons: Season[] | null;
+  formality: Formality | null;
 };
 
 type GarmentRow = GarmentDetails & {
@@ -22,7 +24,11 @@ type GarmentRow = GarmentDetails & {
   thumb_path: string | null;
 };
 
-type GarmentWithThumb = GarmentRow & { thumbUrl: string | null };
+type GarmentWithThumb = GarmentRow & {
+  /** What the app shows: the name, or a description of the garment without one. */
+  title: string;
+  thumbUrl: string | null;
+};
 
 export type Garment = GarmentWithThumb & Usage;
 
@@ -151,6 +157,7 @@ async function fetchGarments(): Promise<GarmentWithThumb[]> {
   }
   return garments.map((garment) => ({
     ...garment,
+    title: getGarmentTitle(garment),
     thumbUrl: urls.get(garment.thumb_path) ?? null,
   }));
 }

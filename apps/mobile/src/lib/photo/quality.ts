@@ -1,5 +1,7 @@
 export type QualityIssue = 'blurry' | 'dark' | 'overexposed';
 
+export type PhotoIssue = QualityIssue | 'not-a-garment';
+
 /** RGBA pixels, as returned by a canvas. */
 export type Pixels = { data: ArrayLike<number>; width: number; height: number };
 

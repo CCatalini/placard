@@ -4,21 +4,21 @@ import { filterGarments, NO_FILTERS } from './filters';
 
 const today = '2026-12-23';
 const trousers = {
-  name: 'Pantalón de lino',
+  title: 'Pantalón de lino',
   category: 'bottom',
   color_name: 'Beige',
   wearCount: 1,
   lastWornOn: '2026-12-20',
 } as const;
 const jeans = {
-  name: 'Jean recto',
+  title: 'Jean recto',
   category: 'bottom',
   color_name: 'Azul',
   wearCount: 0,
   lastWornOn: null,
 } as const;
 const shirt = {
-  name: 'Camisa',
+  title: 'Camisa',
   category: 'top',
   color_name: null,
   wearCount: 3,

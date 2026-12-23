@@ -9,13 +9,13 @@ import type { Garment } from './garments';
 export function GarmentGrid({ garments, today }: { garments: Garment[]; today: string }) {
   return (
     <View role="list" style={styles.grid}>
-      {garments.map(({ id, name, thumbUrl, lastWornOn }) => {
+      {garments.map(({ id, title, thumbUrl, lastWornOn }) => {
         const isWornToday = lastWornOn === today;
         return (
           <View key={id} role="listitem" style={styles.item}>
             <Pressable
               role="link"
-              aria-label={isWornToday ? `${name}, la usás hoy` : name}
+              aria-label={isWornToday ? `${title}, la usás hoy` : title}
               onPress={() => router.push({ pathname: '/garments/[id]', params: { id } })}
               style={({ pressed }) => [styles.card, pressed && styles.pressed]}
             >
@@ -26,7 +26,7 @@ export function GarmentGrid({ garments, today }: { garments: Garment[]; today: s
               )}
               {isWornToday && <Text style={styles.badge}>Hoy</Text>}
               <Text numberOfLines={1} style={styles.name}>
-                {name}
+                {title}
               </Text>
             </Pressable>
           </View>

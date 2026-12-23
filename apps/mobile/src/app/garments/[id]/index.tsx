@@ -50,14 +50,14 @@ function GarmentPage({ garment }: { garment: Garment }) {
               <Image
                 key={index}
                 source={{ uri }}
-                alt={index === 0 ? garment.name : ''}
+                alt={index === 0 ? garment.title : ''}
                 style={StyleSheet.absoluteFill}
               />
             ),
         )}
       </View>
       <Text role="heading" aria-level={1} style={styles.title}>
-        {garment.name}
+        {garment.title}
       </Text>
       <Text role="status" style={styles.text}>
         {describeUsage(garment, today)}
@@ -91,7 +91,7 @@ function Details({ garment }: { garment: Garment }) {
     ['Color', garment.color_name],
     [
       'Temporada',
-      SEASONS.filter(({ value }) => garment.seasons.includes(value))
+      SEASONS.filter(({ value }) => garment.seasons?.includes(value))
         .map(({ label }) => label)
         .join(', '),
     ],

@@ -115,7 +115,7 @@ function ForgottenList({ garments, today }: { garments: Garment[]; today: string
               )}
               <View style={styles.garmentText}>
                 <Text numberOfLines={1} style={styles.strong}>
-                  {garment.name}
+                  {garment.title}
                 </Text>
                 <Text style={styles.hint}>{describeUsage(garment, today)}</Text>
               </View>

@@ -1,11 +1,18 @@
 import type { CropRect } from './crop';
-import { findQualityIssues } from './quality';
+import { loadGarmentCheck, looksLikeGarment } from './garment-check.web';
+import { findQualityIssues, type PhotoIssue } from './quality';
 import type { ProcessedPhoto } from './types';
 
 const PHOTO_SIZE = { width: 768, height: 1024 };
 const THUMB_SIZE = { width: 300, height: 400 };
 const PHOTO_QUALITY = 0.85;
 const THUMB_QUALITY = 0.8;
+
+/** Starts downloading what processPhoto needs, while the user picks the photo. */
+export function preloadPhotoChecks(): void {
+  // If it fails, processPhoto tries again.
+  loadGarmentCheck().catch(() => {});
+}
 
 /**
  * Crops and shrinks the photo on the phone, before uploading anything.
@@ -20,9 +27,9 @@ export async function processPhoto(uri: string, crop: CropRect): Promise<Process
   // the limit of Safari on iPhone.
   const photo = draw(image, crop, PHOTO_SIZE);
   const thumb = draw(photo.canvas, { x: 0, y: 0, ...PHOTO_SIZE }, THUMB_SIZE);
-  const issues = findQualityIssues(
-    thumb.context.getImageData(0, 0, THUMB_SIZE.width, THUMB_SIZE.height),
-  );
+  const pixels = thumb.context.getImageData(0, 0, THUMB_SIZE.width, THUMB_SIZE.height);
+  const issues: PhotoIssue[] = findQualityIssues(pixels);
+  if (!(await looksLikeGarment(pixels))) issues.unshift('not-a-garment');
 
   return {
     photo: await toJpeg(photo.canvas, PHOTO_QUALITY),

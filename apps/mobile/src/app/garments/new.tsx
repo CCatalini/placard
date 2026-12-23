@@ -25,8 +25,8 @@ import {
   INITIAL_FRAMING,
   type Size,
 } from '@/lib/photo/crop';
-import { processPhoto } from '@/lib/photo/process-photo';
-import type { QualityIssue } from '@/lib/photo/quality';
+import { preloadPhotoChecks, processPhoto } from '@/lib/photo/process-photo';
+import type { PhotoIssue } from '@/lib/photo/quality';
 import type { ProcessedPhoto } from '@/lib/photo/types';
 import { colors, fonts } from '@/lib/theme';
 
@@ -36,7 +36,9 @@ const TIPS = [
   'Sobre un fondo liso, que se vea entera.',
 ];
 
-const ISSUE_MESSAGES: Record<QualityIssue, string> = {
+const ISSUE_MESSAGES: Record<PhotoIssue, string> = {
+  'not-a-garment':
+    'No veo una prenda en la foto. Fijate que se vea entera y que no haya otras cosas.',
   blurry: 'Salió un poco movida o fuera de foco. Apoyá bien el celu y probá de nuevo.',
   dark: 'Quedó oscura. Acercate a una ventana o prendé la luz.',
   overexposed: 'Tiene demasiada luz y se pierden los detalles. Probá sin sol directo.',
@@ -65,11 +67,13 @@ export default function NewGarmentScreen() {
   useObjectUrlCleanup(sourceUri);
   useObjectUrlCleanup(previewUri);
 
+  useEffect(preloadPhotoChecks, []);
+
   const isBusy = isProcessing || createGarment.isPending;
 
   // Leaves room for the title and the buttons on small phones.
   const frameWidth = Math.round(
-    Math.min(window.width - 48, 360, Math.max(180, (window.height - 340) * FRAME_ASPECT_RATIO)),
+    Math.min(window.width - 48, 360, Math.max(160, (window.height - 400) * FRAME_ASPECT_RATIO)),
   );
   const frame = { width: frameWidth, height: Math.round(frameWidth / FRAME_ASPECT_RATIO) };
 
@@ -122,7 +126,12 @@ export default function NewGarmentScreen() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      {/* The key takes every step back to the top. */}
+      <ScrollView
+        key={step.name}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+      >
         {step.name === 'guide' && (
           <>
             <Text style={styles.title}>Sumá una prenda</Text>

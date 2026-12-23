@@ -103,7 +103,7 @@ Todos los comandos van desde la raíz del repositorio.
 
 ## Probar la carga de fotos
 
-Con `npm run web` andando, entrá con tu cuenta y tocá **Sumar prenda** en la pestaña Placard. El aviso de foto movida, oscura o con mucha luz se ajusta en `apps/mobile/src/lib/photo/quality.ts`.
+Con `npm run web` andando, entrá con tu cuenta y tocá **Sumar prenda** en la pestaña Placard. El aviso de foto movida, oscura o con mucha luz se ajusta en `apps/mobile/src/lib/photo/quality.ts`. El que avisa si no se ve una prenda corre en el propio teléfono; [acá](apps/mobile/public/models/README.md) está de dónde sale.
 
 Las fotos van a un espacio privado de Supabase (`garment-photos`). Si ya tenías la base local, sumalo con `npx supabase migration up`, que no borra tus datos.
 

@@ -10,9 +10,9 @@ export type GarmentFilters = {
 
 export const NO_FILTERS: GarmentFilters = { search: '', category: null, onlyForgotten: false };
 
-type Filterable = Usage & { name: string; category: Category; color_name: string | null };
+type Filterable = Usage & { title: string; category: Category; color_name: string | null };
 
-/** Every active filter must match. The search looks in the name and the color. */
+/** Every active filter must match. The search looks in the title and the color. */
 export function filterGarments<T extends Filterable>(
   garments: T[],
   { search, category, onlyForgotten }: GarmentFilters,
@@ -22,7 +22,7 @@ export function filterGarments<T extends Filterable>(
   return garments.filter((garment) => {
     if (category && garment.category !== category) return false;
     if (onlyForgotten && !isForgotten(garment, today)) return false;
-    const text = normalize(`${garment.name} ${garment.color_name ?? ''}`);
+    const text = normalize(`${garment.title} ${garment.color_name ?? ''}`);
     return words.every((word) => text.includes(word));
   });
 }

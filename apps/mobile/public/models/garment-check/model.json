@@ -1,0 +1,4339 @@
+{
+  "modelTopology": {
+    "node": [
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "160" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "160" }, { "size": "960" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "960" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_15/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "960" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "960" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "960" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "960" }, { "size": "160" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "160" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "160" }, { "size": "960" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "960" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_14/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "960" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "960" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "960" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "960" }, { "size": "160" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "96" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "96" }, { "size": "576" }]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "576" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_12/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "576" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "576" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "576" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "576" }, { "size": "96" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "96" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "96" }, { "size": "576" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "576" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_11/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "576" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "576" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "576" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "576" }, { "size": "96" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "64" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "64" }, { "size": "384" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "384" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_9/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "384" }, { "size": "1" }]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "384" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "384" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "384" }, { "size": "64" }]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "64" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "64" }, { "size": "384" }]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "384" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_8/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "384" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "384" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "384" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "384" }, { "size": "64" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "64" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "64" }, { "size": "384" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "384" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_7/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "384" }, { "size": "1" }]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "384" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "384" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "384" }, { "size": "64" }]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "32" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "32" }, { "size": "192" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "192" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_5/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "192" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "192" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "192" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "192" }, { "size": "32" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "32" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "32" }, { "size": "192" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "192" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_4/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "192" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "192" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "192" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "192" }, { "size": "32" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "24" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "24" }, { "size": "144" }]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "144" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_2/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "144" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "144" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "144" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "144" }, { "size": "24" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "images",
+        "op": "Placeholder",
+        "attr": {
+          "shape": {
+            "shape": {
+              "dim": [{ "size": "-1" }, { "size": "224" }, { "size": "224" }, { "size": "3" }]
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/hub_input/Mul/y",
+        "op": "Const",
+        "attr": {
+          "value": { "tensor": { "dtype": "DT_FLOAT", "tensorShape": {} } },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/hub_input/Sub/y",
+        "op": "Const",
+        "attr": {
+          "value": { "tensor": { "dtype": "DT_FLOAT", "tensorShape": {} } },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Conv/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "3" }, { "size": "32" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Conv/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "32" }] } }
+          }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "32" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "32" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "32" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "32" }, { "size": "16" }]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "16" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "16" }, { "size": "96" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "96" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_1/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "96" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "96" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "96" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "96" }, { "size": "24" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "24" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "24" }, { "size": "144" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "144" }] } }
+          }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_3/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "144" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "144" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "144" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "144" }, { "size": "32" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "32" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "32" }, { "size": "192" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "192" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_6/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "192" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "192" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "192" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "192" }, { "size": "64" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "64" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "64" }, { "size": "384" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "384" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_10/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "384" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "384" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "384" }] } }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "384" }, { "size": "96" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "96" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "96" }, { "size": "576" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "576" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_13/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "576" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "576" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "576" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "576" }, { "size": "160" }]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "160" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/expand/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "160" }, { "size": "960" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/expand/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "960" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/expanded_conv_16/depthwise/depthwise_weights",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "3" }, { "size": "3" }, { "size": "960" }, { "size": "1" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "960" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "960" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/project/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "960" }, { "size": "320" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/project/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "320" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Conv_1/Conv2D/merged_input",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "320" }, { "size": "1280" }]
+              }
+            }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Conv_1/BatchNorm/FusedBatchNorm/Offset",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "1280" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/Logits/Conv2d_1c_1x1/weights",
+        "op": "Const",
+        "attr": {
+          "dtype": { "type": "DT_FLOAT" },
+          "value": {
+            "tensor": {
+              "dtype": "DT_FLOAT",
+              "tensorShape": {
+                "dim": [{ "size": "1" }, { "size": "1" }, { "size": "1280" }, { "size": "1001" }]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "module/MobilenetV2/Logits/Conv2d_1c_1x1/biases",
+        "op": "Const",
+        "attr": {
+          "value": {
+            "tensor": { "dtype": "DT_FLOAT", "tensorShape": { "dim": [{ "size": "1001" }] } }
+          },
+          "dtype": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/hub_input/Mul",
+        "op": "Mul",
+        "input": ["images", "module_apply_default/hub_input/Mul/y"],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/hub_input/Sub",
+        "op": "Sub",
+        "input": ["module_apply_default/hub_input/Mul", "module_apply_default/hub_input/Sub/y"],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Conv/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/hub_input/Sub",
+          "module_apply_default/MobilenetV2/Conv/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "2", "2", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Conv/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/Conv/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/Conv/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Conv/Relu6",
+        "op": "Relu6",
+        "input": ["module_apply_default/MobilenetV2/Conv/BatchNorm/FusedBatchNorm"],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/Conv/Relu6",
+          "module/MobilenetV2/expanded_conv/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "padding": { "s": "U0FNRQ==" },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv/project/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv/project/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv/project/BatchNorm/FusedBatchNorm",
+          "module_apply_default/MobilenetV2/expanded_conv_1/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_1/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_1/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_1/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_1/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_1/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "strides": { "list": { "i": ["1", "2", "2", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_1/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_1/project/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_1/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_1/project/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_1/project/BatchNorm/FusedBatchNorm",
+          "module_apply_default/MobilenetV2/expanded_conv_2/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_2/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_2/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_2/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_2/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_2/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_2/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add",
+        "op": "AddN",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_2/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_1/project/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true },
+          "N": { "i": "2" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_2/ArithmeticOptimizer/AddOpsRewrite_add",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_2/project/BatchNorm/FusedBatchNorm/Offset",
+          "module_apply_default/MobilenetV2/expanded_conv_2/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add"
+        ],
+        "attr": {
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_2/ArithmeticOptimizer/AddOpsRewrite_add",
+          "module_apply_default/MobilenetV2/expanded_conv_3/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_3/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_3/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_3/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_3/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_3/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "padding": { "s": "U0FNRQ==" },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "2", "2", "1"] } }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_3/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_3/project/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_3/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_3/project/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_3/project/BatchNorm/FusedBatchNorm",
+          "module_apply_default/MobilenetV2/expanded_conv_4/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_4/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_4/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_4/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_4/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_4/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_4/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add",
+        "op": "AddN",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_4/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_3/project/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true },
+          "N": { "i": "2" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_4/ArithmeticOptimizer/AddOpsRewrite_add",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_4/project/BatchNorm/FusedBatchNorm/Offset",
+          "module_apply_default/MobilenetV2/expanded_conv_4/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_4/ArithmeticOptimizer/AddOpsRewrite_add",
+          "module_apply_default/MobilenetV2/expanded_conv_5/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_5/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_5/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_5/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_5/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_5/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_5/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add",
+        "op": "AddN",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_5/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_4/ArithmeticOptimizer/AddOpsRewrite_add"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true },
+          "N": { "i": "2" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_5/ArithmeticOptimizer/AddOpsRewrite_add",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_5/project/BatchNorm/FusedBatchNorm/Offset",
+          "module_apply_default/MobilenetV2/expanded_conv_5/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add"
+        ],
+        "attr": {
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_5/ArithmeticOptimizer/AddOpsRewrite_add",
+          "module_apply_default/MobilenetV2/expanded_conv_6/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_6/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_6/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_6/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_6/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_6/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "2", "2", "1"] } },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_6/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_6/project/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_6/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_6/project/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_6/project/BatchNorm/FusedBatchNorm",
+          "module_apply_default/MobilenetV2/expanded_conv_7/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_7/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_7/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_7/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_7/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_7/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "padding": { "s": "U0FNRQ==" },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_7/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add",
+        "op": "AddN",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_7/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_6/project/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": {
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true },
+          "N": { "i": "2" },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_7/ArithmeticOptimizer/AddOpsRewrite_add",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_7/project/BatchNorm/FusedBatchNorm/Offset",
+          "module_apply_default/MobilenetV2/expanded_conv_7/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_7/ArithmeticOptimizer/AddOpsRewrite_add",
+          "module_apply_default/MobilenetV2/expanded_conv_8/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_8/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_8/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_8/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_8/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_8/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "padding": { "s": "U0FNRQ==" },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_8/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add",
+        "op": "AddN",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_8/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_7/ArithmeticOptimizer/AddOpsRewrite_add"
+        ],
+        "attr": {
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true },
+          "N": { "i": "2" },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_8/ArithmeticOptimizer/AddOpsRewrite_add",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_8/project/BatchNorm/FusedBatchNorm/Offset",
+          "module_apply_default/MobilenetV2/expanded_conv_8/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add"
+        ],
+        "attr": {
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_8/ArithmeticOptimizer/AddOpsRewrite_add",
+          "module_apply_default/MobilenetV2/expanded_conv_9/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_9/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_9/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_9/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_9/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_9/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_9/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add",
+        "op": "AddN",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_9/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_8/ArithmeticOptimizer/AddOpsRewrite_add"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true },
+          "N": { "i": "2" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_9/ArithmeticOptimizer/AddOpsRewrite_add",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_9/project/BatchNorm/FusedBatchNorm/Offset",
+          "module_apply_default/MobilenetV2/expanded_conv_9/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_9/ArithmeticOptimizer/AddOpsRewrite_add",
+          "module_apply_default/MobilenetV2/expanded_conv_10/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_10/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_10/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_10/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_10/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_10/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "padding": { "s": "U0FNRQ==" },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_10/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_10/project/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_10/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_10/project/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_10/project/BatchNorm/FusedBatchNorm",
+          "module_apply_default/MobilenetV2/expanded_conv_11/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_11/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_11/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_11/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_11/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_11/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "padding": { "s": "U0FNRQ==" },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_11/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add",
+        "op": "AddN",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_11/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_10/project/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true },
+          "N": { "i": "2" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_11/ArithmeticOptimizer/AddOpsRewrite_add",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_11/project/BatchNorm/FusedBatchNorm/Offset",
+          "module_apply_default/MobilenetV2/expanded_conv_11/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_11/ArithmeticOptimizer/AddOpsRewrite_add",
+          "module_apply_default/MobilenetV2/expanded_conv_12/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_12/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_12/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_12/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_12/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_12/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_12/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add",
+        "op": "AddN",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_12/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_11/ArithmeticOptimizer/AddOpsRewrite_add"
+        ],
+        "attr": {
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true },
+          "N": { "i": "2" },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_12/ArithmeticOptimizer/AddOpsRewrite_add",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_12/project/BatchNorm/FusedBatchNorm/Offset",
+          "module_apply_default/MobilenetV2/expanded_conv_12/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_12/ArithmeticOptimizer/AddOpsRewrite_add",
+          "module_apply_default/MobilenetV2/expanded_conv_13/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_13/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_13/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_13/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_13/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_13/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "padding": { "s": "U0FNRQ==" },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "2", "2", "1"] } }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_13/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_13/project/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_13/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_13/project/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_13/project/BatchNorm/FusedBatchNorm",
+          "module_apply_default/MobilenetV2/expanded_conv_14/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_14/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_14/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_14/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_14/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_14/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_14/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add",
+        "op": "AddN",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_14/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_13/project/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true },
+          "N": { "i": "2" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_14/ArithmeticOptimizer/AddOpsRewrite_add",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_14/project/BatchNorm/FusedBatchNorm/Offset",
+          "module_apply_default/MobilenetV2/expanded_conv_14/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_14/ArithmeticOptimizer/AddOpsRewrite_add",
+          "module_apply_default/MobilenetV2/expanded_conv_15/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_15/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_15/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_15/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_15/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_15/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_15/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add",
+        "op": "AddN",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_15/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_14/ArithmeticOptimizer/AddOpsRewrite_add"
+        ],
+        "attr": {
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true },
+          "N": { "i": "2" },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_15/ArithmeticOptimizer/AddOpsRewrite_add",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_15/project/BatchNorm/FusedBatchNorm/Offset",
+          "module_apply_default/MobilenetV2/expanded_conv_15/ArithmeticOptimizer/AddOpsRewrite_Leaf_1_add"
+        ],
+        "attr": {
+          "T": { "type": "DT_FLOAT" },
+          "_grappler:ArithmeticOptimizer:AddOpsRewriteStage": { "b": true }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/expand/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_15/ArithmeticOptimizer/AddOpsRewrite_add",
+          "module_apply_default/MobilenetV2/expanded_conv_16/expand/Conv2D/merged_input"
+        ],
+        "attr": {
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "use_cudnn_on_gpu": { "b": true }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/expand/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_16/expand/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_16/expand/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/expand/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_16/expand/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/depthwise",
+        "op": "DepthwiseConv2dNative",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_16/expand/Relu6",
+          "module/MobilenetV2/expanded_conv_16/depthwise/depthwise_weights"
+        ],
+        "attr": {
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Mul",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/depthwise",
+          "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/BatchNorm/FusedBatchNorm/Scaled"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/Relu6",
+        "op": "Relu6",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/BatchNorm/FusedBatchNorm"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/project/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/Relu6",
+          "module_apply_default/MobilenetV2/expanded_conv_16/project/Conv2D/merged_input"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/expanded_conv_16/project/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_16/project/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/expanded_conv_16/project/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Conv_1/BatchNorm/FusedBatchNorm/Mul",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/expanded_conv_16/project/BatchNorm/FusedBatchNorm",
+          "module_apply_default/MobilenetV2/Conv_1/Conv2D/merged_input"
+        ],
+        "attr": {
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" },
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Conv_1/BatchNorm/FusedBatchNorm",
+        "op": "Add",
+        "input": [
+          "module_apply_default/MobilenetV2/Conv_1/BatchNorm/FusedBatchNorm/Mul",
+          "module_apply_default/MobilenetV2/Conv_1/BatchNorm/FusedBatchNorm/Offset"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Conv_1/Relu6",
+        "op": "Relu6",
+        "input": ["module_apply_default/MobilenetV2/Conv_1/BatchNorm/FusedBatchNorm"],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Logits/AvgPool",
+        "op": "AvgPool",
+        "input": ["module_apply_default/MobilenetV2/Conv_1/Relu6"],
+        "attr": {
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "data_format": { "s": "TkhXQw==" },
+          "ksize": { "list": { "i": ["1", "7", "7", "1"] } },
+          "padding": { "s": "VkFMSUQ=" },
+          "T": { "type": "DT_FLOAT" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Logits/Conv2d_1c_1x1/Conv2D",
+        "op": "Conv2D",
+        "input": [
+          "module_apply_default/MobilenetV2/Logits/AvgPool",
+          "module/MobilenetV2/Logits/Conv2d_1c_1x1/weights"
+        ],
+        "attr": {
+          "dilations": { "list": { "i": ["1", "1", "1", "1"] } },
+          "T": { "type": "DT_FLOAT" },
+          "data_format": { "s": "TkhXQw==" },
+          "strides": { "list": { "i": ["1", "1", "1", "1"] } },
+          "use_cudnn_on_gpu": { "b": true },
+          "padding": { "s": "U0FNRQ==" }
+        }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Logits/Conv2d_1c_1x1/BiasAdd",
+        "op": "BiasAdd",
+        "input": [
+          "module_apply_default/MobilenetV2/Logits/Conv2d_1c_1x1/Conv2D",
+          "module/MobilenetV2/Logits/Conv2d_1c_1x1/biases"
+        ],
+        "attr": { "T": { "type": "DT_FLOAT" }, "data_format": { "s": "TkhXQw==" } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Logits/Squeeze",
+        "op": "Squeeze",
+        "input": ["module_apply_default/MobilenetV2/Logits/Conv2d_1c_1x1/BiasAdd"],
+        "attr": { "T": { "type": "DT_FLOAT" }, "squeeze_dims": { "list": { "i": ["1", "2"] } } }
+      },
+      {
+        "name": "module_apply_default/MobilenetV2/Logits/output",
+        "op": "Identity",
+        "input": ["module_apply_default/MobilenetV2/Logits/Squeeze"],
+        "attr": { "T": { "type": "DT_FLOAT" } }
+      }
+    ],
+    "library": {},
+    "versions": {}
+  },
+  "weightsManifest": [
+    {
+      "paths": ["weights.bin"],
+      "weights": [
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_15/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [160],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_15/expand/Conv2D/merged_input",
+          "shape": [1, 1, 160, 960],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0016241166521521176,
+            "min": -0.20951104812762317
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_15/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [960],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_15/depthwise/depthwise_weights",
+          "shape": [3, 3, 960, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.028484299603630515,
+            "min": -3.7884118472828585
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [960],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_15/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [960],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_15/project/Conv2D/merged_input",
+          "shape": [1, 1, 960, 160],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.03699447594436945,
+            "min": -4.846276348712398
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_14/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [160],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_14/expand/Conv2D/merged_input",
+          "shape": [1, 1, 160, 960],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0020199694469863294,
+            "min": -0.27067590589616813
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_14/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [960],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_14/depthwise/depthwise_weights",
+          "shape": [3, 3, 960, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.026626236298504996,
+            "min": -3.8341780269847194
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [960],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_14/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [960],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_14/project/Conv2D/merged_input",
+          "shape": [1, 1, 960, 160],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.007805886455610687,
+            "min": -1.0616005579630534
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_12/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [96],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_12/expand/Conv2D/merged_input",
+          "shape": [1, 1, 96, 576],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0018709970455543668,
+            "min": -0.25819759228650263
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_12/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [576],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_12/depthwise/depthwise_weights",
+          "shape": [3, 3, 576, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.02489482281254787,
+            "min": -3.062063205943388
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [576],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_12/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [576],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_12/project/Conv2D/merged_input",
+          "shape": [1, 1, 576, 96],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.023682072583366843,
+            "min": -3.6470391778384936
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_11/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [96],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_11/expand/Conv2D/merged_input",
+          "shape": [1, 1, 96, 576],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0016366455484839047,
+            "min": -0.2127639213029076
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_11/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [576],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_11/depthwise/depthwise_weights",
+          "shape": [3, 3, 576, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.02419762704886642,
+            "min": -3.1214938893037685
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [576],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_11/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [576],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_11/project/Conv2D/merged_input",
+          "shape": [1, 1, 576, 96],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0082550142325607,
+            "min": -1.1144269213956945
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_9/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [64],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_9/expand/Conv2D/merged_input",
+          "shape": [1, 1, 64, 384],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0013243661207311293,
+            "min": -0.1681944973328534
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_9/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [384],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_9/depthwise/depthwise_weights",
+          "shape": [3, 3, 384, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.019789945378023036,
+            "min": -2.8299621890572944
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [384],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_9/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [384],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_9/project/Conv2D/merged_input",
+          "shape": [1, 1, 384, 64],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.01908120735018861,
+            "min": -2.804937480477726
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_8/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [64],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_8/expand/Conv2D/merged_input",
+          "shape": [1, 1, 64, 384],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0014628005962745816,
+            "min": -0.19747808049706853
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_8/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [384],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_8/depthwise/depthwise_weights",
+          "shape": [3, 3, 384, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.02693794194389792,
+            "min": -3.421118626875036
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [384],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_8/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [384],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_8/project/Conv2D/merged_input",
+          "shape": [1, 1, 384, 64],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.012536739368064731,
+            "min": -1.579629160376156
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_7/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [64],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_7/expand/Conv2D/merged_input",
+          "shape": [1, 1, 64, 384],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0015818485442329856,
+            "min": -0.20089476511758916
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_7/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [384],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_7/depthwise/depthwise_weights",
+          "shape": [3, 3, 384, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.022965333041022804,
+            "min": -3.284042624866261
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [384],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_7/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [384],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_7/project/Conv2D/merged_input",
+          "shape": [1, 1, 384, 64],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.017819616841334922,
+            "min": -2.2630913388495353
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_5/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [32],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_5/expand/Conv2D/merged_input",
+          "shape": [1, 1, 32, 192],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0014449270916920083,
+            "min": -0.177726032278117
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_5/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [192],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_5/depthwise/depthwise_weights",
+          "shape": [3, 3, 192, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0325645409378351,
+            "min": -4.526471190359079
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [192],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_5/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [192],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_5/project/Conv2D/merged_input",
+          "shape": [1, 1, 192, 32],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.018776187709733553,
+            "min": -2.3845758391361613
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_4/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [32],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_4/expand/Conv2D/merged_input",
+          "shape": [1, 1, 32, 192],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.001865255832672119,
+            "min": -0.24061800241470335
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_4/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [192],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_4/depthwise/depthwise_weights",
+          "shape": [3, 3, 192, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.03716316597134459,
+            "min": -4.979864240160175
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [192],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_4/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [192],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_4/project/Conv2D/merged_input",
+          "shape": [1, 1, 192, 32],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0186054318558936,
+            "min": -2.753603914672253
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_2/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [24],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_2/expand/Conv2D/merged_input",
+          "shape": [1, 1, 24, 144],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0037316593469357956,
+            "min": -0.5410906053056904
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_2/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [144],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_2/depthwise/depthwise_weights",
+          "shape": [3, 3, 144, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.05872174057306028,
+            "min": -7.222774090486414
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [144],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_2/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [144],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_2/project/Conv2D/merged_input",
+          "shape": [1, 1, 144, 24],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.02714573542277018,
+            "min": -3.311779721577962
+          }
+        },
+        { "name": "module_apply_default/hub_input/Mul/y", "shape": [], "dtype": "float32" },
+        { "name": "module_apply_default/hub_input/Sub/y", "shape": [], "dtype": "float32" },
+        {
+          "name": "module_apply_default/MobilenetV2/Conv/Conv2D/merged_input",
+          "shape": [3, 3, 3, 32],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/Conv/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [32],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv/depthwise/depthwise_weights",
+          "shape": [3, 3, 32, 1],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [32],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [32],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv/project/Conv2D/merged_input",
+          "shape": [1, 1, 32, 16],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [16],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_1/expand/Conv2D/merged_input",
+          "shape": [1, 1, 16, 96],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.009647320766074984,
+            "min": -1.225209737291523
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_1/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [96],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_1/depthwise/depthwise_weights",
+          "shape": [3, 3, 96, 1],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [96],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_1/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [96],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_1/project/Conv2D/merged_input",
+          "shape": [1, 1, 96, 24],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.023209352119296204,
+            "min": -3.5974495784909117
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_1/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [24],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_3/expand/Conv2D/merged_input",
+          "shape": [1, 1, 24, 144],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0029762535702948477,
+            "min": -0.3184591320215487
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_3/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [144],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_3/depthwise/depthwise_weights",
+          "shape": [3, 3, 144, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.017985970366234873,
+            "min": -2.284218236511829
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [144],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_3/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [144],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_3/project/Conv2D/merged_input",
+          "shape": [1, 1, 144, 32],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.016962410421932445,
+            "min": -1.8997899672564338
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_3/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [32],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_6/expand/Conv2D/merged_input",
+          "shape": [1, 1, 32, 192],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0018976959527707568,
+            "min": -0.23910969004911536
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_6/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [192],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_6/depthwise/depthwise_weights",
+          "shape": [3, 3, 192, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.01659387046215581,
+            "min": -1.9912644554586971
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [192],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_6/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [192],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_6/project/Conv2D/merged_input",
+          "shape": [1, 1, 192, 64],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.014475576550352807,
+            "min": -2.0555318701500984
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_6/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [64],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_10/expand/Conv2D/merged_input",
+          "shape": [1, 1, 64, 384],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0016191647333257339,
+            "min": -0.21372974479899687
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_10/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [384],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_10/depthwise/depthwise_weights",
+          "shape": [3, 3, 384, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.03410603579352884,
+            "min": -4.09272429522346
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [384],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_10/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [384],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_10/project/Conv2D/merged_input",
+          "shape": [1, 1, 384, 96],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.007132475282631668,
+            "min": -0.9200893114594852
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_10/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [96],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_13/expand/Conv2D/merged_input",
+          "shape": [1, 1, 96, 576],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0014019209380243338,
+            "min": -0.1696324335009444
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_13/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [576],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_13/depthwise/depthwise_weights",
+          "shape": [3, 3, 576, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.011172159045350318,
+            "min": -1.474724993986242
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [576],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_13/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [576],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_13/project/Conv2D/merged_input",
+          "shape": [1, 1, 576, 160],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.009033625266131233,
+            "min": -1.2647075372583727
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_13/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [160],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_16/expand/Conv2D/merged_input",
+          "shape": [1, 1, 160, 960],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0020139215039271935,
+            "min": -0.26382371701446233
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_16/expand/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [960],
+          "dtype": "float32"
+        },
+        {
+          "name": "module/MobilenetV2/expanded_conv_16/depthwise/depthwise_weights",
+          "shape": [3, 3, 960, 1],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.023381839079015396,
+            "min": -2.8058206894818474
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/BatchNorm/FusedBatchNorm/Scaled",
+          "shape": [960],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_16/depthwise/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [960],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_16/project/Conv2D/merged_input",
+          "shape": [1, 1, 960, 320],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.010706202656615014,
+            "min": -1.1669760895710366
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/expanded_conv_16/project/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [320],
+          "dtype": "float32"
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/Conv_1/Conv2D/merged_input",
+          "shape": [1, 1, 320, 1280],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.005208298271777583,
+            "min": -0.6666621787875306
+          }
+        },
+        {
+          "name": "module_apply_default/MobilenetV2/Conv_1/BatchNorm/FusedBatchNorm/Offset",
+          "shape": [1280],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0071167992610557404,
+            "min": -5.4980363845825195
+          }
+        },
+        {
+          "name": "module/MobilenetV2/Logits/Conv2d_1c_1x1/weights",
+          "shape": [1, 1, 1280, 1001],
+          "dtype": "float32",
+          "quantization": {
+            "dtype": "uint8",
+            "scale": 0.0016824944346558815,
+            "min": -0.1918043655507705
+          }
+        },
+        {
+          "name": "module/MobilenetV2/Logits/Conv2d_1c_1x1/biases",
+          "shape": [1001],
+          "dtype": "float32"
+        }
+      ]
+    }
+  ],
+  "format": "graph-model"
+}

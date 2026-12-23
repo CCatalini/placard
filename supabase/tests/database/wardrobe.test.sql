@@ -1,7 +1,7 @@
 -- Two users, Ana and Bea: each one must only reach her own wardrobe.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(29);
+select plan(30);
 
 -- Sign-up creates the profile -----------------------------------------------
 
@@ -54,9 +54,13 @@ select results_eq(
 select throws_ok(
   $$insert into public.garments (name, category, seasons, formality) values ('X', 'hat', '{summer}', 1)$$,
   '23514', null, 'unknown category is rejected');
+select lives_ok(
+  $$with added as (insert into public.garments (category) values ('shoes') returning id)
+    select * from added$$,
+  'only the category is required');
 select throws_ok(
   $$insert into public.garments (name, category, seasons, formality) values ('X', 'top', '{}', 1)$$,
-  '23514', null, 'at least one season is required');
+  '23514', null, 'an empty list of seasons is rejected');
 select throws_ok(
   $$insert into public.garments (name, category, seasons, formality) values ('X', 'top', '{summer,null}', 1)$$,
   '23514', null, 'a null season is rejected');

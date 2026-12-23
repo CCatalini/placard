@@ -47,18 +47,14 @@ export function GarmentDetailsForm({
     );
 
   function submit() {
-    const trimmedName = name.trim();
-    if (!trimmedName) return setInvalid('Ponele un nombre a la prenda.');
     if (!category) return setInvalid('Elegí qué tipo de prenda es.');
-    if (seasons.length === 0) return setInvalid('Elegí al menos una temporada.');
-    if (!formality) return setInvalid('Elegí qué tan arreglada es.');
     setInvalid(null);
     onSubmit({
-      name: trimmedName,
+      name: name.trim() || null,
       category,
       color_name: colorName,
       color_hex: COLORS.find((color) => color.value === colorName)?.swatch ?? null,
-      seasons,
+      seasons: seasons.length > 0 ? seasons : null,
       formality,
     });
   }
@@ -66,7 +62,7 @@ export function GarmentDetailsForm({
   return (
     <View style={styles.form}>
       <TextField
-        label="Nombre"
+        label="Nombre (opcional)"
         placeholder="Remera blanca"
         value={name}
         onChangeText={setName}
@@ -85,17 +81,17 @@ export function GarmentDetailsForm({
         onToggle={(color) => setColorName((current) => (current === color ? null : color))}
       />
       <OptionGroup
-        label="Temporada (podés elegir varias)"
+        label="Temporada (opcional, podés elegir varias)"
         options={SEASONS}
         selected={seasons}
         onToggle={toggleSeason}
         multiple
       />
       <OptionGroup
-        label="Estilo"
+        label="Estilo (opcional)"
         options={FORMALITIES}
         selected={formality ? [formality] : []}
-        onToggle={setFormality}
+        onToggle={(value) => setFormality((current) => (current === value ? null : value))}
       />
       <FormMessage text={invalid ?? error} />
       <Button label={submitLabel} isLoading={isSaving} onPress={submit} />
