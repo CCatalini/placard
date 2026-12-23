@@ -4,6 +4,8 @@ import { colors, fonts } from '@/lib/theme';
 
 type Props = {
   label: string;
+  /** For screen readers, when the label alone isn't enough. */
+  'aria-label'?: string;
   onPress: () => unknown;
   variant?: 'primary' | 'secondary' | 'link';
   isLoading?: boolean;
@@ -12,6 +14,7 @@ type Props = {
 
 export function Button({
   label,
+  'aria-label': ariaLabel = label,
   onPress,
   variant = 'primary',
   isLoading = false,
@@ -22,7 +25,7 @@ export function Button({
   return (
     <Pressable
       role="button"
-      aria-label={label}
+      aria-label={ariaLabel}
       aria-busy={isLoading}
       disabled={isDisabled}
       onPress={() => void onPress()}

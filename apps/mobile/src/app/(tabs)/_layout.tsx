@@ -45,8 +45,8 @@ export default function TabsLayout() {
         options={{ title: 'Placard', tabBarIcon: tabIcon('shirt-outline', 'shirt') }}
       />
       <Tabs.Screen
-        name="looks"
-        options={{ title: 'Looks', tabBarIcon: tabIcon('sparkles-outline', 'sparkles') }}
+        name="outfits"
+        options={{ title: 'Outfits', tabBarIcon: tabIcon('sparkles-outline', 'sparkles') }}
       />
       <Tabs.Screen
         name="nearby"

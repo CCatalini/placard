@@ -23,6 +23,9 @@
       }
       body {
         overflow: hidden;
+        /* App-like touch: no zoom on double tap (pinch still works), no pull-to-refresh. */
+        touch-action: manipulation;
+        overscroll-behavior: none;
         background-color: #fbeef0;
       }
       #root {

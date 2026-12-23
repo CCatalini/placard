@@ -14,7 +14,16 @@ import { useToday } from '@/lib/use-today';
 
 export default function WardrobeScreen() {
   return (
-    <TabScreen title="Tu placard">
+    <TabScreen
+      title="Tu placard"
+      action={
+        <Button
+          label="Sumar"
+          aria-label="Sumar prenda"
+          onPress={() => router.push('/garments/new')}
+        />
+      }
+    >
       <GarmentLoader select={(garments) => garments}>
         {(garments) => <Wardrobe garments={garments} />}
       </GarmentLoader>
@@ -25,18 +34,14 @@ export default function WardrobeScreen() {
 function Wardrobe({ garments }: { garments: Garment[] }) {
   const today = useToday();
   const [filters, setFilters] = useState(NO_FILTERS);
-  const addButton = <Button label="Sumar prenda" onPress={() => router.push('/garments/new')} />;
 
   if (garments.length === 0) {
     return (
-      <>
-        <EmptyState
-          icon="shirt-outline"
-          title="Todavía está vacío"
-          text="Sacale una foto a tu primera prenda y empezá a armarlo."
-        />
-        {addButton}
-      </>
+      <EmptyState
+        icon="shirt-outline"
+        title="Todavía está vacío"
+        text="Tocá «Sumar», sacale una foto a tu primera prenda y empezá a armarlo."
+      />
     );
   }
 
@@ -45,7 +50,6 @@ function Wardrobe({ garments }: { garments: Garment[] }) {
 
   return (
     <>
-      {addButton}
       <GarmentFilterBar filters={filters} onChange={setFilters} forgottenCount={forgottenCount} />
       {visible.length > 0 ? (
         <GarmentGrid garments={visible} today={today} />
