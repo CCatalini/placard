@@ -8,7 +8,8 @@ import { checkSupabase, type SupabaseStatus } from '@/lib/check-supabase';
 const STATUS_MESSAGES: Record<SupabaseStatus | 'checking', string> = {
   checking: 'Buscando Supabase…',
   connected: 'Supabase conectado',
-  'missing-env': 'Te falta completar apps/mobile/.env',
+  // The published web app has no backend until Supabase is in the cloud.
+  'missing-env': __DEV__ ? 'Te falta completar apps/mobile/.env' : 'Muy pronto',
   unreachable: 'No llego a Supabase. Revisá la IP, la clave y que esté corriendo.',
 };
 
