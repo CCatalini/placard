@@ -20,10 +20,13 @@ import { useToday } from '@/lib/use-today';
 
 const goToWardrobe = () => router.dismissTo('/');
 
+/** Returns to the tab that opened the page. After reloading the web app there is none. */
+const goBack = () => (router.canGoBack() ? router.back() : goToWardrobe());
+
 export default function GarmentScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   return (
-    <StackScreen onBack={goToWardrobe}>
+    <StackScreen onBack={goBack}>
       <GarmentLoader select={(garments) => garments.find((garment) => garment.id === id)}>
         {(garment) => <GarmentPage garment={garment} />}
       </GarmentLoader>
