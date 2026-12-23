@@ -1,4 +1,3 @@
-import { brandColors } from '@placard/shared';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import {
   GestureDetector,
@@ -16,6 +15,7 @@ import {
   type Size,
   zoomBy,
 } from '@/lib/photo/crop';
+import { colors } from '@/lib/theme';
 
 const ZOOM_STEP = 1.25;
 
@@ -112,7 +112,7 @@ function ZoomButton(props: {
 
 const styles = StyleSheet.create({
   container: { alignItems: 'center', gap: 16 },
-  frame: { overflow: 'hidden', borderRadius: 20, backgroundColor: brandColors.pink },
+  frame: { overflow: 'hidden', borderRadius: 20, backgroundColor: colors.pink },
   guide: {
     position: 'absolute',
     top: '6%',
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
     right: '8%',
     borderWidth: 2,
     borderStyle: 'dashed',
-    borderColor: '#FFFFFF',
+    borderColor: colors.white,
     borderRadius: 12,
     pointerEvents: 'none',
   },
@@ -132,8 +132,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 24,
-    backgroundColor: brandColors.pink,
+    backgroundColor: colors.pink,
   },
   zoomButtonDisabled: { opacity: 0.4 },
-  zoomSymbol: { fontSize: 24, lineHeight: 28, color: brandColors.wine },
+  zoomSymbol: { fontSize: 24, lineHeight: 28, color: colors.wine },
 });

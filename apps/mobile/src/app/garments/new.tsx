@@ -1,5 +1,5 @@
-import { brandColors } from '@placard/shared';
 import * as ImagePicker from 'expo-image-picker';
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
   Image,
@@ -12,8 +12,12 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Button } from '@/components/button';
+import { FormMessage } from '@/components/form-message';
 import { PhotoFramer } from '@/components/photo-framer';
-import { PrimaryButton } from '@/components/primary-button';
+import { useSession } from '@/features/auth/session';
+import { GarmentDetailsForm } from '@/features/garments/garment-details-form';
+import { useCreateGarment } from '@/features/garments/garments';
 import {
   FRAME_ASPECT_RATIO,
   type Framing,
@@ -23,6 +27,8 @@ import {
 } from '@/lib/photo/crop';
 import { processPhoto } from '@/lib/photo/process-photo';
 import type { QualityIssue } from '@/lib/photo/quality';
+import type { ProcessedPhoto } from '@/lib/photo/types';
+import { colors, fonts } from '@/lib/theme';
 
 const TIPS = [
   'Una sola prenda, estirada o colgada.',
@@ -37,18 +43,18 @@ const ISSUE_MESSAGES: Record<QualityIssue, string> = {
 };
 
 type Source = { uri: string; size: Size };
-type Result = { previewUri: string; issues: QualityIssue[] };
+type Result = ProcessedPhoto & { previewUri: string };
 
 type Step =
   | { name: 'guide' }
   | { name: 'framing'; source: Source }
   | { name: 'review'; source: Source; result: Result }
-  | { name: 'done'; result: Result };
+  | { name: 'details'; result: Result };
 
-// First part of adding a garment: its photo. Saving it needs the login and
-// the details form, which come next (see uploadGarmentPhoto).
 export default function NewGarmentScreen() {
   const window = useWindowDimensions();
+  const { session } = useSession();
+  const createGarment = useCreateGarment(session?.user.id ?? '');
   const [step, setStep] = useState<Step>({ name: 'guide' });
   const [framing, setFraming] = useState<Framing>(INITIAL_FRAMING);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -58,6 +64,8 @@ export default function NewGarmentScreen() {
   const previewUri = 'result' in step ? step.result.previewUri : null;
   useObjectUrlCleanup(sourceUri);
   useObjectUrlCleanup(previewUri);
+
+  const isBusy = isProcessing || createGarment.isPending;
 
   // Leaves room for the title and the buttons on small phones.
   const frameWidth = Math.round(
@@ -90,12 +98,13 @@ export default function NewGarmentScreen() {
     setError(null);
     setIsProcessing(true);
     try {
-      const { photo, issues } = await processPhoto(
-        source.uri,
-        getCropRect(framing, source.size, frame),
+      const processed = await processPhoto(source.uri, getCropRect(framing, source.size, frame));
+      const result = { ...processed, previewUri: URL.createObjectURL(processed.photo) };
+      setStep(
+        processed.issues.length > 0
+          ? { name: 'review', source, result }
+          : { name: 'details', result },
       );
-      const result = { previewUri: URL.createObjectURL(photo), issues };
-      setStep(issues.length > 0 ? { name: 'review', source, result } : { name: 'done', result });
     } catch {
       setError('No pude preparar la foto. Probá con otra.');
     } finally {
@@ -113,7 +122,7 @@ export default function NewGarmentScreen() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {step.name === 'guide' && (
           <>
             <Text style={styles.title}>Sumá una prenda</Text>
@@ -130,10 +139,10 @@ export default function NewGarmentScreen() {
               ))}
             </View>
             <View style={styles.actions}>
-              <PrimaryButton label="Sacar foto" onPress={() => pickPhoto('camera')} />
-              <PrimaryButton
+              <Button label="Sacar foto" onPress={() => pickPhoto('camera')} />
+              <Button
                 label="Elegir de la galería"
-                variant="outlined"
+                variant="secondary"
                 onPress={() => pickPhoto('library')}
               />
             </View>
@@ -152,14 +161,14 @@ export default function NewGarmentScreen() {
               onChange={setFraming}
             />
             <View style={styles.actions}>
-              <PrimaryButton
-                label={isProcessing ? 'Preparando…' : 'Listo'}
-                disabled={isProcessing}
+              <Button
+                label="Listo"
+                isLoading={isProcessing}
                 onPress={() => confirmFraming(step.source)}
               />
-              <PrimaryButton
+              <Button
                 label="Cambiar foto"
-                variant="outlined"
+                variant="secondary"
                 disabled={isProcessing}
                 onPress={() => setStep({ name: 'guide' })}
               />
@@ -183,37 +192,44 @@ export default function NewGarmentScreen() {
               ))}
             </View>
             <View style={styles.actions}>
-              <PrimaryButton label="Sacar otra" onPress={() => pickPhoto('camera')} />
-              <PrimaryButton
+              <Button label="Sacar otra" onPress={() => pickPhoto('camera')} />
+              <Button
                 label="Usar igual"
-                variant="outlined"
-                onPress={() => setStep({ name: 'done', result: step.result })}
+                variant="secondary"
+                onPress={() => setStep({ name: 'details', result: step.result })}
               />
             </View>
           </>
         )}
 
-        {step.name === 'done' && (
+        {step.name === 'details' && (
           <>
-            <Text style={styles.title}>Tu foto quedó lista</Text>
+            <Text style={styles.title}>Contanos cómo es</Text>
             <Image
               source={{ uri: step.result.previewUri }}
               accessibilityLabel="Tu foto, como se va a ver en el placard"
-              style={[styles.preview, frame]}
+              style={styles.example}
             />
-            <Text style={styles.text}>
-              Es una prueba: todavía no se guarda. Falta poder entrar con tu cuenta.
-            </Text>
-            <View style={styles.actions}>
-              <PrimaryButton label="Probar con otra" onPress={() => setStep({ name: 'guide' })} />
-            </View>
+            <GarmentDetailsForm
+              isSaving={createGarment.isPending}
+              error={
+                createGarment.isError
+                  ? 'No pude guardar la prenda. Fijate la conexión y probá de nuevo.'
+                  : null
+              }
+              onSubmit={(details) =>
+                createGarment.mutate(
+                  { details, photo: step.result },
+                  { onSuccess: () => router.dismissTo('/') },
+                )
+              }
+            />
           </>
         )}
 
-        {error && (
-          <Text accessibilityRole="alert" style={[styles.text, styles.error]}>
-            {error}
-          </Text>
+        <FormMessage text={error} />
+        {!isBusy && (
+          <Button label="Cancelar" variant="link" onPress={() => router.dismissTo('/')} />
         )}
       </ScrollView>
     </SafeAreaView>
@@ -229,11 +245,11 @@ function useObjectUrlCleanup(uri: string | null) {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: brandColors.blush },
+  screen: { flex: 1, backgroundColor: colors.blush },
   centered: { alignItems: 'center', justifyContent: 'center', padding: 24 },
   content: { flexGrow: 1, alignItems: 'center', gap: 16, padding: 24 },
-  title: { fontSize: 28, fontWeight: '700', textAlign: 'center', color: brandColors.wine },
-  text: { fontSize: 16, lineHeight: 23, color: brandColors.wine },
+  title: { fontFamily: fonts.title, fontSize: 28, textAlign: 'center', color: colors.wine },
+  text: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: colors.wine },
   example: { width: 180, height: 240, borderRadius: 20 },
   tips: { gap: 6 },
   preview: { borderRadius: 20 },
@@ -242,8 +258,7 @@ const styles = StyleSheet.create({
     gap: 8,
     padding: 16,
     borderRadius: 16,
-    backgroundColor: brandColors.pink,
+    backgroundColor: colors.pink,
   },
   actions: { width: '100%', maxWidth: 360, gap: 12, marginTop: 'auto' },
-  error: { textAlign: 'center', color: brandColors.cherry },
 });

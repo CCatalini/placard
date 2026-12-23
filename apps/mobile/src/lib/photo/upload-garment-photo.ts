@@ -16,7 +16,9 @@ export async function uploadGarmentPhoto(
   userId: string,
   { photo, thumb }: Pick<ProcessedPhoto, 'photo' | 'thumb'>,
 ): Promise<GarmentPhotoPaths> {
-  const folder = `${userId}/${crypto.randomUUID()}`;
+  // Not crypto.randomUUID: browsers hide it when testing on a phone over http.
+  const photoId = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  const folder = `${userId}/${photoId}`;
   const paths = { photo_path: `${folder}/photo.jpg`, thumb_path: `${folder}/thumb.jpg` };
   const bucket = supabase.storage.from(BUCKET);
   const options = { contentType: 'image/jpeg', cacheControl: '31536000' };
@@ -28,8 +30,15 @@ export async function uploadGarmentPhoto(
   const failed = results.find((result) => result.error);
   if (failed?.error) {
     // Best effort: don't leave half a photo using up space.
-    await bucket.remove(Object.values(paths));
+    await removeGarmentPhoto(supabase, paths);
     throw failed.error;
   }
   return paths;
+}
+
+export async function removeGarmentPhoto(
+  supabase: SupabaseClient,
+  { photo_path, thumb_path }: GarmentPhotoPaths,
+): Promise<void> {
+  await supabase.storage.from(BUCKET).remove([photo_path, thumb_path]);
 }
