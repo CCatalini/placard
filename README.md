@@ -118,7 +118,26 @@ Se publica en Vercel. Se configura una sola vez; después, cada cambio que entra
 
 El plan gratis (Hobby) es solo para uso personal o no comercial. Antes de que Placard cobre algo hay que pasar al plan Pro (US$ 20 por mes) o mudarse a otro hosting.
 
-Hasta que haya un Supabase en la nube, la versión publicada muestra «Muy pronto». La web publicada no puede usar el Supabase de tu computadora. Cuando exista, cargá `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` en **Settings > Environment Variables** del proyecto y volvé a publicar.
+Hasta que haya un Supabase en la nube, la versión publicada muestra «Muy pronto». La web publicada no puede usar el Supabase de tu computadora.
+
+### Conectar el Supabase en la nube
+
+1. Creá un proyecto gratis en <https://supabase.com/dashboard>.
+2. Creá ahí las tablas, los permisos y el lugar para las fotos. Desde la raíz del repositorio:
+
+   ```bash
+   npx supabase login
+   npx supabase link
+   npx supabase db push --remote
+   ```
+
+   El último comando muestra qué migraciones va a aplicar y pide confirmar. Repetilo cada vez que se sume una migración.
+
+3. En Supabase, en **Authentication > Sign In / Providers > Email**, apagá **Confirm email**. El plan gratis no deja cambiar los mails sin un servicio de mails propio, y el mail que trae no incluye el código que pide la app.
+4. En Vercel, en **Settings > Environment Variables**, cargá `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (la que empieza con `sb_publishable_`). La clave secreta no va en Vercel.
+5. Volvé a publicar: **Deployments**, los tres puntos del último, **Redeploy**.
+
+Antes de invitar a otras personas: configurá un servicio de mails (SMTP) en Supabase, pegá los mails de `supabase/templates` y volvé a prender **Confirm email**. Hasta entonces no funciona «Me olvidé la contraseña».
 
 Para guardarla en la pantalla de inicio:
 
