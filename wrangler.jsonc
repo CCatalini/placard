@@ -1,0 +1,12 @@
+// Cloudflare Workers config: serves the exported web app as static files (no server code).
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  // Must match the Worker name in the Cloudflare dashboard.
+  "name": "placard",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./apps/mobile/dist",
+    // Expo Router resolves the routes in the browser.
+    "not_found_handling": "single-page-application",
+  },
+}

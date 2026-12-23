@@ -1,6 +1,6 @@
 # Placard
 
-App móvil de guardarropa inteligente. «Ya tenés con qué».
+App web instalable de guardarropa inteligente. «Ya tenés con qué».
 
 Estamos en el **MVP 1 (placard digital sin IA)**. Por ahora está la base del proyecto y una pantalla provisoria que confirma que el celular llega a Supabase.
 
@@ -10,13 +10,17 @@ Estamos en el **MVP 1 (placard digital sin IA)**. Por ahora está la base del pr
 apps/mobile        app: Expo SDK 58 + Expo Router, TypeScript estricto
   src/app/         pantallas (cada archivo es una ruta)
   src/lib/         código de apoyo
+  public/          página base, ícono y datos para instalar la versión web
 packages/shared    código compartido (hoy, la paleta de marca)
 supabase/
   config.jsonc     configuración del Supabase local
   migrations/      migraciones SQL
   tests/           pruebas de las tablas y sus permisos
   functions/       Edge Functions
+wrangler.jsonc     configuración para publicar la web en Cloudflare
 ```
+
+La versión web sale primero. El mismo código sirve después para App Store y Google Play.
 
 `apps/admin` (el panel interno) se crea en el MVP 5.
 
@@ -24,12 +28,22 @@ supabase/
 
 - **Node** 22.13 o más nuevo dentro de la versión 22 (también sirve 24.3+ o 26+). Con nvm: `nvm install`.
 - **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** abierto, para correr Supabase en tu computadora.
-- **Expo Go** en el celular, desde App Store o Google Play.
-- El celular y la computadora en la **misma red Wi-Fi**.
+- **Expo Go** en el celular (opcional, solo para probar la versión nativa), desde App Store o Google Play.
+- El celular y la computadora en la **misma red Wi-Fi**, si usás Expo Go.
 
 Todo es gratis. La CLI de Supabase se instala sola con `npm install`.
 
-## Correrla en tu celular
+## Verla en el navegador
+
+Con las dependencias instaladas (`npm install`):
+
+```bash
+npm run web
+```
+
+Se abre en <http://localhost:8081>. No hace falta Expo Go. Para que diga «Supabase conectado», seguí los pasos 2 y 3 de la sección siguiente.
+
+## Correrla en tu celular con Expo Go
 
 Todos los comandos van desde la raíz del repositorio.
 
@@ -65,11 +79,33 @@ Todos los comandos van desde la raíz del repositorio.
 
 **Está bien si** ves «Placard» sobre fondo rosado y el mensaje «Supabase conectado».
 
+## Publicarla en internet
+
+Se publica gratis en Cloudflare Workers. Se configura una sola vez; después, cada cambio que entra a `main` se publica solo.
+
+1. Creá una cuenta gratis en <https://dash.cloudflare.com/sign-up>.
+2. Entrá a **Workers & Pages**, **Create application**, elegí **GitHub** y después el repositorio `placard`.
+3. Completá:
+   - Nombre del proyecto: `placard` (tiene que ser igual al `name` de `wrangler.jsonc`).
+   - Build command: `npm run build:web`
+   - Deploy command: `npx wrangler deploy` (viene puesto).
+   - Root directory: dejalo como está (la raíz del repositorio).
+4. Tocá **Save and Deploy**. La dirección queda como `https://placard.TU-CUENTA.workers.dev`.
+
+Hasta que haya un Supabase en la nube, la versión publicada muestra «Muy pronto». La web publicada no puede usar el Supabase de tu computadora. Cuando exista, cargá `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` en **Settings > Build > Build variables and secrets** y volvé a publicar.
+
+Para guardarla en la pantalla de inicio:
+
+- **iPhone:** en Safari, Compartir y después «Agregar a inicio».
+- **Android:** en Chrome, menú de tres puntos y después «Agregar a la pantalla principal» o «Instalar app».
+
 ## Comandos
 
 | Comando             | Qué hace                                               |
 | ------------------- | ------------------------------------------------------ |
-| `npm run mobile`    | Arranca la app                                         |
+| `npm run mobile`    | Arranca la app para Expo Go                            |
+| `npm run web`       | Abre la app en el navegador                            |
+| `npm run build:web` | Genera la web para publicar, en `apps/mobile/dist`     |
 | `npm run check`     | Revisa formato, ESLint y tipos. Correlo antes de subir |
 | `npm run format`    | Corrige el formato con Prettier                        |
 | `npm run db:start`  | Levanta Supabase local                                 |

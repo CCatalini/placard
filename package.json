@@ -10,6 +10,8 @@
   ],
   "scripts": {
     "mobile": "npm run start --workspace @placard/mobile",
+    "web": "npm run web --workspace @placard/mobile",
+    "build:web": "npm run build:web --workspace @placard/mobile",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "format": "prettier --write .",

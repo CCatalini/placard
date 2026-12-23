@@ -7,13 +7,18 @@
     "scheme": "placard",
     "userInterfaceStyle": "light",
     "backgroundColor": "#FBEEF0",
-    "platforms": ["ios", "android"],
+    "platforms": ["ios", "android", "web"],
     "ios": {
       "bundleIdentifier": "ar.placard.app",
       "supportsTablet": false
     },
     "android": {
       "package": "ar.placard.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "lang": "es-AR"
     },
     "plugins": [
       "expo-router",
