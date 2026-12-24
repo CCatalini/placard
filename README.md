@@ -2,7 +2,7 @@
 
 App web instalable de guardarropa inteligente. «Ya tenés con qué».
 
-Estamos en el **MVP 4 (beta cerrada)**, que sale por la web. Ya se puede crear una cuenta, cargar varias prendas juntas a partir de sus fotos, buscarlas y filtrarlas, ver las olvidadas, marcar «Lo uso hoy» en la ficha de cada una y ver en Resumen cuánto usás tu ropa. La pestaña Outfits arma conjuntos con tus prendas según lo que pidas, la ocasión y el clima, con IA. Quien entra por primera vez ve una bienvenida, y desde Resumen, en «Tu cuenta», puede leer la política de privacidad y borrar su cuenta.
+Estamos en el **MVP 4 (beta cerrada)**, que sale por la web. Ya se puede crear una cuenta, cargar varias prendas juntas a partir de sus fotos, buscarlas y filtrarlas, ver las olvidadas, marcar «Lo uso hoy» en la ficha de cada una y ver en Resumen cuánto usás tu ropa. La pestaña Outfits arma conjuntos con tus prendas según lo que pidas, la ocasión y el clima, con IA, o te deja combinarlas a vos. Quien entra por primera vez ve una bienvenida, y desde Resumen, en «Tu cuenta», puede leer la política de privacidad y borrar su cuenta.
 
 ## Estructura
 
@@ -119,13 +119,19 @@ Las fotos van a un espacio privado de Supabase (`garment-photos`). Si ya tenías
 
 ## Cómo se arman los outfits
 
-En la base, los outfits se llaman `looks`. Se guardan todos los que la app muestra, y `saved` marca los que elegiste: así se mide cuántos se guardan (la meta del MVP 2 es 1 de cada 3).
+En **Crear** se elige entre **Con IA** y **Armarlo yo**. En los dos casos, un outfit es un vestido, o una prenda de arriba y una de abajo, más calzado, abrigo y accesorio si corresponden.
+
+En la base, los outfits se llaman `looks`. Se guardan todos los que muestra la IA, y `saved` marca los que elegiste: así se mide cuántos se guardan (la meta del MVP 2 es 1 de cada 3).
 
 ### Guardados y usados
 
 La pestaña tiene tres secciones: **Crear**, **Guardados** (separa los que ya usaste de las ideas sin estrenar) y **Usados** (ordenados por más usados o por los que hace más que no te ponés, con lo que más repetís). Dos outfits con las mismas prendas cuentan como el mismo.
 
 «Lo uso hoy» en un outfit anota un uso del outfit (`look_wears`) y uno de cada prenda (`wear_logs`). Al deshacerlo se conservan los usos que marcaste desde la ficha de una prenda y los de otro outfit del mismo día. Los cálculos están en `apps/mobile/src/features/outfits/history.ts`.
+
+### Armarlo yo
+
+No usa IA ni gasta pedidos. Cada tipo de prenda se cambia por separado, con las flechas o deslizando, y se puede filtrar por temporada, estilo y olvidadas. Las prendas sin temporada o estilo cargados no aparecen cuando filtrás por ese dato. El outfit se guarda en la base recién cuando tocás «Guardar» o «Lo uso hoy», con `source = 'manual'` y sin ocasión ni clima. Está en `apps/mobile/src/features/outfits/outfit-mixer.tsx`.
 
 ### Con IA
 
@@ -152,7 +158,7 @@ En el plan gratis, Google puede usar lo que recibe, fotos incluidas, para mejora
 
 **Probarla en tu computadora:** copiá `supabase/functions/.env.example` como `.env`, completá la clave y corré `npm run functions:serve` con Supabase andando.
 
-**Ver si la IA acierta:** en Supabase, en **Table Editor**, abrí la vista `look_results`. Muestra cuántos outfits de cada tipo se vieron, se guardaron y gustaron. La meta del MVP 2 es que `saved_percent` pase de 33. Los de `rules` son de cuando la app también armaba outfits con reglas.
+**Ver si la IA acierta:** en Supabase, en **Table Editor**, abrí la vista `look_results`. Muestra cuántos outfits de cada tipo se vieron, se guardaron y gustaron. La meta del MVP 2 es que `saved_percent` pase de 33. Los de `rules` son de cuando la app también armaba outfits con reglas. Los de `manual` no sirven para comparar: solo se anotan cuando los guardás o los usás.
 
 ## Beta cerrada
 

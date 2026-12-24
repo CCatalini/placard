@@ -5,8 +5,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { TabScreen } from '@/components/tab-screen';
 import { GarmentLoader } from '@/features/garments/garment-loader';
 import type { Garment } from '@/features/garments/garments';
+import { CreateOutfit } from '@/features/outfits/create-outfit';
 import { useSavedLooks } from '@/features/outfits/looks';
-import { OutfitBuilder } from '@/features/outfits/outfit-builder';
 import { SavedOutfits } from '@/features/outfits/saved-outfits';
 import { WornOutfits } from '@/features/outfits/worn-outfits';
 import { colors, fonts } from '@/lib/theme';
@@ -52,7 +52,7 @@ function Outfits({ garments, fixed }: { garments: Garment[]; fixed: Garment | un
       )}
       {/* Hidden instead of removed, to come back to the same outfits. */}
       <View style={[styles.view, view !== 'build' && styles.hidden]}>
-        <OutfitBuilder
+        <CreateOutfit
           garments={garments}
           today={today}
           fixed={fixed}

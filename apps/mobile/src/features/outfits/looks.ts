@@ -48,8 +48,11 @@ export function useSavedLooks() {
   return useQuery({ queryKey: SAVED_LOOKS_KEY, queryFn: fetchSavedLooks });
 }
 
+/** What an outfit was for. Only the ones she puts together go without it. */
+type LookRequest = Pick<Look, 'occasion' | 'weather' | 'isRainy' | 'prompt'>;
+
 type NewLooks = {
-  request: OutfitRequest;
+  request: LookRequest;
   source: Source;
   outfits: string[][];
   saved?: boolean;
@@ -64,7 +67,7 @@ type SaveChange =
   /** An outfit that was stored when it was shown, or that is already saved. */
   | { id: string; saved: boolean }
   /** One that couldn't be stored when it was shown. */
-  | { request: OutfitRequest; source: Source; garmentIds: string[] };
+  | { request: LookRequest; source: Source; garmentIds: string[] };
 
 export function useSaveLook() {
   const queryClient = useQueryClient();

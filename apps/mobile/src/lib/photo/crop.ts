@@ -3,6 +3,9 @@ export type Size = { width: number; height: number };
 /** Portrait frame shared by every garment photo, so the wardrobe grid looks even. */
 export const FRAME_ASPECT_RATIO = 3 / 4;
 
+/** Behind every cutout, so the wardrobe looks even. */
+export const BACKDROP = '#F7F2EF';
+
 export const MIN_ZOOM = 1;
 export const MAX_ZOOM = 4;
 

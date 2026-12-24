@@ -1,5 +1,5 @@
 import { type MeasuredColor, measureColor } from './color';
-import { type CropRect, FRAME_ASPECT_RATIO, type Size } from './crop';
+import { BACKDROP, type CropRect, FRAME_ASPECT_RATIO, type Size } from './crop';
 import {
   findGarmentBox,
   fitInside,
@@ -19,9 +19,6 @@ const PHOTO_SIZE = { width: 768, height: 1024 };
 const THUMB_SIZE = { width: 300, height: 400 };
 const PHOTO_QUALITY = 0.85;
 const THUMB_QUALITY = 0.8;
-
-/** Behind every cutout, so the wardrobe looks even. */
-const BACKDROP = '#F7F2EF';
 
 type Drawing = { canvas: HTMLCanvasElement; context: CanvasRenderingContext2D };
 

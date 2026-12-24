@@ -1,7 +1,7 @@
 -- Two users, Ana and Bea: each one must only reach her own looks.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(16);
+select plan(18);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'ana@example.com'),
@@ -36,10 +36,17 @@ select throws_ok(
   $$select public.create_looks('gym', 'mild', false, 'rules', '[[]]')$$,
   '23514', null, 'unknown occasion is rejected');
 select throws_ok(
+  $$select public.create_looks(null, null, false, 'ai', '[[]]')$$,
+  '23514', null, 'only the looks she builds herself go without an occasion');
+select throws_ok(
   $$select public.create_looks('uni', 'mild', false, 'rules',
     '[["10000000-0000-0000-0000-00000000000b"]]')$$,
   '23503', null, 'Ana cannot use Bea''s garment');
 select is((select count(*) from public.looks), 2::bigint, 'a failed look leaves nothing behind');
+select is(
+  cardinality(public.create_looks(null, null, false, 'manual',
+    '[["10000000-0000-0000-0000-00000000000a"]]', true)),
+  1, 'looks she builds herself have no occasion or weather');
 
 -- Bea -----------------------------------------------------------------------
 
