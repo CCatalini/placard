@@ -11,8 +11,9 @@ import {
 import { isGarment } from './garment-classes';
 import { findQualityIssues, type PhotoIssue } from './quality';
 import { toEmbedding } from './similarity';
-import type { PreparedPhoto, ProcessedPhoto } from './types';
+import type { Cutout, PreparedPhoto, ProcessedPhoto } from './types';
 import { loadVision, runVision } from './vision.web';
+import { findWornGarments, isWorn, keepMainObject } from './worn';
 
 const PHOTO_SIZE = { width: 768, height: 1024 };
 const THUMB_SIZE = { width: 300, height: 400 };
@@ -36,20 +37,28 @@ export function preloadPhotoChecks(): void {
  */
 export async function preparePhoto(uri: string, size: Size): Promise<PreparedPhoto> {
   const image = await loadImage(uri);
-  const mask = await findGarment(image, size);
-  const box = mask && findGarmentBox(mask, size);
+  const { masks, isWorn } = await findGarments(image, size);
+  const garments = masks.flatMap((mask) => {
+    const box = findGarmentBox(mask, size);
+    return box ? [{ mask, box }] : [];
+  });
 
-  const framed = draw(image, fitInside(getFrame(box, size), size), PHOTO_SIZE);
+  const framed = draw(image, fitInside(getFrame(garments[0]?.box ?? null, size), size), PHOTO_SIZE);
   const framedThumb = shrink(framed);
   const pixels = getPixels(framedThumb);
   const issues: PhotoIssue[] = findQualityIssues(pixels);
   if (!(await looksLikeGarment(pixels))) issues.unshift('not-a-garment');
 
-  const cutout = mask && box && cutOut(image, size, mask, getCenteredRect(box, PHOTO_SIZE));
+  const cutouts: Cutout[] = [];
+  for (const { mask, box } of garments) {
+    const cutout = cutOut(image, size, mask, getCenteredRect(box, PHOTO_SIZE));
+    cutouts.push(await finishCutout(cutout));
+  }
   return {
     framed: await encode(framed, framedThumb),
     issues,
-    ...(cutout ? await finishCutout(cutout) : { cutout: null, color: null, embedding: null }),
+    cutouts,
+    isWorn: isWorn && cutouts.length > 0,
   };
 }
 
@@ -66,13 +75,28 @@ async function loadImage(uri: string): Promise<HTMLImageElement> {
   return image;
 }
 
-async function findGarment(image: HTMLImageElement, size: Size): Promise<Mask | null> {
+type Garments = { masks: Mask[]; isWorn: boolean };
+
+async function findGarments(image: HTMLImageElement, size: Size): Promise<Garments> {
+  const input = { width: SEGMENT_SIZE, height: SEGMENT_SIZE };
+  const pixels = getPixels(draw(image, { x: 0, y: 0, ...size }, input));
   try {
-    const input = { width: SEGMENT_SIZE, height: SEGMENT_SIZE };
-    const data = await runVision('segment', getPixels(draw(image, { x: 0, y: 0, ...size }, input)));
-    return { data, ...input };
+    const object: Mask = { data: await runVision('segment', pixels), ...input };
+    const masks = await findClothesOnPerson(object, pixels);
+    if (masks.length > 0) return { masks, isWorn: true };
+    return { masks: [keepMainObject(object)], isWorn: false };
   } catch {
-    return null;
+    return { masks: [], isWorn: false };
+  }
+}
+
+/** Empty if nobody is wearing the garment, or if the models can't tell. */
+async function findClothesOnPerson(object: Mask, pixels: ImageData): Promise<Mask[]> {
+  try {
+    if (!isWorn(object, await runVision('findSkin', pixels))) return [];
+    return findWornGarments(await runVision('findClothes', pixels), object, pixels.data);
+  } catch {
+    return [];
   }
 }
 
@@ -117,9 +141,7 @@ function cutOut(image: HTMLImageElement, size: Size, mask: Mask, rect: CropRect)
   return result;
 }
 
-async function finishCutout(
-  cutout: Drawing,
-): Promise<Pick<PreparedPhoto, 'cutout' | 'color' | 'embedding'>> {
+async function finishCutout(cutout: Drawing): Promise<Cutout> {
   const color: MeasuredColor | null = measureColor(getPixels(shrink(cutout)));
 
   const photo = createDrawing(PHOTO_SIZE);
@@ -136,7 +158,7 @@ async function finishCutout(
     ({ features }) => toEmbedding(features),
     () => null,
   );
-  return { cutout: await encode(photo, thumb), color, embedding };
+  return { ...(await encode(photo, thumb)), color, embedding };
 }
 
 function createDrawing({ width, height }: Size): Drawing {

@@ -36,7 +36,10 @@ export function usePhotoQueue() {
 
   const analyze = useCallback(
     async (id: number, prepared: PreparedPhoto) => {
-      const analysis = await analyzeGarment(prepared.framed.photo);
+      // If someone is wearing the garment, only the garment is sent, not the person.
+      const [cutout] = prepared.cutouts;
+      const { photo } = prepared.isWorn && cutout ? cutout : prepared.framed;
+      const analysis = await analyzeGarment(photo);
       update(id, { analysis });
     },
     [update],

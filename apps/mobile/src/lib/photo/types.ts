@@ -8,14 +8,23 @@ export type ProcessedPhoto = {
   thumb: Blob;
 };
 
+/** A garment on its own, centered on a plain background. */
+export type Cutout = ProcessedPhoto & {
+  /** Of the garment, without the background. */
+  color: MeasuredColor | null;
+  /** See similarity.ts. */
+  embedding: number[] | null;
+};
+
 export type PreparedPhoto = {
-  /** The garment on its own, centered on a plain background. null when it can't be told apart. */
-  cutout: ProcessedPhoto | null;
+  /**
+   * Empty when the garment can't be told apart. There are two when someone is
+   * wearing, for example, a top and trousers: the most visible comes first.
+   */
+  cutouts: Cutout[];
+  /** Whether someone is wearing the garment. */
+  isWorn: boolean;
   /** The photo as it was taken, cropped around the garment. */
   framed: ProcessedPhoto;
   issues: PhotoIssue[];
-  /** Of the garment, without the background. null when there is no cutout. */
-  color: MeasuredColor | null;
-  /** See similarity.ts. null when there is no cutout. */
-  embedding: number[] | null;
 };

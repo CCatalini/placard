@@ -105,8 +105,8 @@ Todos los comandos van desde la raíz del repositorio.
 
 Con `npm run web` andando, entrá con tu cuenta y tocá **Sumar** en la pestaña Placard. Podés elegir hasta 20 fotos juntas. A cada una le pasa esto:
 
-1. **En el teléfono, sin mandar la foto a ningún lado:** avisa si no se ve una prenda o si salió movida, oscura o con mucha luz; le saca el fondo, la centra y mide el color. Son modelos gratis; [acá](apps/mobile/public/models/README.md) está de dónde salen. El código está en `apps/mobile/src/lib/photo`.
-2. **Con IA:** la función `supabase/functions/analyze-garment` le manda la foto a Gemini, que completa nombre, tipo, color, temporada y estilo, y avisa si la prenda está cortada o hay más de una. Si en el paso 1 no se vio una prenda, la foto no se manda, salvo que toques «Usar igual». Se activa junto con la de los outfits (ver [Con IA](#con-ia)). Sin ella, los datos se completan a mano.
+1. **En el teléfono, sin mandar la foto a ningún lado:** avisa si no se ve una prenda o si salió movida, oscura o con mucha luz; le saca el fondo, la centra y mide el color. Si alguien la tiene puesta, deja solo la prenda, sin la piel, el pelo ni el celular; si se ven dos, muestra la más grande y «Es la otra prenda» cambia a la otra. Son modelos gratis; [acá](apps/mobile/public/models/README.md) está de dónde salen. El código está en `apps/mobile/src/lib/photo`.
+2. **Con IA:** la función `supabase/functions/analyze-garment` le manda la foto a Gemini (si alguien tiene puesta la prenda, solo la prenda recortada), que completa nombre, tipo, color, temporada y estilo, y avisa si la prenda está cortada o hay más de una. Si en el paso 1 no se vio una prenda, la foto no se manda, salvo que toques «Usar igual». Se activa junto con la de los outfits (ver [Con IA](#con-ia)). Sin ella, los datos se completan a mano.
 3. **Confirmás los datos** y se guarda. Si se parece a una prenda que ya tenés, te avisa (`apps/mobile/src/features/garments/duplicates.ts`).
 
 A las prendas cargadas antes se les saca el fondo desde su ficha. Hasta entonces no cuentan para el aviso de repetida.
