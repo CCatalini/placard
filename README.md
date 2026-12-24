@@ -154,12 +154,7 @@ En el plan gratis, Google puede usar lo que recibe, fotos incluidas, para mejora
 
 **Borrar la cuenta.** Lo hace la función `supabase/functions/delete-account`: primero borra las fotos y después la cuenta, que se lleva todas las tablas. El botón aparece cuando la función está publicada (`npx supabase functions deploy`). No necesita claves.
 
-**Medición con PostHog.** Está apagada hasta que exista la clave, y solo mide a quien dijo que sí en la bienvenida o en «Tu cuenta». Los eventos están en `apps/mobile/src/lib/analytics.ts`: `app_opened`, `welcome_finished`, `garment_added`, `outfits_built`, `outfit_saved` y `worn_today`. Van con el id de la cuenta, sin nombre ni mail. Para activarla:
-
-1. Creá una cuenta gratis en <https://eu.posthog.com/signup>, sin tarjeta. El plan gratis incluye un millón de eventos por mes.
-2. En **Settings > Project > Privacy**, fijate que no guarde la dirección IP.
-3. Copiá la clave del proyecto (empieza con `phc_`) y cargala en Vercel como `EXPO_PUBLIC_POSTHOG_KEY`. Es pública: no es un secreto.
-4. Volvé a publicar: **Deployments**, los tres puntos del último, **Redeploy**.
+**Medición con PostHog.** Solo mide en la app publicada, y solo a quien dijo que sí en la bienvenida o en «Tu cuenta». Los eventos están en `apps/mobile/src/lib/analytics.ts`: `app_opened`, `welcome_finished`, `garment_added`, `outfits_built`, `outfit_saved` y `worn_today`. Van con el id de la cuenta, sin nombre ni mail. La clave está en `apps/mobile/.env.production`: es pública y solo sirve para mandar eventos. En PostHog, los eventos se ven en **Activity**. En **Settings > Project > Privacy**, fijate que no guarde la dirección IP.
 
 **Quién puede entrar.** Cualquiera que tenga la dirección puede crear una cuenta. Para cerrarla, en Supabase apagá **Allow new users to sign up** (en **Authentication > Sign In / Providers**) y prendelo solo mientras se registran las invitadas.
 
@@ -244,7 +239,7 @@ Para sumar una librería a la app, usá `npx expo install NOMBRE` dentro de `app
 
 - Todo lo que empieza con `EXPO_PUBLIC_` queda dentro de la app y cualquiera puede leerlo. Ahí solo van la URL, la clave publicable y la clave de proyecto de PostHog.
 - Los secretos (Gemini, Mercado Pago, clave secreta de Supabase) van solo en las Edge Functions, en `supabase/functions/.env`.
-- Los archivos `.env` no se suben a git. Los `.env.example` sí, sin claves reales.
+- Los archivos `.env` no se suben a git. La excepción es `apps/mobile/.env.production`, que solo tiene la clave pública de PostHog. Los `.env.example` sí, sin claves reales.
 
 ## Si algo falla
 
