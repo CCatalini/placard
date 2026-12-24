@@ -44,6 +44,21 @@ export async function readSavedSession(): Promise<Session | null> {
   }
 }
 
+/** Why the return from Google didn't sign her in, or null. Read once, when the app opens. */
+export const redirectError: Promise<unknown> = isWeb ? readRedirectError() : Promise.resolve(null);
+
+async function readRedirectError(): Promise<unknown> {
+  // Before supabase-js or the router change the address.
+  const hasCode = new URLSearchParams(window.location.search).has('code');
+  // It already ran by itself. This only waits for its result.
+  const { error } = await supabase.auth.initialize();
+  if (error) return error;
+  // supabase-js ignores the code without the key it saved on the way out, which
+  // is missing if the return lands in another browser.
+  if (hasCode && !(await readSavedSession())) return new Error('Sign-in code without its key');
+  return null;
+}
+
 /** Second client, only for resetting the password: its session stays out of the app. */
 export const recoveryClient = createClient(env.url, env.publishableKey, {
   auth: {

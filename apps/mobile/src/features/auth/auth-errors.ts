@@ -1,4 +1,8 @@
-import { isAuthError, isAuthRetryableFetchError } from '@supabase/supabase-js';
+import {
+  isAuthError,
+  isAuthImplicitGrantRedirectError,
+  isAuthRetryableFetchError,
+} from '@supabase/supabase-js';
 
 export const MIN_PASSWORD_LENGTH = 8;
 
@@ -26,6 +30,18 @@ export function getAuthErrorMessage(error: unknown): string {
   }
   const message = MESSAGES[getAuthErrorCode(error) ?? ''];
   return message ?? 'Algo salió mal. Probá de nuevo en un rato.';
+}
+
+/** Explains why coming back from Google didn't sign her in. */
+export function getRedirectErrorMessage(error: unknown): string {
+  if (isAuthRetryableFetchError(error)) return getAuthErrorMessage(error);
+  // supabase-js uses this class for every error that arrives in the address.
+  const details = isAuthImplicitGrantRedirectError(error) ? error.details : null;
+  if (details?.code === 'signup_disabled') return MESSAGES.signup_disabled!;
+  if (details?.error === 'access_denied') {
+    return 'No llegaste a entrar con Google. Probá de nuevo o usá tu mail.';
+  }
+  return 'No pudimos terminar de entrar con Google. Probá de nuevo.';
 }
 
 export function validateEmail(email: string): string | null {

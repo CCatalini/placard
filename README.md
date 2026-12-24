@@ -60,7 +60,7 @@ Los mails traen un código y no un link porque en iPhone el link abre Safari, y 
 
 Esto se configura en el Supabase de la nube, cuando exista:
 
-- **Google:** se activa en los proveedores de **Authentication**, con las credenciales de Google. El botón «Continuar con Google» aparece solo cuando está activado, por ahora únicamente en la versión web.
+- **Google:** seguí [Activar «Continuar con Google»](#activar-continuar-con-google).
 - **Dirección de la app:** va en la configuración de URL de **Authentication**. Sin eso, Google no puede volver a la app.
 - **Mails:** el servicio incluido solo escribe a miembros del equipo, hasta 2 por hora, y en el plan gratis no deja cambiar el texto. Para mandar los códigos a otras personas hace falta [conectar un servicio de mails](https://supabase.com/docs/guides/auth/auth-smtp) y pegar los textos de `supabase/templates/`.
 - **Contraseñas:** poné 8 caracteres como mínimo, igual que en `supabase/config.jsonc`.
@@ -194,6 +194,25 @@ Hasta que haya un Supabase en la nube, la versión publicada muestra «Muy pront
 5. Volvé a publicar: **Deployments**, los tres puntos del último, **Redeploy**.
 
 Antes de invitar a otras personas: configurá un servicio de mails (SMTP) en Supabase, pegá los mails de `supabase/templates` y volvé a prender **Confirm email**. Hasta entonces no funciona «Me olvidé la contraseña».
+
+### Activar «Continuar con Google»
+
+Es gratis. El botón aparece solo en la app cuando terminás, sin volver a publicar. Por ahora funciona únicamente en la versión web.
+
+1. **Dirección de la app.** En Supabase, en **Authentication > URL Configuration**, poné `https://placard-iota.vercel.app` en **Site URL** y `https://placard-iota.vercel.app/**` en **Redirect URLs**.
+2. **Dirección de vuelta.** En **Authentication > Sign In / Providers > Google**, copiá la **Callback URL**. Termina en `/auth/v1/callback`. Dejá esa pestaña abierta.
+3. **Proyecto de Google.** Entrá a <https://console.cloud.google.com/auth/overview>, creá un proyecto llamado `Placard` y tocá **Get started**. Completá el nombre de la app, tu mail y, en **Audience**, elegí **External**.
+4. **Credenciales.** En **Clients**, creá un cliente de tipo **Web application**:
+   - **Authorized JavaScript origins:** `https://placard-iota.vercel.app`
+   - **Authorized redirect URIs:** la dirección que copiaste en el paso 2.
+5. **Unir las dos partes.** Copiá el **Client ID** y el **Client secret** en la pestaña de Supabase, activá Google y guardá. El secreto va solo ahí: no lo pongas en Vercel, en el repositorio ni en un chat.
+6. **Abrirlo a otras personas.** En Google, en **Audience**, tocá **Publish app**. Placard pide solo nombre, mail y foto, que no necesitan la revisión de Google.
+
+Quien ya tenía cuenta con mail y contraseña entra a la misma cuenta si usa Google con ese mail. Por eso, antes de invitar a otras personas, volvé a prender **Confirm email**: si no, alguien podría crear antes una cuenta con un mail ajeno.
+
+La pantalla de Google va a decir que entrás a una dirección terminada en `supabase.co`. Para que diga «Placard» hay que [verificar la marca](https://support.google.com/cloud/answer/15549945), y conviene hacerlo con el dominio propio.
+
+Si Google muestra `redirect_uri_mismatch`, la dirección del paso 4 no es igual a la del paso 2.
 
 Para guardarla en la pantalla de inicio:
 

@@ -1,13 +1,18 @@
 import { useQuery } from '@tanstack/react-query';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { useEffect } from 'react';
+import { Image, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { FormMessage } from '@/components/form-message';
 import { getSupabaseEnv } from '@/lib/env';
-import { supabase } from '@/lib/supabase';
+import { redirectError, supabase } from '@/lib/supabase';
 import { colors, fonts } from '@/lib/theme';
 
+import { getRedirectErrorMessage } from './auth-errors';
 import { useAuthAction } from './use-auth-action';
+
+// The failure of a return belongs to the first form that shows it, not to every one.
+let hasReadRedirect = false;
 
 /** Asks Supabase whether Google is set up, so the button never leads to an error page. */
 async function fetchIsGoogleEnabled(): Promise<boolean> {
@@ -29,7 +34,15 @@ export function GoogleSignIn() {
     enabled: Platform.OS === 'web',
     staleTime: Infinity,
   });
-  const { isPending, error, run } = useAuthAction();
+  const { isPending, error, setError, run } = useAuthAction();
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || hasReadRedirect) return;
+    hasReadRedirect = true;
+    void redirectError.then((failure) => {
+      if (failure) setError(getRedirectErrorMessage(failure));
+    });
+  }, [setError]);
 
   if (!isEnabled) return null;
 
@@ -46,18 +59,22 @@ export function GoogleSignIn() {
   return (
     <View style={styles.container}>
       <Text style={styles.separator}>o</Text>
+      <FormMessage text={error} />
       <Button
         label="Continuar con Google"
-        variant="secondary"
+        variant="google"
+        icon={
+          <Image source={require('../../../assets/google-logo.png')} alt="" style={styles.logo} />
+        }
         isLoading={isPending}
         onPress={signIn}
       />
-      <FormMessage text={error} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { gap: 16 },
+  logo: { width: 20, height: 20 },
   separator: { textAlign: 'center', fontFamily: fonts.body, fontSize: 15, color: colors.wine },
 });
