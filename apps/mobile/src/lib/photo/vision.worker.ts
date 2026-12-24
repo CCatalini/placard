@@ -7,6 +7,9 @@ import type { GraphModel } from '@tensorflow/tfjs-converter';
 export type VisionTasks = {
   load: { input: null; output: null };
   segment: { input: ImageData; output: Float32Array };
+  /** Skin or hair. */
+  findSkin: { input: ImageData; output: Float32Array };
+  findClothes: { input: ImageData; output: Float32Array };
   describe: { input: ImageData; output: { probabilities: Float32Array; features: Float32Array } };
 };
 
@@ -17,13 +20,15 @@ export type VisionRequest = {
 export type VisionResponse = { id: number; output?: unknown; error?: string };
 
 const DESCRIBE_SIZE = 224;
+const PEOPLE_SIZE = 256;
 const FEATURES_NODE = 'module_apply_default/MobilenetV2/Logits/AvgPool';
 const LOGITS_NODE = 'module_apply_default/MobilenetV2/Logits/output';
 
 type Tf = typeof import('@tensorflow/tfjs-core');
-type Models = { tf: Tf; garmentCheck: GraphModel; background: GraphModel };
+type Models = { tf: Tf; garmentCheck: GraphModel; background: GraphModel; people: GraphModel };
 
 let loading: Promise<Models> | null = null;
+let loadingClothes: Promise<GraphModel> | null = null;
 
 const scope = self as unknown as {
   onmessage: ((event: MessageEvent<VisionRequest>) => void) | null;
@@ -47,6 +52,14 @@ async function run(request: VisionRequest) {
   });
   const models = await loading;
   if (request.task === 'segment') return segment(models, request.input);
+  if (request.task === 'findSkin') return findSkin(models, request.input);
+  if (request.task === 'findClothes') {
+    loadingClothes ??= loadClothes(request.origin).catch((error: unknown) => {
+      loadingClothes = null;
+      throw error;
+    });
+    return findClothes(models.tf, await loadingClothes, request.input);
+  }
   if (request.task === 'describe') return describe(models, request.input);
   return null;
 }
@@ -59,11 +72,18 @@ async function load(origin: string): Promise<Models> {
   ]);
   setWasmPaths(`${origin}/models/tfjs/`);
   if (!(await tf.setBackend('wasm'))) throw new Error('WebAssembly is not available');
-  const [garmentCheck, background] = await Promise.all([
+  const [garmentCheck, background, people] = await Promise.all([
     loadGraphModel(`${origin}/models/garment-check/model.json`),
     loadGraphModel(`${origin}/models/background/model.json`),
+    loadGraphModel(`${origin}/models/people/model.json`),
   ]);
-  return { tf, garmentCheck, background };
+  return { tf, garmentCheck, background, people };
+}
+
+/** It weighs 29 MB, so it is downloaded only when someone is wearing the garment. */
+async function loadClothes(origin: string): Promise<GraphModel> {
+  const { loadGraphModel } = await import('@tensorflow/tfjs-converter');
+  return loadGraphModel(`${origin}/models/clothes/model.json`);
 }
 
 /** For each pixel of a photo of SEGMENT_SIZE, how likely it is to be part of the main object. */
@@ -79,6 +99,28 @@ async function segment({ tf, background }: Models, pixels: ImageData): Promise<F
     return background.predict(tf.expandDims(input)) as Tensor4D;
   });
   return read(mask);
+}
+
+/** For each pixel, how likely it is to be the skin or the hair of a person. */
+async function findSkin({ tf, people }: Models, pixels: ImageData): Promise<Float32Array> {
+  const skin = tf.tidy(() => {
+    const image = tf.div<Tensor3D>(tf.browser.fromPixels(pixels), 255);
+    const input = tf.expandDims(tf.image.resizeBilinear(image, [PEOPLE_SIZE, PEOPLE_SIZE]));
+    // Background, hair, body, face, clothes and other things.
+    const kinds = people.predict(input) as Tensor4D;
+    const bare = tf.sum<Tensor4D>(tf.slice(kinds, [0, 0, 0, 1], [1, -1, -1, 3]), 3, true);
+    return tf.image.resizeBilinear(bare, [pixels.height, pixels.width]);
+  });
+  return read(skin);
+}
+
+/** For each pixel, the probability of each kind of clothes. See worn.ts. */
+async function findClothes(tf: Tf, clothes: GraphModel, pixels: ImageData): Promise<Float32Array> {
+  const kinds = tf.tidy(() => {
+    const image = tf.sub(tf.div(tf.browser.fromPixels(pixels), 127.5), 1);
+    return clothes.predict(tf.expandDims(image)) as Tensor4D;
+  });
+  return read(kinds);
 }
 
 /** The probability of each ImageNet class, and the features behind them. */

@@ -14,7 +14,7 @@ import { useSession } from '@/features/auth/session';
 import { FRAME_ASPECT_RATIO, type Framing, getCropRect, INITIAL_FRAMING } from '@/lib/photo/crop';
 import { framePhoto } from '@/lib/photo/process-photo';
 import type { PhotoIssue } from '@/lib/photo/quality';
-import type { PreparedPhoto, ProcessedPhoto } from '@/lib/photo/types';
+import type { Cutout, PreparedPhoto, ProcessedPhoto } from '@/lib/photo/types';
 import { colors, fonts } from '@/lib/theme';
 import { useBlobUrl } from '@/lib/use-blob-url';
 
@@ -108,7 +108,7 @@ export function NewGarment({ photo, hasNext, onRetake, onAnalyze, onDone }: Prop
   if (analysis === undefined && !isManual) {
     return (
       <>
-        <Waiting blob={(prepared.cutout ?? prepared.framed).thumb} text="Mirando cómo es…" />
+        <Waiting blob={(prepared.cutouts[0] ?? prepared.framed).thumb} text="Mirando cómo es…" />
         <Button label="Completar yo" variant="link" onPress={() => setIsManual(true)} />
       </>
     );
@@ -136,11 +136,14 @@ type ConfirmProps = Pick<Props, 'hasNext' | 'onDone'> & {
 function ConfirmGarment({ source, prepared, analysis, warnings, hasNext, onDone }: ConfirmProps) {
   const { session } = useSession();
   const createGarment = useCreateGarment(session?.user.id ?? '');
-  const { cutout, framed, color, embedding } = prepared;
+  const { cutouts, framed } = prepared;
+  const [cutout, setCutout] = useState<Cutout | null>(cutouts[0] ?? null);
+  const otherCutout = cutouts.find((item) => item !== cutout);
   const [photo, setPhoto] = useState<ProcessedPhoto>(cutout ?? framed);
   const [isFraming, setIsFraming] = useState(false);
-  const suggestion = analysis?.details ?? null;
-  const duplicate = useDuplicate(prepared);
+  // The AI looked at the first garment.
+  const suggestion = cutout === (cutouts[0] ?? null) ? (analysis?.details ?? null) : null;
+  const duplicate = useDuplicate(cutout);
 
   if (isFraming) {
     return (
@@ -160,7 +163,11 @@ function ConfirmGarment({ source, prepared, analysis, warnings, hasNext, onDone 
       {
         details,
         photo,
-        extras: { embedding, ai_details: suggestion, photo_warnings: warnings },
+        extras: {
+          embedding: cutout?.embedding ?? null,
+          ai_details: suggestion,
+          photo_warnings: warnings,
+        },
       },
       { onSuccess: onDone },
     );
@@ -177,6 +184,16 @@ function ConfirmGarment({ source, prepared, analysis, warnings, hasNext, onDone 
             onPress={() => setPhoto(photo === cutout ? framed : cutout)}
           />
         )}
+        {otherCutout && (
+          <Button
+            label="Es la otra prenda"
+            variant="link"
+            onPress={() => {
+              setCutout(otherCutout);
+              setPhoto(otherCutout);
+            }}
+          />
+        )}
         <Button label="Acomodar a mano" variant="link" onPress={() => setIsFraming(true)} />
       </View>
       {duplicate && <DuplicateNotice garment={duplicate} onSkip={onDone} />}
@@ -186,10 +203,12 @@ function ConfirmGarment({ source, prepared, analysis, warnings, hasNext, onDone 
         </Text>
       )}
       <GarmentDetailsForm
+        // The details of one garment don't fit the other.
+        key={cutouts.findIndex((item) => item === cutout)}
         initialDetails={{
           ...suggestion,
-          color_name: suggestion?.color_name ?? color?.name ?? null,
-          color_hex: color?.hex ?? null,
+          color_name: suggestion?.color_name ?? cutout?.color?.name ?? null,
+          color_hex: cutout?.color?.hex ?? null,
         }}
         submitLabel={hasNext ? 'Guardar y seguir' : 'Guardar prenda'}
         isSaving={createGarment.isPending}
@@ -209,10 +228,11 @@ function ConfirmGarment({ source, prepared, analysis, warnings, hasNext, onDone 
   );
 }
 
-function useDuplicate({ embedding, color }: PreparedPhoto): Garment | null {
+function useDuplicate(cutout: Cutout | null): Garment | null {
   const { data: garments = [] } = useGarments();
   const { data: embeddings = {} } = useGarmentEmbeddings();
-  if (!embedding) return null;
+  if (!cutout?.embedding) return null;
+  const { embedding, color } = cutout;
   return findDuplicate({ embedding, color_hex: color?.hex ?? null }, garments, embeddings);
 }
 

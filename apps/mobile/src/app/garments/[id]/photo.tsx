@@ -42,7 +42,7 @@ function CutOut({ garment, onDone }: { garment: Garment; onDone: () => void }) {
     gcTime: 0,
   });
   const replacePhoto = useReplacePhoto(session?.user.id ?? '', garment);
-  const cutout = prepared?.cutout ?? null;
+  const cutout = prepared?.cutouts[0] ?? null;
   const previewUrl = useBlobUrl(cutout?.photo ?? null);
 
   if (isError || hasNoPhoto) {
@@ -73,7 +73,7 @@ function CutOut({ garment, onDone }: { garment: Garment; onDone: () => void }) {
         label="Usar esta"
         isLoading={replacePhoto.isPending}
         onPress={() =>
-          replacePhoto.mutate({ cutout, embedding: prepared.embedding }, { onSuccess: onDone })
+          replacePhoto.mutate({ cutout, embedding: cutout.embedding }, { onSuccess: onDone })
         }
       />
       <Button
