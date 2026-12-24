@@ -1,9 +1,11 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { type QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import type { PhotoIssue } from '@/lib/photo/quality';
 import type { ProcessedPhoto } from '@/lib/photo/types';
 import { removeGarmentPhoto, uploadGarmentPhoto } from '@/lib/photo/upload-garment-photo';
 import { supabase } from '@/lib/supabase';
 
+import type { GarmentSuggestion } from './analysis';
 import type { Category, Formality, Season } from './options';
 import { getGarmentTitle } from './title';
 import type { Usage } from './usage';
@@ -17,6 +19,17 @@ export type GarmentDetails = {
   seasons: Season[] | null;
   formality: Formality | null;
 };
+
+/** What comes with a new garment, apart from what the user fills in. */
+export type GarmentExtras = {
+  embedding: number[] | null;
+  /** What the AI suggested. */
+  ai_details: GarmentSuggestion | null;
+  /** Warnings that the user dismissed. */
+  photo_warnings: PhotoIssue[];
+};
+
+export type NewGarment = { details: GarmentDetails; photo: ProcessedPhoto; extras: GarmentExtras };
 
 type GarmentRow = GarmentDetails & {
   id: string;
@@ -35,6 +48,11 @@ export type Garment = GarmentWithThumb & Usage;
 const GARMENTS_KEY = ['garments'];
 // Apart from the garments, so logging a use doesn't download the photos again.
 const USAGE_KEY = ['garment-usage'];
+// Apart too: only needed when adding garments.
+const EMBEDDINGS_KEY = ['garment-embeddings'];
+// The app is published before the migrations: until add_smart_upload is applied,
+// garments are saved without the extras.
+const MISSING_COLUMN = 'PGRST204';
 const PHOTO_URL_SECONDS = 60 * 60;
 // Every fetch signs new URLs, which downloads the photos again. Half the life
 // of a URL keeps them cached and always renewed in time.
@@ -84,10 +102,44 @@ export function useGarmentPhoto(path: string | null) {
 export function useCreateGarment(userId: string) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (garment: { details: GarmentDetails; photo: ProcessedPhoto }) =>
-      createGarment(userId, garment.details, garment.photo),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: GARMENTS_KEY }),
+    mutationFn: (garment: NewGarment) => createGarment(userId, garment),
+    onSuccess: () => refreshGarments(queryClient),
   });
+}
+
+/** What each garment looks like, by its id. Garments without a cutout aren't there. */
+export function useGarmentEmbeddings() {
+  return useQuery({ queryKey: EMBEDDINGS_KEY, queryFn: fetchEmbeddings, staleTime: Infinity });
+}
+
+/** Replaces the photo of a garment with its cutout. */
+export function useReplacePhoto(userId: string, garment: Garment) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (photo: { cutout: ProcessedPhoto; embedding: number[] | null }) => {
+      const paths = await uploadGarmentPhoto(supabase, userId, photo.cutout);
+      const { error } = await supabase
+        .from('garments')
+        .update({ ...paths, embedding: photo.embedding })
+        .eq('id', garment.id)
+        .select('id')
+        .single();
+      if (error) {
+        await removeGarmentPhoto(supabase, paths);
+        throw error;
+      }
+      const { photo_path, thumb_path } = garment;
+      if (photo_path && thumb_path) await removeGarmentPhoto(supabase, { photo_path, thumb_path });
+    },
+    onSuccess: () => refreshGarments(queryClient),
+  });
+}
+
+function refreshGarments(queryClient: QueryClient) {
+  return Promise.all([
+    queryClient.invalidateQueries({ queryKey: GARMENTS_KEY }),
+    queryClient.invalidateQueries({ queryKey: EMBEDDINGS_KEY }),
+  ]);
 }
 
 export function useUpdateGarment(id: string) {
@@ -214,13 +266,26 @@ async function fetchUsage(): Promise<Record<string, Usage>> {
   );
 }
 
+async function fetchEmbeddings(): Promise<Record<string, number[]>> {
+  const { data, error } = await supabase
+    .from('garments')
+    .select('id, embedding')
+    .eq('status', 'active')
+    .not('embedding', 'is', null)
+    .overrideTypes<{ id: string; embedding: number[] }[], { merge: false }>();
+  if (error) throw error;
+  return Object.fromEntries(data.map(({ id, embedding }) => [id, embedding]));
+}
+
 async function createGarment(
   userId: string,
-  details: GarmentDetails,
-  photo: ProcessedPhoto,
+  { details, photo, extras }: NewGarment,
 ): Promise<void> {
   const paths = await uploadGarmentPhoto(supabase, userId, photo);
-  const { error } = await supabase.from('garments').insert({ ...details, ...paths });
+  let { error } = await supabase.from('garments').insert({ ...details, ...extras, ...paths });
+  if (error?.code === MISSING_COLUMN) {
+    ({ error } = await supabase.from('garments').insert({ ...details, ...paths }));
+  }
   if (error) {
     await removeGarmentPhoto(supabase, paths);
     throw error;

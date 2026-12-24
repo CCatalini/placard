@@ -1,6 +1,7 @@
 export type QualityIssue = 'blurry' | 'dark' | 'overexposed';
 
-export type PhotoIssue = QualityIssue | 'not-a-garment';
+/** Only the AI finds the last two. */
+export type PhotoIssue = QualityIssue | 'not-a-garment' | 'several-garments' | 'cut-off';
 
 /** RGBA pixels, as returned by a canvas. */
 export type Pixels = { data: ArrayLike<number>; width: number; height: number };

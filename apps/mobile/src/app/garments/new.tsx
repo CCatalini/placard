@@ -1,119 +1,77 @@
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import {
-  Image,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { Image, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
 import { FormMessage } from '@/components/form-message';
-import { PhotoFramer } from '@/components/photo-framer';
-import { useSession } from '@/features/auth/session';
-import { GarmentDetailsForm } from '@/features/garments/garment-details-form';
-import { useCreateGarment } from '@/features/garments/garments';
-import {
-  FRAME_ASPECT_RATIO,
-  type Framing,
-  getCropRect,
-  INITIAL_FRAMING,
-  type Size,
-} from '@/lib/photo/crop';
-import { preloadPhotoChecks, processPhoto } from '@/lib/photo/process-photo';
-import type { PhotoIssue } from '@/lib/photo/quality';
-import type { ProcessedPhoto } from '@/lib/photo/types';
+import { isAnalysisAvailable } from '@/features/garments/analysis';
+import { NewGarment } from '@/features/garments/new-garment';
+import { type SourcePhoto, usePhotoQueue } from '@/features/garments/photo-queue';
+import { preloadPhotoChecks } from '@/lib/photo/process-photo';
 import { colors, fonts } from '@/lib/theme';
 
 const TIPS = [
-  'Una sola prenda, estirada o colgada.',
+  'Una sola prenda por foto, estirada o colgada.',
   'Con luz de día, cerca de una ventana.',
-  'Sobre un fondo liso, que se vea entera.',
+  'Que se vea entera. El fondo lo saco yo.',
 ];
 
-const ISSUE_MESSAGES: Record<PhotoIssue, string> = {
-  'not-a-garment':
-    'No veo una prenda en la foto. Fijate que se vea entera y que no haya otras cosas.',
-  blurry: 'Salió un poco movida o fuera de foco. Apoyá bien el celu y probá de nuevo.',
-  dark: 'Quedó oscura. Acercate a una ventana o prendé la luz.',
-  overexposed: 'Tiene demasiada luz y se pierden los detalles. Probá sin sol directo.',
-};
+const MAX_PHOTOS = 20;
 
-type Source = { uri: string; size: Size };
-type Result = ProcessedPhoto & { previewUri: string };
-
-type Step =
-  | { name: 'guide' }
-  | { name: 'framing'; source: Source }
-  | { name: 'review'; source: Source; result: Result }
-  | { name: 'details'; result: Result };
+const goToWardrobe = () => router.dismissTo('/');
 
 export default function NewGarmentScreen() {
-  const window = useWindowDimensions();
-  const { session } = useSession();
-  const createGarment = useCreateGarment(session?.user.id ?? '');
-  const [step, setStep] = useState<Step>({ name: 'guide' });
-  const [framing, setFraming] = useState<Framing>(INITIAL_FRAMING);
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const sourceUri = 'source' in step ? step.source.uri : null;
-  const previewUri = 'result' in step ? step.result.previewUri : null;
-  useObjectUrlCleanup(sourceUri);
-  useObjectUrlCleanup(previewUri);
+  const { photos, add, replace, remove, analyze } = usePhotoQueue();
+  const [doneCount, setDoneCount] = useState(0);
+  const [message, setMessage] = useState<string | null>(null);
+  const usesAi = useUsesAi();
+  const current = photos[0];
+  const total = doneCount + photos.length;
 
   useEffect(preloadPhotoChecks, []);
 
-  const isBusy = isProcessing || createGarment.isPending;
-
-  // Leaves room for the title and the buttons on small phones.
-  const frameWidth = Math.round(
-    Math.min(window.width - 48, 360, Math.max(160, (window.height - 400) * FRAME_ASPECT_RATIO)),
-  );
-  const frame = { width: frameWidth, height: Math.round(frameWidth / FRAME_ASPECT_RATIO) };
-
   // Browsers only open the camera or the gallery directly from a tap.
-  async function pickPhoto(from: 'camera' | 'library') {
-    setError(null);
+  async function pickPhotos(from: 'camera' | 'library', replacedId?: number) {
+    setMessage(null);
     try {
       const picked =
         from === 'camera'
           ? await ImagePicker.launchCameraAsync({ cameraType: ImagePicker.CameraType.back })
-          : await ImagePicker.launchImageLibraryAsync();
-      const asset = picked.assets?.[0];
-      if (!asset) return;
-      if (!asset.width || !asset.height) throw new Error('The browser cannot read this photo');
-      setFraming(INITIAL_FRAMING);
-      setStep({
-        name: 'framing',
-        source: { uri: asset.uri, size: { width: asset.width, height: asset.height } },
-      });
+          : await ImagePicker.launchImageLibraryAsync({
+              allowsMultipleSelection: true,
+              selectionLimit: MAX_PHOTOS,
+            });
+      const assets = picked.assets ?? [];
+      const readable: SourcePhoto[] = assets
+        .filter(({ width, height }) => width && height)
+        .map(({ uri, width, height }) => ({ uri, size: { width, height } }));
+      const chosen = readable.slice(0, MAX_PHOTOS);
+      readable.slice(MAX_PHOTOS).forEach(({ uri }) => URL.revokeObjectURL(uri));
+
+      if (replacedId !== undefined && chosen[0]) replace(replacedId, chosen[0]);
+      else add(chosen);
+
+      if (readable.length > MAX_PHOTOS) {
+        setMessage(`Van de a ${MAX_PHOTOS}. Tomé las primeras; después sumás el resto.`);
+      } else if (assets.length > readable.length) {
+        setMessage(
+          assets.length === 1
+            ? 'No pude abrir esa foto. Probá con otra o sacá una nueva.'
+            : 'Hubo fotos que no pude abrir. Seguimos con las demás.',
+        );
+      }
     } catch {
-      setError('No pude abrir esa foto. Probá con otra o sacá una nueva.');
+      setMessage('No pude abrir esa foto. Probá con otra o sacá una nueva.');
     }
   }
 
-  async function confirmFraming(source: Source) {
-    setError(null);
-    setIsProcessing(true);
-    try {
-      const processed = await processPhoto(source.uri, getCropRect(framing, source.size, frame));
-      const result = { ...processed, previewUri: URL.createObjectURL(processed.photo) };
-      setStep(
-        processed.issues.length > 0
-          ? { name: 'review', source, result }
-          : { name: 'details', result },
-      );
-    } catch {
-      setError('No pude preparar la foto. Probá con otra.');
-    } finally {
-      setIsProcessing(false);
-    }
+  function finish(id: number) {
+    setMessage(null);
+    if (photos.length === 1) return goToWardrobe();
+    setDoneCount((count) => count + 1);
+    remove(id);
   }
 
   if (Platform.OS !== 'web') {
@@ -126,15 +84,32 @@ export default function NewGarmentScreen() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      {/* The key takes every step back to the top. */}
+      {/* The key takes every garment back to the top. */}
       <ScrollView
-        key={step.name}
+        key={current?.id ?? 'guide'}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        {step.name === 'guide' && (
+        {current ? (
           <>
-            <Text style={styles.title}>Sumá una prenda</Text>
+            {total > 1 && (
+              <Text role="status" style={styles.progress}>
+                {`Prenda ${doneCount + 1} de ${total}`}
+              </Text>
+            )}
+            <NewGarment
+              photo={current}
+              hasNext={photos.length > 1}
+              onRetake={() => pickPhotos('camera', current.id)}
+              onAnalyze={(prepared) => analyze(current.id, prepared)}
+              onDone={() => finish(current.id)}
+            />
+          </>
+        ) : (
+          <>
+            <Text role="heading" aria-level={1} style={styles.title}>
+              Sumá prendas
+            </Text>
             <Image
               source={require('../../../assets/photo-guide.png')}
               accessibilityLabel="Ejemplo: una remera estirada, entera y centrada en el marco"
@@ -147,127 +122,59 @@ export default function NewGarmentScreen() {
                 </Text>
               ))}
             </View>
+            {usesAi && (
+              <Text style={styles.note}>
+                Para completar los datos, le mando la foto a la IA de Google. Que se vea solo la
+                ropa.
+              </Text>
+            )}
             <View style={styles.actions}>
-              <Button label="Sacar foto" onPress={() => pickPhoto('camera')} />
+              <Button label="Sacar foto" onPress={() => pickPhotos('camera')} />
               <Button
-                label="Elegir de la galería"
+                label="Elegir varias de la galería"
                 variant="secondary"
-                onPress={() => pickPhoto('library')}
+                onPress={() => pickPhotos('library')}
               />
             </View>
           </>
         )}
 
-        {step.name === 'framing' && (
-          <>
-            <Text style={styles.title}>Acomodala en el marco</Text>
-            <Text style={styles.text}>Movela con un dedo y agrandala con dos.</Text>
-            <PhotoFramer
-              uri={step.source.uri}
-              image={step.source.size}
-              frame={frame}
-              framing={framing}
-              onChange={setFraming}
-            />
-            <View style={styles.actions}>
-              <Button
-                label="Listo"
-                isLoading={isProcessing}
-                onPress={() => confirmFraming(step.source)}
-              />
-              <Button
-                label="Cambiar foto"
-                variant="secondary"
-                disabled={isProcessing}
-                onPress={() => setStep({ name: 'guide' })}
-              />
-            </View>
-          </>
-        )}
-
-        {step.name === 'review' && (
-          <>
-            <Text style={styles.title}>¿La sacamos de nuevo?</Text>
-            <Image
-              source={{ uri: step.result.previewUri }}
-              accessibilityLabel="Tu foto"
-              style={[styles.preview, frame]}
-            />
-            <View style={styles.warning}>
-              {step.result.issues.map((issue) => (
-                <Text key={issue} style={styles.text}>
-                  {ISSUE_MESSAGES[issue]}
-                </Text>
-              ))}
-            </View>
-            <View style={styles.actions}>
-              <Button label="Sacar otra" onPress={() => pickPhoto('camera')} />
-              <Button
-                label="Usar igual"
-                variant="secondary"
-                onPress={() => setStep({ name: 'details', result: step.result })}
-              />
-            </View>
-          </>
-        )}
-
-        {step.name === 'details' && (
-          <>
-            <Text style={styles.title}>Contanos cómo es</Text>
-            <Image
-              source={{ uri: step.result.previewUri }}
-              accessibilityLabel="Tu foto, como se va a ver en el placard"
-              style={styles.example}
-            />
-            <GarmentDetailsForm
-              isSaving={createGarment.isPending}
-              error={
-                createGarment.isError
-                  ? 'No pude guardar la prenda. Fijate la conexión y probá de nuevo.'
-                  : null
-              }
-              onSubmit={(details) =>
-                createGarment.mutate(
-                  { details, photo: step.result },
-                  { onSuccess: () => router.dismissTo('/') },
-                )
-              }
-            />
-          </>
-        )}
-
-        <FormMessage text={error} />
-        {!isBusy && (
-          <Button label="Cancelar" variant="link" onPress={() => router.dismissTo('/')} />
-        )}
+        <FormMessage text={message} />
+        <Button
+          label={doneCount > 0 ? 'Terminar acá' : 'Cancelar'}
+          variant="link"
+          onPress={goToWardrobe}
+        />
       </ScrollView>
     </SafeAreaView>
   );
 }
 
-/** Frees the memory of a photo once the screen stops using it. */
-function useObjectUrlCleanup(uri: string | null) {
+/** Whether the photos go to the AI, to tell the user before she picks them. */
+function useUsesAi(): boolean {
+  const [usesAi, setUsesAi] = useState(false);
   useEffect(() => {
-    if (!uri) return;
-    return () => URL.revokeObjectURL(uri);
-  }, [uri]);
+    void isAnalysisAvailable().then(setUsesAi);
+  }, []);
+  return usesAi;
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.blush },
   centered: { alignItems: 'center', justifyContent: 'center', padding: 24 },
   content: { flexGrow: 1, alignItems: 'center', gap: 16, padding: 24 },
+  progress: { fontFamily: fonts.bodyStrong, fontSize: 14, color: colors.cherry },
   title: { fontFamily: fonts.title, fontSize: 28, textAlign: 'center', color: colors.wine },
   text: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: colors.wine },
+  note: {
+    maxWidth: 360,
+    fontFamily: fonts.body,
+    fontSize: 14,
+    lineHeight: 20,
+    textAlign: 'center',
+    color: colors.wine,
+  },
   example: { width: 180, height: 240, borderRadius: 20 },
   tips: { gap: 6 },
-  preview: { borderRadius: 20 },
-  warning: {
-    maxWidth: 360,
-    gap: 8,
-    padding: 16,
-    borderRadius: 16,
-    backgroundColor: colors.pink,
-  },
   actions: { width: '100%', maxWidth: 360, gap: 12, marginTop: 'auto' },
 });

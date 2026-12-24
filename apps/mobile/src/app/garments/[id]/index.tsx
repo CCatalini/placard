@@ -9,6 +9,7 @@ import { GarmentLoader } from '@/features/garments/garment-loader';
 import {
   type Garment,
   useDeleteGarment,
+  useGarmentEmbeddings,
   useGarmentPhoto,
   useSetWorn,
 } from '@/features/garments/garments';
@@ -39,6 +40,9 @@ function GarmentPage({ garment }: { garment: Garment }) {
   const { height } = useWindowDimensions();
   const { data: photoUrl } = useGarmentPhoto(garment.photo_path);
   const setWorn = useSetWorn(garment.id);
+  const { data: embeddings } = useGarmentEmbeddings();
+  // Photos from before the app cut out the garments.
+  const hasBackground = embeddings !== undefined && !embeddings[garment.id];
   const isWornToday = garment.lastWornOn === today;
 
   return (
@@ -89,6 +93,15 @@ function GarmentPage({ garment }: { garment: Garment }) {
         variant="secondary"
         onPress={() => router.push({ pathname: '/garments/[id]/edit', params: { id: garment.id } })}
       />
+      {hasBackground && garment.photo_path && (
+        <Button
+          label="Sacarle el fondo a la foto"
+          variant="secondary"
+          onPress={() =>
+            router.push({ pathname: '/garments/[id]/photo', params: { id: garment.id } })
+          }
+        />
+      )}
       <DeleteGarment garment={garment} />
     </>
   );

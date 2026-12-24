@@ -3,3 +3,4 @@ dist/
 .expo/
 supabase/config.jsonc
 supabase/README.md
+apps/mobile/public/models/**/*.json

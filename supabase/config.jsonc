@@ -482,6 +482,9 @@
   "functions": {
     "build-outfits": {
       "verify_jwt": true
+    },
+    "analyze-garment": {
+      "verify_jwt": true
     }
   },
 

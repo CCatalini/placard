@@ -2,7 +2,7 @@
 
 App web instalable de guardarropa inteligente. «Ya tenés con qué».
 
-Estamos en el **MVP 2b (outfits con IA)**. Ya se puede crear una cuenta, cargar prendas con foto, buscarlas y filtrarlas, ver las olvidadas, marcar «Lo uso hoy» en la ficha de cada una y ver en Resumen cuánto usás tu ropa. La pestaña Outfits arma conjuntos con tus prendas según la ocasión y el clima, con reglas o con IA.
+Estamos en el **MVP 3 (carga inteligente)**. Ya se puede crear una cuenta, cargar varias prendas juntas a partir de sus fotos, buscarlas y filtrarlas, ver las olvidadas, marcar «Lo uso hoy» en la ficha de cada una y ver en Resumen cuánto usás tu ropa. La pestaña Outfits arma conjuntos con tus prendas según la ocasión y el clima, con reglas o con IA.
 
 ## Estructura
 
@@ -103,7 +103,15 @@ Todos los comandos van desde la raíz del repositorio.
 
 ## Probar la carga de fotos
 
-Con `npm run web` andando, entrá con tu cuenta y tocá **Sumar prenda** en la pestaña Placard. El aviso de foto movida, oscura o con mucha luz se ajusta en `apps/mobile/src/lib/photo/quality.ts`. El que avisa si no se ve una prenda corre en el propio teléfono; [acá](apps/mobile/public/models/README.md) está de dónde sale.
+Con `npm run web` andando, entrá con tu cuenta y tocá **Sumar** en la pestaña Placard. Podés elegir hasta 20 fotos juntas. A cada una le pasa esto:
+
+1. **En el teléfono, sin mandar la foto a ningún lado:** avisa si no se ve una prenda o si salió movida, oscura o con mucha luz; le saca el fondo, la centra y mide el color. Son modelos gratis; [acá](apps/mobile/public/models/README.md) está de dónde salen. El código está en `apps/mobile/src/lib/photo`.
+2. **Con IA:** la función `supabase/functions/analyze-garment` le manda la foto a Gemini, que completa nombre, tipo, color, temporada y estilo, y avisa si la prenda está cortada o hay más de una. Si en el paso 1 no se vio una prenda, la foto no se manda, salvo que toques «Usar igual». Se activa junto con la de los outfits (ver [Con IA](#con-ia)). Sin ella, los datos se completan a mano.
+3. **Confirmás los datos** y se guarda. Si se parece a una prenda que ya tenés, te avisa (`apps/mobile/src/features/garments/duplicates.ts`).
+
+A las prendas cargadas antes se les saca el fondo desde su ficha. Hasta entonces no cuentan para el aviso de repetida.
+
+**Medir las metas del MVP 3:** en Supabase, en **Table Editor**, abrí la vista `ai_accuracy`. Muestra qué porcentaje de cada dato quedó como lo sugirió la IA (la meta es 80) y qué porcentaje de las fotos guardadas había tenido un aviso (`warned_percent`, la meta es menos de 10).
 
 Las fotos van a un espacio privado de Supabase (`garment-photos`). Si ya tenías la base local, sumalo con `npx supabase migration up`, que no borra tus datos.
 
@@ -130,9 +138,9 @@ La app ofrece la IA solo cuando la función está publicada y tiene la clave. Si
    npx supabase functions deploy
    ```
 
-   Repetí el segundo comando cada vez que cambie algo en `supabase/functions`.
+   El segundo publica todas las funciones: la de los outfits y la que mira las fotos de las prendas. Repetilo cada vez que cambie algo en `supabase/functions`.
 
-En el plan gratis, Google puede usar lo que recibe para mejorar sus productos, y lo pueden leer personas. Alcanza para probar con tu ropa; antes de invitar a otras personas hay que pasar al plan pago.
+En el plan gratis, Google puede usar lo que recibe, fotos incluidas, para mejorar sus productos, y lo pueden leer personas. Alcanza para probar con tu ropa; antes de invitar a otras personas hay que pasar al plan pago.
 
 **Probarla en tu computadora:** copiá `supabase/functions/.env.example` como `.env`, completá la clave y corré `npm run functions:serve` con Supabase andando.
 

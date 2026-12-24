@@ -18,8 +18,8 @@ import {
 } from './options';
 
 type Props = {
-  /** Starting values, to edit a garment that already exists. */
-  initialDetails?: GarmentDetails;
+  /** Starting values: a garment that already exists, or what the app saw in the photo. */
+  initialDetails?: Partial<GarmentDetails>;
   submitLabel?: string;
   onSubmit: (details: GarmentDetails) => void;
   isSaving: boolean;
@@ -53,7 +53,13 @@ export function GarmentDetailsForm({
       name: name.trim() || null,
       category,
       color_name: colorName,
-      color_hex: COLORS.find((color) => color.value === colorName)?.swatch ?? null,
+      // A measured color is more precise than the one in the list.
+      color_hex:
+        (colorName !== null && colorName === initialDetails?.color_name
+          ? initialDetails.color_hex
+          : null) ??
+        COLORS.find((color) => color.value === colorName)?.swatch ??
+        null,
       seasons: seasons.length > 0 ? seasons : null,
       formality,
     });

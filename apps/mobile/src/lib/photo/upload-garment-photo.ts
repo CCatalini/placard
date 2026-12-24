@@ -14,7 +14,7 @@ export type GarmentPhotoPaths = { photo_path: string; thumb_path: string };
 export async function uploadGarmentPhoto(
   supabase: SupabaseClient,
   userId: string,
-  { photo, thumb }: Pick<ProcessedPhoto, 'photo' | 'thumb'>,
+  { photo, thumb }: ProcessedPhoto,
 ): Promise<GarmentPhotoPaths> {
   // Not crypto.randomUUID: browsers hide it when testing on a phone over http.
   const photoId = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
