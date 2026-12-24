@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
+import { log } from '@/lib/logs';
 import { supabase } from '@/lib/supabase';
 
 import type { OutfitRequest } from './options';
@@ -51,7 +52,11 @@ export async function buildOutfitsWithAi<T extends { id: string }>(
       shown: shown.map((outfit) => outfit.garments.map(({ id }) => id)),
     },
   });
-  if (error) throw error;
+  if (error) {
+    log('error', 'ai outfit building failed', { error_name: error.name });
+    throw error;
+  }
+  log('info', 'ai outfits built', { count: data?.outfits.length ?? 0 });
 
   return data!.outfits.flatMap(({ garmentIds, reason }) => {
     const found = garmentIds.flatMap((id) => garments.find((garment) => garment.id === id) ?? []);

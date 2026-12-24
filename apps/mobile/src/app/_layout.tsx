@@ -1,6 +1,6 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { ErrorBoundary as DefaultErrorBoundary, type ErrorBoundaryProps, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
@@ -8,11 +8,20 @@ import { useEffect } from 'react';
 import { AuthScreen } from '@/components/auth-screen';
 import { readPreferences } from '@/features/auth/preferences';
 import { SessionProvider, useSession } from '@/features/auth/session';
+import { captureException } from '@/lib/analytics';
 import { getSupabaseEnv } from '@/lib/env';
 import { queryClient } from '@/lib/query-client';
 import { colors, fontAssets } from '@/lib/theme';
 
 void SplashScreen.preventAutoHideAsync();
+
+// Expo Router shows this when a screen breaks while drawing; it reports the error first.
+export function ErrorBoundary(props: ErrorBoundaryProps) {
+  useEffect(() => {
+    captureException(props.error, true);
+  }, [props.error]);
+  return <DefaultErrorBoundary {...props} />;
+}
 
 export default function RootLayout() {
   return (

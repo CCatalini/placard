@@ -50,7 +50,7 @@ export const POLICY: Section[] = [
   {
     title: 'Cómo usás la app',
     paragraphs: [
-      'Solo si nos das permiso, registramos con PostHog cuándo abrís la app, cuándo terminás la bienvenida, cuándo sumás una prenda, armás o guardás un outfit y tocás «Lo uso hoy». Va con un código de tu cuenta, sin tu nombre, tu mail, tus fotos ni lo que escribís. Podés cambiar de idea en «Tu cuenta».',
+      'Solo si nos das permiso, registramos con PostHog cuándo abrís la app, cuándo terminás la bienvenida, cuándo sumás una prenda, armás o guardás un outfit y tocás «Lo uso hoy». También registramos cuando la app falla: el tipo de error y dónde ocurrió. Va con un código de tu cuenta, sin tu nombre, tu mail, tus fotos ni lo que escribís. Podés cambiar de idea en «Tu cuenta».',
       'No usamos cookies de publicidad. En tu teléfono guardamos solo lo necesario para que no tengas que entrar cada vez.',
     ],
   },
