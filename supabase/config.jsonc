@@ -488,6 +488,9 @@
     },
     "delete-account": {
       "verify_jwt": true
+    },
+    "admin-posthog": {
+      "verify_jwt": true
     }
   },
 

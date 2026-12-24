@@ -9,6 +9,7 @@ import { useCanDeleteAccount } from '@/features/account/delete-account';
 import { UsageChoice } from '@/features/account/usage-choice';
 import { readPreferences, savePreferences } from '@/features/auth/preferences';
 import { useSession } from '@/features/auth/session';
+import { useIsAdmin } from '@/features/admin/dashboard';
 import { useAuthAction } from '@/features/auth/use-auth-action';
 import { isUsageMeasured } from '@/lib/analytics';
 import { supabase } from '@/lib/supabase';
@@ -17,6 +18,7 @@ import { colors, fonts } from '@/lib/theme';
 export default function AccountScreen() {
   const { session } = useSession();
   const canDelete = useCanDeleteAccount();
+  const { data: isAdmin } = useIsAdmin();
   const [isSigningOut, setIsSigningOut] = useState(false);
   const usage = useAuthAction();
 
@@ -48,6 +50,13 @@ export default function AccountScreen() {
           />
           <FormMessage text={usage.error} />
         </View>
+      )}
+      {isAdmin && (
+        <Button
+          label="Panel de administración"
+          variant="secondary"
+          onPress={() => router.push('/admins')}
+        />
       )}
       <Button
         label="Política de privacidad"

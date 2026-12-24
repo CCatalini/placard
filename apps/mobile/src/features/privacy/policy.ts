@@ -51,6 +51,7 @@ export const POLICY: Section[] = [
     title: 'Cómo usás la app',
     paragraphs: [
       'Solo si nos das permiso, registramos con PostHog cuándo abrís la app, cuándo terminás la bienvenida, cuándo sumás una prenda, armás o guardás un outfit y tocás «Lo uso hoy». Va con un código de tu cuenta, sin tu nombre, tu mail, tus fotos ni lo que escribís. Podés cambiar de idea en «Tu cuenta».',
+      'Quien administra Placard ve totales de todas las cuentas juntas, por ejemplo cuántas se usaron en la semana o cuántas prendas se sumaron. La actividad de una cuenta en particular la ve solo si diste ese permiso, y con un código, sin tu nombre ni tu mail.',
       'No usamos cookies de publicidad. En tu teléfono guardamos solo lo necesario para que no tengas que entrar cada vez.',
     ],
   },

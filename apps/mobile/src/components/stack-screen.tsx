@@ -5,11 +5,20 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors, fonts } from '@/lib/theme';
 
+type Props = PropsWithChildren<{
+  onBack: () => void;
+  /** Uses the width of a computer. The rest keep the one of a phone. */
+  isWide?: boolean;
+}>;
+
 /** Frame of the screens that open on top of the tabs. */
-export function StackScreen({ onBack, children }: PropsWithChildren<{ onBack: () => void }>) {
+export function StackScreen({ onBack, isWide = false, children }: Props) {
   return (
     <SafeAreaView style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={[styles.content, isWide && styles.wide]}
+        keyboardShouldPersistTaps="handled"
+      >
         <Pressable role="button" onPress={onBack} style={styles.back}>
           <Ionicons name="chevron-back" size={22} color={colors.cherry} aria-hidden />
           <Text style={styles.backLabel}>Volver</Text>
@@ -32,6 +41,7 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     paddingBottom: 24,
   },
+  wide: { maxWidth: 1080 },
   back: { minHeight: 44, flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start' },
   backLabel: { fontFamily: fonts.bodyStrong, fontSize: 16, color: colors.cherry },
 });

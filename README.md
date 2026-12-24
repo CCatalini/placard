@@ -27,7 +27,7 @@ vercel.json        configuración para publicar la web en Vercel
 
 La versión web sale primero. El mismo código sirve después para App Store y Google Play.
 
-`apps/admin` (el panel interno) se crea en el MVP 5.
+El panel de administración está en la misma app, en `/admins`. La curaduría y los reclamos del marketplace llegan en el MVP 5.
 
 ## Qué necesitás
 
@@ -171,6 +171,42 @@ En el plan gratis, Google puede usar lo que recibe, fotos incluidas, para mejora
 **Medición con PostHog.** Solo mide en la app publicada, y solo a quien dijo que sí en la bienvenida o en «Tu cuenta». Los eventos están en `apps/mobile/src/lib/analytics.ts`: `app_opened`, `welcome_finished`, `garment_added`, `outfits_built`, `outfit_saved` y `worn_today`. Van con el id de la cuenta, sin nombre ni mail. La clave está en `apps/mobile/.env.production`: es pública y solo sirve para mandar eventos. En PostHog, los eventos se ven en **Activity**. En **Settings > Project > Privacy**, fijate que no guarde la dirección IP.
 
 **Quién puede entrar.** Cualquiera que tenga la dirección puede crear una cuenta. Para cerrarla, en Supabase apagá **Allow new users to sign up** (en **Authentication > Sign In / Providers**) y prendelo solo mientras se registran las invitadas.
+
+## Panel de administración
+
+Está en `/admins` y también en Resumen > **Tu cuenta**, donde el botón aparece solo para administradoras. Muestra cuentas, activas, cuántas vuelven, hasta dónde llega cada una, qué se usó, señales de interés en un plan pago y lo que registró PostHog. A las demás personas esa dirección las lleva al inicio.
+
+**Cómo se protege.** La app y el repositorio son públicos, así que el control está en la base: la función `admin_dashboard` solo le responde a quien está en la tabla `admins`, y a esa tabla no se llega desde la app.
+
+**Qué muestra de cada persona.** Los totales cuentan todas las cuentas. El detalle de una cuenta (última actividad, prendas, outfits) sale solo si aceptó compartir cómo usa la app, y con un código en lugar del nombre y el mail. Es lo que promete la app; para cambiarlo hay que cambiar también la política de privacidad y volver a pedir permiso.
+
+**«Activa»** es una cuenta que hizo algo ese día: sumó una prenda, armó un outfit, marcó un uso o le pidió algo a la IA. Abrir la app sin hacer nada no cuenta: eso está en la parte de PostHog.
+
+**Activarlo** (una sola vez):
+
+1. Desde la raíz del repositorio:
+
+   ```bash
+   npx supabase db push --remote
+   npx supabase functions deploy
+   ```
+
+2. En Supabase, en **SQL Editor**, date el acceso con el mail de tu cuenta de Placard:
+
+   ```sql
+   insert into public.admins (user_id)
+   select id from auth.users where email = 'TU_MAIL';
+   ```
+
+   Para sacarle el acceso a alguien, borrá su fila de `admins`.
+
+**Conectar PostHog.** La clave que ya está en la app solo manda eventos. Para leerlos hace falta otra, que es secreta:
+
+1. En PostHog, en la configuración de tu usuario, en **Personal API keys**, creá una con acceso solo a tu proyecto y con un único permiso: **Query**, de lectura.
+2. Copiá el número del proyecto: está en la dirección de PostHog, después de `/project/`.
+3. En Supabase, en **Edge Functions > Secrets**, cargá `POSTHOG_PERSONAL_API_KEY` (empieza con `phx_`) y `POSTHOG_PROJECT_ID`. No los pongas en Vercel, en el repositorio ni en un chat.
+
+La lee la función `supabase/functions/admin-posthog`, que también controla que seas administradora. Sin los secretos, el resto del panel funciona igual.
 
 ## Publicarla en internet
 

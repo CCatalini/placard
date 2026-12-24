@@ -58,6 +58,7 @@ function RootNavigator() {
         <Stack.Screen name="garments/[id]/photo" />
         <Stack.Screen name="account/index" />
         <Stack.Screen name="account/delete" />
+        <Stack.Screen name="admins" />
       </Stack.Protected>
       <Stack.Protected guard={session !== null && !isWelcomed} redirectTo={home}>
         <Stack.Screen name="welcome" />
