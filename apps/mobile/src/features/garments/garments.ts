@@ -1,5 +1,6 @@
 import { type QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import { track } from '@/lib/analytics';
 import type { PhotoIssue } from '@/lib/photo/quality';
 import type { ProcessedPhoto } from '@/lib/photo/types';
 import { removeGarmentPhoto, uploadGarmentPhoto } from '@/lib/photo/upload-garment-photo';
@@ -103,7 +104,10 @@ export function useCreateGarment(userId: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (garment: NewGarment) => createGarment(userId, garment),
-    onSuccess: () => refreshGarments(queryClient),
+    onSuccess: (_data, { extras }) => {
+      track('garment_added', { with_ai: extras.ai_details !== null });
+      return refreshGarments(queryClient);
+    },
   });
 }
 
@@ -185,7 +189,10 @@ export function useSetWorn(garmentId: string) {
         : await logs.delete().eq('garment_id', garmentId).eq('worn_on', day);
       if (error) throw error;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: USAGE_KEY }),
+    onSuccess: (_data, { isWorn }) => {
+      if (isWorn) track('worn_today', { from: 'garment' });
+      return queryClient.invalidateQueries({ queryKey: USAGE_KEY });
+    },
   });
 }
 
@@ -209,7 +216,10 @@ export function useWearOutfit(garmentIds: string[]) {
       if (error) throw error;
       return data.map(({ id }) => id);
     },
-    onSuccess: refreshUsage,
+    onSuccess: () => {
+      track('worn_today', { from: 'outfit' });
+      return refreshUsage();
+    },
   });
   const undo = useMutation({
     mutationFn: async (logIds: string[]) => {

@@ -6,6 +6,7 @@ import { EmptyState } from '@/components/empty-state';
 import { OptionGroup } from '@/components/option-group';
 import { TextField } from '@/components/text-field';
 import type { Garment } from '@/features/garments/garments';
+import { track } from '@/lib/analytics';
 import { colors, fonts } from '@/lib/theme';
 
 import { buildOutfitsWithAi, useIsAiAvailable } from './ai';
@@ -114,6 +115,7 @@ export function OutfitBuilder({ garments, today, fixed, onClearFixed, saved }: P
   ) {
     const suggestions = outfits.map((outfit) => ({ ...outfit, source: builtBy, request: asked }));
     setShown([...previous, ...suggestions]);
+    track('outfits_built', { source: builtBy, count: suggestions.length });
     if (saved && suggestions.length > 0) void record(suggestions, builtBy, asked);
   }
 

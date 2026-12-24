@@ -9,6 +9,7 @@ import { validateEmail, validateNewPassword } from '@/features/auth/auth-errors'
 import { EmailCodeForm } from '@/features/auth/email-code-form';
 import { GoogleSignIn } from '@/features/auth/google-sign-in';
 import { useAuthAction } from '@/features/auth/use-auth-action';
+import { PrivacyNote } from '@/features/privacy/privacy-note';
 import { supabase } from '@/lib/supabase';
 
 export default function SignUpScreen() {
@@ -78,6 +79,7 @@ export default function SignUpScreen() {
         autoCapitalize="none"
         onSubmitEditing={signUp}
       />
+      <PrivacyNote />
       <FormMessage text={error} />
       <Button label="Crear cuenta" isLoading={isPending} onPress={signUp} />
       <GoogleSignIn />

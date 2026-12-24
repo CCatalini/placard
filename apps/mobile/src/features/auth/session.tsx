@@ -10,8 +10,11 @@ import {
 } from 'react';
 import { AppState, Platform } from 'react-native';
 
+import { setUsageUser } from '@/lib/analytics';
 import { queryClient } from '@/lib/query-client';
 import { readSavedSession, supabase } from '@/lib/supabase';
+
+import { readPreferences } from './preferences';
 
 type SessionContextValue = {
   /** null when signed out. */
@@ -37,6 +40,10 @@ export function SessionProvider({ children }: PropsWithChildren) {
       // Never show one user's cached data to another.
       if (userIdRef.current !== nextUserId) queryClient.clear();
       userIdRef.current = nextUserId;
+      // Only with her permission. Without it, nothing is measured.
+      const sharesUsage =
+        nextSession !== null && readPreferences(nextSession.user).sharesUsage === true;
+      setUsageUser(sharesUsage ? nextUserId : null);
       setSession(nextSession);
       setIsLoading(false);
     };

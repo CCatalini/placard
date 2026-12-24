@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import { track } from '@/lib/analytics';
 import { supabase } from '@/lib/supabase';
 
 import type { OutfitRequest, Source } from './options';
@@ -67,7 +68,10 @@ export function useSaveLook() {
         .single();
       if (error) throw error;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: SAVED_LOOKS_KEY }),
+    onSuccess: (_data, change) => {
+      if (!('id' in change) || change.saved) track('outfit_saved', {});
+      return queryClient.invalidateQueries({ queryKey: SAVED_LOOKS_KEY });
+    },
   });
 }
 

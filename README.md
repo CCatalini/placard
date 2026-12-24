@@ -2,7 +2,7 @@
 
 App web instalable de guardarropa inteligente. «Ya tenés con qué».
 
-Estamos en el **MVP 3 (carga inteligente)**. Ya se puede crear una cuenta, cargar varias prendas juntas a partir de sus fotos, buscarlas y filtrarlas, ver las olvidadas, marcar «Lo uso hoy» en la ficha de cada una y ver en Resumen cuánto usás tu ropa. La pestaña Outfits arma conjuntos con tus prendas según la ocasión y el clima, con reglas o con IA.
+Estamos en el **MVP 4 (beta cerrada)**, que sale por la web. Ya se puede crear una cuenta, cargar varias prendas juntas a partir de sus fotos, buscarlas y filtrarlas, ver las olvidadas, marcar «Lo uso hoy» en la ficha de cada una y ver en Resumen cuánto usás tu ropa. La pestaña Outfits arma conjuntos con tus prendas según la ocasión y el clima, con reglas o con IA. Quien entra por primera vez ve una bienvenida, y desde Resumen, en «Tu cuenta», puede leer la política de privacidad y borrar su cuenta.
 
 ## Estructura
 
@@ -52,7 +52,7 @@ Se abre en <http://localhost:8081>. No hace falta Expo Go. Para poder entrar, se
 
 1. Tocá **Crear una cuenta** y completá nombre, mail y contraseña. En tu computadora sirve cualquier mail inventado.
 2. Buscá el código en <http://127.0.0.1:54324>. Ahí llegan los mails de prueba: no salen a internet.
-3. Escribilo en la app. Quedás adentro hasta que toques **Cerrar sesión**, en Resumen.
+3. Escribilo en la app. Quedás adentro hasta que toques **Cerrar sesión**, en Resumen > **Tu cuenta**.
 
 Los mails traen un código y no un link porque en iPhone el link abre Safari, y Safari no comparte la sesión con la app instalada.
 
@@ -146,6 +146,23 @@ En el plan gratis, Google puede usar lo que recibe, fotos incluidas, para mejora
 
 **Comparar con las reglas:** en Supabase, en **Table Editor**, abrí la vista `look_results`. Muestra cuántos outfits de cada tipo se vieron, se guardaron y gustaron. La meta del MVP 2 es que `saved_percent` pase de 33 y que `ai` le gane a `rules`.
 
+## Beta cerrada
+
+**Bienvenida.** La ve una sola vez cada cuenta, también las que ya existían. Lo que elige queda en los datos de su usuario de Supabase (`user_metadata`), sin tablas nuevas: `welcomed_at`, `privacy_version` y `shares_usage`.
+
+**Privacidad.** El texto está en `apps/mobile/src/features/privacy/policy.ts` y se ve en `/privacy`, con o sin cuenta. Es un borrador. Antes de invitar gente: completá `RESPONSIBLE` y `CONTACT`, poné `IS_POLICY_DRAFT` en `false` y cambiá `POLICY_VERSION`. Si la app empieza a usar otro dato u otro servicio, hay que actualizarlo.
+
+**Borrar la cuenta.** Lo hace la función `supabase/functions/delete-account`: primero borra las fotos y después la cuenta, que se lleva todas las tablas. El botón aparece cuando la función está publicada (`npx supabase functions deploy`). No necesita claves.
+
+**Medición con PostHog.** Está apagada hasta que exista la clave, y solo mide a quien dijo que sí en la bienvenida o en «Tu cuenta». Los eventos están en `apps/mobile/src/lib/analytics.ts`: `app_opened`, `welcome_finished`, `garment_added`, `outfits_built`, `outfit_saved` y `worn_today`. Van con el id de la cuenta, sin nombre ni mail. Para activarla:
+
+1. Creá una cuenta gratis en <https://eu.posthog.com/signup>, sin tarjeta. El plan gratis incluye un millón de eventos por mes.
+2. En **Settings > Project > Privacy**, fijate que no guarde la dirección IP.
+3. Copiá la clave del proyecto (empieza con `phc_`) y cargala en Vercel como `EXPO_PUBLIC_POSTHOG_KEY`. Es pública: no es un secreto.
+4. Volvé a publicar: **Deployments**, los tres puntos del último, **Redeploy**.
+
+**Quién puede entrar.** Cualquiera que tenga la dirección puede crear una cuenta. Para cerrarla, en Supabase apagá **Allow new users to sign up** (en **Authentication > Sign In / Providers**) y prendelo solo mientras se registran las invitadas.
+
 ## Publicarla en internet
 
 Se publica en Vercel. Se configura una sola vez; después, cada cambio que entra a `main` se publica solo.
@@ -206,7 +223,7 @@ Para sumar una librería a la app, usá `npx expo install NOMBRE` dentro de `app
 
 ## Variables y secretos
 
-- Todo lo que empieza con `EXPO_PUBLIC_` queda dentro de la app y cualquiera puede leerlo. Ahí solo van la URL y la clave publicable.
+- Todo lo que empieza con `EXPO_PUBLIC_` queda dentro de la app y cualquiera puede leerlo. Ahí solo van la URL, la clave publicable y la clave de proyecto de PostHog.
 - Los secretos (Gemini, Mercado Pago, clave secreta de Supabase) van solo en las Edge Functions, en `supabase/functions/.env`.
 - Los archivos `.env` no se suben a git. Los `.env.example` sí, sin claves reales.
 

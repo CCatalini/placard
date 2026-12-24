@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { AuthScreen } from '@/components/auth-screen';
+import { readPreferences } from '@/features/auth/preferences';
 import { SessionProvider, useSession } from '@/features/auth/session';
 import { getSupabaseEnv } from '@/lib/env';
 import { queryClient } from '@/lib/query-client';
@@ -41,19 +42,31 @@ function RootNavigator() {
     return <AuthScreen title={__DEV__ ? 'Te falta completar apps/mobile/.env' : 'Muy pronto'} />;
   }
 
+  const isWelcomed = session !== null && readPreferences(session.user).isWelcomed;
+  // Where the other screens lead. Without this, the app would open "privacy" after
+  // signing in or out, because it is the only screen that is always there.
+  const home = isWelcomed ? '(tabs)' : session ? 'welcome' : '(auth)';
+
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.blush } }}>
       {/* Screens that need a session go inside this guard. */}
-      <Stack.Protected guard={session !== null}>
+      <Stack.Protected guard={isWelcomed} redirectTo={home}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="garments/new" />
         <Stack.Screen name="garments/[id]/index" />
         <Stack.Screen name="garments/[id]/edit" />
         <Stack.Screen name="garments/[id]/photo" />
+        <Stack.Screen name="account/index" />
+        <Stack.Screen name="account/delete" />
       </Stack.Protected>
-      <Stack.Protected guard={session === null}>
+      <Stack.Protected guard={session !== null && !isWelcomed} redirectTo={home}>
+        <Stack.Screen name="welcome" />
+      </Stack.Protected>
+      <Stack.Protected guard={session === null} redirectTo={home}>
         <Stack.Screen name="(auth)" />
       </Stack.Protected>
+      {/* Anyone can read it, with or without an account. */}
+      <Stack.Screen name="privacy" />
     </Stack>
   );
 }

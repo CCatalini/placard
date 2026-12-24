@@ -485,6 +485,9 @@
     },
     "analyze-garment": {
       "verify_jwt": true
+    },
+    "delete-account": {
+      "verify_jwt": true
     }
   },
 
