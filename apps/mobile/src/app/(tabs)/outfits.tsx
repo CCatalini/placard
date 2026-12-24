@@ -8,6 +8,7 @@ import type { Garment } from '@/features/garments/garments';
 import { useSavedLooks } from '@/features/outfits/looks';
 import { OutfitBuilder } from '@/features/outfits/outfit-builder';
 import { SavedOutfits } from '@/features/outfits/saved-outfits';
+import { WornOutfits } from '@/features/outfits/worn-outfits';
 import { colors, fonts } from '@/lib/theme';
 import { useToday } from '@/lib/use-today';
 
@@ -30,7 +31,7 @@ export default function OutfitsScreen() {
   );
 }
 
-type Section = 'build' | 'saved';
+type Section = 'build' | 'saved' | 'worn';
 
 function Outfits({ garments, fixed }: { garments: Garment[]; fixed: Garment | undefined }) {
   const today = useToday();
@@ -42,12 +43,11 @@ function Outfits({ garments, fixed }: { garments: Garment[]; fixed: Garment | un
     <>
       {saved && (
         <View role="tablist" style={styles.tabs}>
-          <Tab label="Armar" isActive={view === 'build'} onPress={() => setView('build')} />
-          <Tab
-            label={`Guardados (${saved.looks.length})`}
-            isActive={view === 'saved'}
-            onPress={() => setView('saved')}
-          />
+          <Tab label="Crear" isActive={view === 'build'} onPress={() => setView('build')} />
+          <Tab label="Guardados" isActive={view === 'saved'} onPress={() => setView('saved')} />
+          {saved.canWear && (
+            <Tab label="Usados" isActive={view === 'worn'} onPress={() => setView('worn')} />
+          )}
         </View>
       )}
       {/* Hidden instead of removed, to come back to the same outfits. */}
@@ -61,6 +61,17 @@ function Outfits({ garments, fixed }: { garments: Garment[]; fixed: Garment | un
         />
       </View>
       {saved && view === 'saved' && <SavedOutfits {...saved} garments={garments} today={today} />}
+      {saved?.canWear && view === 'worn' && (
+        <WornOutfits
+          {...saved}
+          garments={garments}
+          today={today}
+          onBuildWith={(id) => {
+            setView('build');
+            router.setParams({ garmentId: id });
+          }}
+        />
+      )}
     </>
   );
 }

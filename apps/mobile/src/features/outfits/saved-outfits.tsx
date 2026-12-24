@@ -1,14 +1,19 @@
+import { StyleSheet, Text, View } from 'react-native';
+
 import { EmptyState } from '@/components/empty-state';
 import type { Garment } from '@/features/garments/garments';
+import { colors, fonts } from '@/lib/theme';
 
-import { type SavedLook, type SavedLooks, useLikeLook, useSaveLook } from './looks';
-import { describeRequest } from './options';
-import { OutfitCard } from './outfit-card';
+import { getHistory } from './history';
+import type { Look, SavedLooks } from './looks';
+import { getLookGarments, StoredOutfit } from './stored-outfit';
 
 type Props = SavedLooks & { garments: Garment[]; today: string };
 
-export function SavedOutfits({ looks, canLike, garments, today }: Props) {
-  if (looks.length === 0) {
+/** Apart, the ones she already wore and the ideas she never tried. */
+export function SavedOutfits({ looks, worn, canLike, canWear, garments, today }: Props) {
+  const visible = looks.filter((look) => getLookGarments(look, garments).length > 0);
+  if (visible.length === 0) {
     return (
       <EmptyState
         icon="bookmark-outline"
@@ -17,50 +22,30 @@ export function SavedOutfits({ looks, canLike, garments, today }: Props) {
       />
     );
   }
-  return looks.map((look) => (
-    <SavedOutfit key={look.id} look={look} canLike={canLike} garments={garments} today={today} />
-  ));
+
+  const renderLook = (look: Look) => (
+    <StoredOutfit key={look.id} look={look} canLike={canLike} garments={garments} today={today} />
+  );
+  if (!canWear) return visible.map(renderLook);
+
+  const isWorn = (look: Look) => getHistory(worn, look.garmentIds, today).wearCount > 0;
+  const groups = [
+    { title: 'Ya los usaste', looks: visible.filter(isWorn) },
+    { title: 'Ideas sin estrenar', looks: visible.filter((look) => !isWorn(look)) },
+  ];
+  return groups
+    .filter((group) => group.looks.length > 0)
+    .map((group) => (
+      <View key={group.title} style={styles.group}>
+        <Text role="heading" aria-level={2} style={styles.title}>
+          {group.title} ({group.looks.length})
+        </Text>
+        {group.looks.map(renderLook)}
+      </View>
+    ));
 }
 
-function SavedOutfit({
-  look,
-  canLike,
-  garments,
-  today,
-}: {
-  look: SavedLook;
-  canLike: boolean;
-  garments: Garment[];
-  today: string;
-}) {
-  const saveLook = useSaveLook();
-  const likeLook = useLikeLook();
-  const items = look.garmentIds.flatMap(
-    (id) => garments.find((garment) => garment.id === id) ?? [],
-  );
-  // The user deleted its garments.
-  if (items.length === 0) return null;
-  return (
-    <OutfitCard
-      title={describeRequest(look)}
-      garments={items}
-      today={today}
-      save={{
-        isSaved: true,
-        isPending: saveLook.isPending,
-        isError: saveLook.isError,
-        onToggle: () => saveLook.mutate({ id: look.id, saved: false }),
-      }}
-      like={
-        canLike
-          ? {
-              isLiked: look.liked,
-              isPending: likeLook.isPending,
-              isError: likeLook.isError,
-              onToggle: () => likeLook.mutate({ id: look.id, liked: !look.liked }),
-            }
-          : undefined
-      }
-    />
-  );
-}
+const styles = StyleSheet.create({
+  group: { gap: 12 },
+  title: { fontFamily: fonts.bodyStrong, fontSize: 16, color: colors.wine },
+});

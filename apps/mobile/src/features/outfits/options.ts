@@ -37,7 +37,15 @@ export type OutfitRequest = {
 };
 
 /** "Facu · Frío · Con lluvia · «algo cómodo»" */
-export function describeRequest({ occasion, weather, isRainy, prompt }: OutfitRequest): string {
+export function describeRequest({
+  occasion,
+  weather,
+  isRainy,
+  prompt,
+}: Omit<OutfitRequest, 'occasion' | 'weather'> & {
+  occasion: Occasion | null;
+  weather: Weather | null;
+}): string {
   return [
     OCCASIONS.find(({ value }) => value === occasion)?.label,
     WEATHERS.find(({ value }) => value === weather)?.label,
