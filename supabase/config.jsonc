@@ -478,6 +478,13 @@
     // },
   },
 
+  // Edge Functions. Each one checks the user's session itself (auth: 'user' in _shared/ai-endpoint.ts).
+  "functions": {
+    "build-outfits": {
+      "verify_jwt": true
+    }
+  },
+
   "analytics": {
     "enabled": true,
     "port": 54327,

@@ -13,7 +13,7 @@
     "web": "npm run web --workspace @placard/mobile",
     "build:web": "npm run build:web --workspace @placard/mobile",
     "lint": "eslint . --max-warnings 0",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p supabase/functions",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
@@ -22,9 +22,12 @@
     "db:status": "supabase status",
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
-    "test": "npm run test --workspaces --if-present"
+    "test": "npm run test --workspaces --if-present && vitest run --root supabase/functions",
+    "functions:serve": "supabase functions serve"
   },
   "devDependencies": {
+    "@supabase/server": "^1.10.0",
+    "@types/deno": "^2.7.1",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
     "eslint-config-prettier": "^10.2.0",
