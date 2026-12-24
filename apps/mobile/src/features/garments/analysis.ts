@@ -1,3 +1,4 @@
+import { log } from '@/lib/logs';
 import type { PhotoIssue } from '@/lib/photo/quality';
 import { supabase } from '@/lib/supabase';
 
@@ -43,7 +44,11 @@ export async function analyzeGarment(photo: Blob): Promise<GarmentAnalysis | nul
       body: { image: await toBase64(photo) },
       timeout: TIMEOUT_MS,
     });
-    if (error) return null;
+    if (error) {
+      log('warn', 'garment analysis failed', { error_name: error.name });
+      return null;
+    }
+    log('info', 'garment analysis completed', { garment_found: data?.details != null });
     return data;
   } catch {
     return null;

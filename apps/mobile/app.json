@@ -7,7 +7,11 @@
     "scheme": "placard",
     "userInterfaceStyle": "light",
     "backgroundColor": "#FBEEF0",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "bundleIdentifier": "ar.placard.app",
       "supportsTablet": false
