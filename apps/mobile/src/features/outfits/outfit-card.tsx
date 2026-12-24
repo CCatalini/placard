@@ -16,9 +16,11 @@ type Props = {
   notes?: string[];
   /** Missing when outfits can't be saved. */
   save?: { isSaved: boolean; isPending: boolean; isError: boolean; onToggle: () => void };
+  /** Missing when likes can't be stored. */
+  like?: { isLiked: boolean; isPending: boolean; isError: boolean; onToggle: () => void };
 };
 
-export function OutfitCard({ title, garments, today, reason, notes = [], save }: Props) {
+export function OutfitCard({ title, garments, today, reason, notes = [], save, like }: Props) {
   const { wear, undo } = useWearOutfit(garments.map(({ id }) => id));
   const isWornToday = garments.every(({ lastWornOn }) => lastWornOn === today);
   const addedLogs = wear.data ?? [];
@@ -83,8 +85,19 @@ export function OutfitCard({ title, garments, today, reason, notes = [], save }:
             />
           </View>
         )}
+        {like && (
+          <View style={styles.action}>
+            <Button
+              label={like.isLiked ? 'Me gusta ✓' : 'Me gusta'}
+              aria-label={`${like.isLiked ? 'Ya no me gusta' : 'Me gusta'}: ${title}`}
+              variant="secondary"
+              isLoading={like.isPending}
+              onPress={like.onToggle}
+            />
+          </View>
+        )}
       </View>
-      {(wear.isError || undo.isError || save?.isError) && (
+      {(wear.isError || undo.isError || save?.isError || like?.isError) && (
         <FormMessage text="No pude guardar el cambio. Fijate la conexión y probá de nuevo." />
       )}
     </View>

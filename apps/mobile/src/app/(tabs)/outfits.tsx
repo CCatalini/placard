@@ -36,15 +36,15 @@ function Outfits({ garments, fixed }: { garments: Garment[]; fixed: Garment | un
   const today = useToday();
   const [view, setView] = useState<Section>('build');
   // Without saved outfits (still loading, or no connection) building still works.
-  const { data: savedLooks = null } = useSavedLooks();
+  const { data: saved = null } = useSavedLooks();
 
   return (
     <>
-      {savedLooks && (
+      {saved && (
         <View role="tablist" style={styles.tabs}>
           <Tab label="Armar" isActive={view === 'build'} onPress={() => setView('build')} />
           <Tab
-            label={`Guardados (${savedLooks.length})`}
+            label={`Guardados (${saved.looks.length})`}
             isActive={view === 'saved'}
             onPress={() => setView('saved')}
           />
@@ -57,12 +57,10 @@ function Outfits({ garments, fixed }: { garments: Garment[]; fixed: Garment | un
           today={today}
           fixed={fixed}
           onClearFixed={() => router.setParams({ garmentId: undefined })}
-          savedLooks={savedLooks}
+          saved={saved}
         />
       </View>
-      {savedLooks && view === 'saved' && (
-        <SavedOutfits looks={savedLooks} garments={garments} today={today} />
-      )}
+      {saved && view === 'saved' && <SavedOutfits {...saved} garments={garments} today={today} />}
     </>
   );
 }

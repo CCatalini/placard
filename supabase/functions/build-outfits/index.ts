@@ -1,7 +1,6 @@
 import type { SupabaseContext } from '@supabase/server';
 
 import { aiEndpoint } from '../_shared/ai-endpoint.ts';
-import { AiError } from '../_shared/errors.ts';
 import { generateJson } from '../_shared/gemini.ts';
 import {
   buildPrompt,
@@ -26,9 +25,8 @@ export default aiEndpoint({
       input: [{ type: 'text', text: prompt }],
       schema: OUTFIT_SCHEMA,
     });
-    const outfits = readAnswer(answer, codes, request);
-    if (outfits.length === 0) throw new AiError('invalid_response', 'no usable outfit');
-    return { outfits };
+    // Empty when it has no other good combination, or none passed the checks.
+    return { outfits: readAnswer(answer, codes, request) };
   },
 });
 

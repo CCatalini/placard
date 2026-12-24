@@ -18,14 +18,31 @@ export const WEATHERS: readonly Option<Weather>[] = [
   { value: 'hot', label: 'Calor' },
 ];
 
-export type OutfitRequest = { occasion: Occasion; weather: Weather; isRainy: boolean };
+/** Who builds the outfits. */
+export type Source = 'ai' | 'rules';
 
-/** "Facu · Frío · Con lluvia" */
-export function describeRequest({ occasion, weather, isRainy }: OutfitRequest): string {
+export const SOURCES: readonly Option<Source>[] = [
+  { value: 'ai', label: 'Con IA' },
+  { value: 'rules', label: 'Sin IA' },
+];
+
+export const MAX_PROMPT_LENGTH = 200;
+
+export type OutfitRequest = {
+  occasion: Occasion;
+  weather: Weather;
+  isRainy: boolean;
+  /** What she asked for in her own words. Only the AI understands it. */
+  prompt: string | null;
+};
+
+/** "Facu · Frío · Con lluvia · «algo cómodo»" */
+export function describeRequest({ occasion, weather, isRainy, prompt }: OutfitRequest): string {
   return [
     OCCASIONS.find(({ value }) => value === occasion)?.label,
     WEATHERS.find(({ value }) => value === weather)?.label,
     isRainy && 'Con lluvia',
+    prompt && `«${prompt}»`,
   ]
     .filter(Boolean)
     .join(' · ');

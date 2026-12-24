@@ -1,10 +1,13 @@
 import { daysBetween } from '../../lib/calendar';
 import type { Category, Formality, Season } from '../garments/options';
 import { isForgotten, type Usage } from '../garments/usage';
-import type { Occasion, OutfitRequest, Weather } from './options';
+import type { Occasion, OutfitRequest as FullRequest, Weather } from './options';
 
 // Outfits without AI: a dress, or a top and a bottom, plus shoes, a coat and an
 // accessory when they suit. Every combination of the best garments gets a score.
+
+/** The rules can't read what she wrote. */
+type OutfitRequest = Omit<FullRequest, 'prompt'>;
 
 /** What the rules look at. Only the category is always there. */
 export type Wearable = Usage & {

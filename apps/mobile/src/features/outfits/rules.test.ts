@@ -4,7 +4,7 @@ import type { OutfitRequest } from './options';
 import { buildOutfits, canBuildOutfit, type Wearable } from './rules';
 
 const today = '2026-12-23';
-const uni: OutfitRequest = { occasion: 'uni', weather: 'mild', isRainy: false };
+const uni: OutfitRequest = { occasion: 'uni', weather: 'mild', isRainy: false, prompt: null };
 
 /** By default it has only what the app requires: the category. Worn yesterday. */
 function garment(id: string, category: Wearable['category'], rest: Partial<Wearable> = {}) {

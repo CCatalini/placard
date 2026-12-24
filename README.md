@@ -2,7 +2,7 @@
 
 App web instalable de guardarropa inteligente. «Ya tenés con qué».
 
-Estamos en el **MVP 2a (outfits por reglas)**. Ya se puede crear una cuenta, cargar prendas con foto, buscarlas y filtrarlas, ver las olvidadas, marcar «Lo uso hoy» en la ficha de cada una y ver en Resumen cuánto usás tu ropa. La pestaña Outfits arma conjuntos con tus prendas según la ocasión y el clima, sin IA.
+Estamos en el **MVP 2b (outfits con IA)**. Ya se puede crear una cuenta, cargar prendas con foto, buscarlas y filtrarlas, ver las olvidadas, marcar «Lo uso hoy» en la ficha de cada una y ver en Resumen cuánto usás tu ropa. La pestaña Outfits arma conjuntos con tus prendas según la ocasión y el clima, con reglas o con IA.
 
 ## Estructura
 
@@ -113,6 +113,31 @@ Las reglas están en `apps/mobile/src/features/outfits/rules.ts`. Cada outfit es
 
 En la base, los outfits se llaman `looks`. Se guardan todos los que la app muestra, y `saved` marca los que elegiste: así se mide cuántos se guardan (la meta del MVP 2 es 1 de cada 3).
 
+### Con IA
+
+La función `supabase/functions/build-outfits` le pide los outfits a Gemini. Recibe la ocasión, el clima, la prenda fija y lo que escribiste, y le manda a Google los datos de tus prendas (nombre, tipo, color, temporada, estilo y usos) y los outfits que te gustaron. No manda fotos, ni tu nombre, ni tu mail. Antes de mostrar un outfit revisa que las prendas existan y que tenga sentido.
+
+La app ofrece la IA solo cuando la función está publicada y tiene la clave. Si la IA falla, tarda demasiado o llega a su límite, los outfits salen con las reglas. Hay un tope de 30 pedidos por persona y por día (`dailyLimit`).
+
+**Activarla en la nube** (una sola vez):
+
+1. Creá una clave gratis en <https://aistudio.google.com/apikey>. No actives la facturación: sin ella, Google no puede cobrarte.
+2. En Supabase, en **Edge Functions > Secrets**, sumá `GEMINI_API_KEY` con esa clave.
+3. Desde la raíz del repositorio:
+
+   ```bash
+   npx supabase db push --remote
+   npx supabase functions deploy
+   ```
+
+   Repetí el segundo comando cada vez que cambie algo en `supabase/functions`.
+
+En el plan gratis, Google puede usar lo que recibe para mejorar sus productos, y lo pueden leer personas. Alcanza para probar con tu ropa; antes de invitar a otras personas hay que pasar al plan pago.
+
+**Probarla en tu computadora:** copiá `supabase/functions/.env.example` como `.env`, completá la clave y corré `npm run functions:serve` con Supabase andando.
+
+**Comparar con las reglas:** en Supabase, en **Table Editor**, abrí la vista `look_results`. Muestra cuántos outfits de cada tipo se vieron, se guardaron y gustaron. La meta del MVP 2 es que `saved_percent` pase de 33 y que `ai` le gane a `rules`.
+
 ## Publicarla en internet
 
 Se publica en Vercel. Se configura una sola vez; después, cada cambio que entra a `main` se publica solo.
@@ -152,19 +177,20 @@ Para guardarla en la pantalla de inicio:
 
 ## Comandos
 
-| Comando             | Qué hace                                                        |
-| ------------------- | --------------------------------------------------------------- |
-| `npm run mobile`    | Arranca la app para Expo Go                                     |
-| `npm run web`       | Abre la app en el navegador                                     |
-| `npm run build:web` | Genera la web para publicar, en `apps/mobile/dist`              |
-| `npm run check`     | Revisa formato, ESLint, tipos y pruebas. Correlo antes de subir |
-| `npm run test`      | Corre las pruebas de la app                                     |
-| `npm run format`    | Corrige el formato con Prettier                                 |
-| `npm run db:start`  | Levanta Supabase local                                          |
-| `npm run db:status` | Muestra las URLs y claves locales                               |
-| `npm run db:reset`  | Borra la base local y vuelve a aplicar las migraciones          |
-| `npm run db:test`   | Prueba las tablas y sus permisos en la base local               |
-| `npm run db:stop`   | Apaga Supabase local (conserva los datos)                       |
+| Comando                   | Qué hace                                                        |
+| ------------------------- | --------------------------------------------------------------- |
+| `npm run mobile`          | Arranca la app para Expo Go                                     |
+| `npm run web`             | Abre la app en el navegador                                     |
+| `npm run build:web`       | Genera la web para publicar, en `apps/mobile/dist`              |
+| `npm run check`           | Revisa formato, ESLint, tipos y pruebas. Correlo antes de subir |
+| `npm run test`            | Corre las pruebas de la app                                     |
+| `npm run format`          | Corrige el formato con Prettier                                 |
+| `npm run db:start`        | Levanta Supabase local                                          |
+| `npm run db:status`       | Muestra las URLs y claves locales                               |
+| `npm run db:reset`        | Borra la base local y vuelve a aplicar las migraciones          |
+| `npm run db:test`         | Prueba las tablas y sus permisos en la base local               |
+| `npm run functions:serve` | Corre las Edge Functions en tu computadora                      |
+| `npm run db:stop`         | Apaga Supabase local (conserva los datos)                       |
 
 Con Supabase corriendo, el panel para ver la base está en <http://127.0.0.1:54323> y los mails de prueba en <http://127.0.0.1:54324>.
 
