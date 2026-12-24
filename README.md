@@ -121,6 +121,12 @@ Las fotos van a un espacio privado de Supabase (`garment-photos`). Si ya tenías
 
 En la base, los outfits se llaman `looks`. Se guardan todos los que la app muestra, y `saved` marca los que elegiste: así se mide cuántos se guardan (la meta del MVP 2 es 1 de cada 3).
 
+### Guardados y usados
+
+La pestaña tiene tres secciones: **Crear**, **Guardados** (separa los que ya usaste de las ideas sin estrenar) y **Usados** (ordenados por más usados o por los que hace más que no te ponés, con lo que más repetís). Dos outfits con las mismas prendas cuentan como el mismo.
+
+«Lo uso hoy» en un outfit anota un uso del outfit (`look_wears`) y uno de cada prenda (`wear_logs`). Al deshacerlo se conservan los usos que marcaste desde la ficha de una prenda y los de otro outfit del mismo día. Los cálculos están en `apps/mobile/src/features/outfits/history.ts`.
+
 ### Con IA
 
 La función `supabase/functions/build-outfits` le pide los outfits a Gemini. Recibe la ocasión, el clima, la prenda fija y lo que escribiste, y le manda a Google los datos de tus prendas (nombre, tipo, color, temporada, estilo y usos) y los outfits que te gustaron. No manda fotos, ni tu nombre, ni tu mail. Antes de mostrar un outfit revisa que las prendas existan y que tenga sentido.

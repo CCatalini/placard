@@ -3,30 +3,45 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { track } from '@/lib/analytics';
 import { supabase } from '@/lib/supabase';
 
-import type { OutfitRequest, Source } from './options';
+import type { Occasion, OutfitRequest, Source, Weather } from './options';
 
-/** An outfit the user saved. In the database, outfits are "looks". */
-export type SavedLook = OutfitRequest & {
+export { isSameOutfit } from './history';
+
+/** An outfit the user saved or wore. In the database, outfits are "looks". */
+export type Look = Omit<OutfitRequest, 'occasion' | 'weather'> & {
+  /** null when she put it together herself. */
+  occasion: Occasion | null;
+  weather: Weather | null;
   id: string;
   garmentIds: string[];
+  saved: boolean;
   liked: boolean;
+  /** The days she wore it. */
+  wornOn: string[];
 };
 
 export type SavedLooks = {
-  looks: SavedLook[];
+  /** Only the saved ones. */
+  looks: Look[];
+  /** Every outfit she wore, saved or not. */
+  worn: Look[];
   /** False until the database can store likes. */
   canLike: boolean;
+  /** False until the database can store the uses of an outfit. */
+  canWear: boolean;
 };
 
-const SAVED_LOOKS_KEY = ['saved-looks'];
+export const SAVED_LOOKS_KEY = ['saved-looks'];
 
 // PostgREST's code for a table it doesn't know.
 const MISSING_TABLE = 'PGRST205';
+// Its code for a table that isn't related to the one asked for.
+const MISSING_RELATION = 'PGRST200';
 // Postgres' code for a column it doesn't have.
 const MISSING_COLUMN = '42703';
 
 /**
- * Saved outfits, newest first. null means that the database doesn't have the
+ * Saved and worn outfits, newest first. null means that the database doesn't have the
  * looks tables yet: outfits work anyway, but can't be saved.
  */
 export function useSavedLooks() {
@@ -93,11 +108,6 @@ export function useLikeLook() {
   });
 }
 
-/** Two outfits with the same garments are the same, in any order. */
-export function isSameOutfit(a: readonly string[], b: readonly string[]): boolean {
-  return a.length === b.length && a.every((id) => b.includes(id));
-}
-
 async function createLooks({
   request,
   source,
@@ -118,41 +128,52 @@ async function createLooks({
   return data as string[];
 }
 
-type LookRow = Pick<OutfitRequest, 'occasion' | 'weather'> & {
+type LookRow = Pick<Look, 'occasion' | 'weather'> & {
   id: string;
   is_rainy: boolean;
+  saved: boolean;
   look_items: { garment_id: string; position: number }[];
   prompt?: string | null;
   liked?: boolean;
+  look_wears?: { worn_on: string }[];
 };
 
-const BASE_COLUMNS = 'id, occasion, weather, is_rainy, look_items(garment_id, position)';
+const BASE_COLUMNS = 'id, occasion, weather, is_rainy, saved, look_items(garment_id, position)';
+const LIKE_COLUMNS = `${BASE_COLUMNS}, prompt, liked`;
+const WEAR_COLUMNS = `${LIKE_COLUMNS}, look_wears(worn_on)`;
 
-function selectSavedLooks(columns: string) {
+function selectLooks(columns: string, filter = 'saved.is.true') {
   return supabase
     .from('looks')
     .select(columns)
-    .eq('saved', true)
+    .or(filter)
     .order('created_at', { ascending: false })
     .overrideTypes<LookRow[], { merge: false }>();
 }
 
 async function fetchSavedLooks(): Promise<SavedLooks | null> {
-  let { data, error } = await selectSavedLooks(`${BASE_COLUMNS}, prompt, liked`);
+  // The app is published before the migrations: each step asks for less.
+  let { data, error } = await selectLooks(WEAR_COLUMNS, 'saved.is.true,look_wears.not.is.null');
+  const canWear = error?.code !== MISSING_RELATION && error?.code !== MISSING_COLUMN;
+  if (!canWear) ({ data, error } = await selectLooks(LIKE_COLUMNS));
   const canLike = error?.code !== MISSING_COLUMN;
-  if (!canLike) ({ data, error } = await selectSavedLooks(BASE_COLUMNS));
+  if (!canLike) ({ data, error } = await selectLooks(BASE_COLUMNS));
   if (error?.code === MISSING_TABLE) return null;
   if (error) throw error;
   const looks = data!.map(
-    ({ id, occasion, weather, is_rainy, look_items, prompt = null, liked = false }) => ({
-      id,
-      occasion,
-      weather,
+    ({ is_rainy, look_items, prompt = null, liked = false, look_wears = [], ...look }) => ({
+      ...look,
       isRainy: is_rainy,
       prompt,
       liked,
       garmentIds: look_items.sort((a, b) => a.position - b.position).map((item) => item.garment_id),
+      wornOn: look_wears.map(({ worn_on }) => worn_on),
     }),
   );
-  return { looks, canLike };
+  return {
+    looks: looks.filter(({ saved }) => saved),
+    worn: looks.filter(({ wornOn }) => wornOn.length > 0),
+    canLike,
+    canWear,
+  };
 }

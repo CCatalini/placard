@@ -16,7 +16,8 @@ export function describeUsage({ wearCount, lastWornOn }: Usage, today: string): 
   return `${times}. Último uso: ${describeDay(lastWornOn, today)}.`;
 }
 
-function describeDay(day: string, today: string): string {
+/** "hoy", "ayer" or "hace 5 días". */
+export function describeDay(day: string, today: string): string {
   const days = daysBetween(day, today);
   if (days <= 0) return 'hoy';
   if (days === 1) return 'ayer';

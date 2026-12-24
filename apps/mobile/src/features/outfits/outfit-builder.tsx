@@ -346,6 +346,7 @@ function SuggestedOutfit({
       title={title}
       garments={garments}
       today={today}
+      lookId={lookId ?? savedLook?.id}
       reason={outfit.reason}
       notes={outfit.notes}
       save={

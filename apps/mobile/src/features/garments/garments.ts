@@ -48,7 +48,7 @@ export type Garment = GarmentWithThumb & Usage;
 
 const GARMENTS_KEY = ['garments'];
 // Apart from the garments, so logging a use doesn't download the photos again.
-const USAGE_KEY = ['garment-usage'];
+export const USAGE_KEY = ['garment-usage'];
 // Apart too: only needed when adding garments.
 const EMBEDDINGS_KEY = ['garment-embeddings'];
 // The app is published before the migrations: until add_smart_upload is applied,
@@ -199,44 +199,6 @@ export function useSetWorn(garmentId: string) {
       return queryClient.invalidateQueries({ queryKey: USAGE_KEY });
     },
   });
-}
-
-/**
- * Logs a use today of every garment of an outfit. Returns the ones that weren't
- * logged yet, so undoing it doesn't take away a use logged before.
- */
-export function useWearOutfit(garmentIds: string[]) {
-  const queryClient = useQueryClient();
-  const refreshUsage = () => queryClient.invalidateQueries({ queryKey: USAGE_KEY });
-  const wear = useMutation({
-    mutationFn: async (day: string) => {
-      const { data, error } = await supabase
-        .from('wear_logs')
-        .upsert(
-          garmentIds.map((garment_id) => ({ garment_id, worn_on: day })),
-          { onConflict: 'garment_id,worn_on', ignoreDuplicates: true },
-        )
-        .select('id')
-        .overrideTypes<{ id: string }[], { merge: false }>();
-      if (error) throw error;
-      return data.map(({ id }) => id);
-    },
-    onSuccess: () => {
-      track('worn_today', { from: 'outfit' });
-      return refreshUsage();
-    },
-  });
-  const undo = useMutation({
-    mutationFn: async (logIds: string[]) => {
-      const { error } = await supabase.from('wear_logs').delete().in('id', logIds);
-      if (error) throw error;
-    },
-    onSuccess: async () => {
-      await refreshUsage();
-      wear.reset();
-    },
-  });
-  return { wear, undo };
 }
 
 async function fetchGarments(): Promise<GarmentWithThumb[]> {

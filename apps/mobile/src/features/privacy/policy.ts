@@ -32,7 +32,7 @@ export const POLICY: Section[] = [
     items: [
       'Tu nombre y tu mail. La contraseña se guarda cifrada y nadie puede leerla. Si entrás con Google, recibimos los datos básicos de tu perfil: nombre, mail y foto.',
       'Las prendas que cargás: la foto ya recortada, el nombre, el tipo, el color, la temporada y el estilo. También unos números que resumen cómo se ve, para avisarte si la cargás dos veces, y qué datos sugirió la IA.',
-      'Qué días usaste cada prenda, los outfits que te armamos, los que guardaste y los que te gustaron.',
+      'Qué días usaste cada prenda y cada outfit, los outfits que te armamos, los que guardaste y los que te gustaron.',
       'Lo que escribís cuando pedís un outfit a la IA, y cuántas veces por día la usás.',
     ],
     paragraphs: [

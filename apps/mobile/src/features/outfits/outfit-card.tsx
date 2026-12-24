@@ -3,28 +3,42 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { FormMessage } from '@/components/form-message';
-import { type Garment, useWearOutfit } from '@/features/garments/garments';
+import type { Garment } from '@/features/garments/garments';
 import { FRAME_ASPECT_RATIO } from '@/lib/photo/crop';
 import { colors, fonts } from '@/lib/theme';
 
-type Props = {
-  /** "Outfit 1", or what a saved one was for. */
+import { describeOutfitUsage, getHistory } from './history';
+import { useSavedLooks } from './looks';
+import { type LookSource, useWearOutfit } from './wear';
+
+type ActionsProps = LookSource & {
+  /** Tells screen readers which outfit it is. */
   title: string;
   garments: Garment[];
   today: string;
-  reason?: string | null;
-  notes?: string[];
   /** Missing when outfits can't be saved. */
   save?: { isSaved: boolean; isPending: boolean; isError: boolean; onToggle: () => void };
   /** Missing when likes can't be stored. */
   like?: { isLiked: boolean; isPending: boolean; isError: boolean; onToggle: () => void };
 };
 
-export function OutfitCard({ title, garments, today, reason, notes = [], save, like }: Props) {
-  const { wear, undo } = useWearOutfit(garments.map(({ id }) => id));
-  const isWornToday = garments.every(({ lastWornOn }) => lastWornOn === today);
-  const addedLogs = wear.data ?? [];
-  const canUndo = isWornToday && addedLogs.length > 0;
+type Props = ActionsProps & {
+  reason?: string | null;
+  notes?: string[];
+};
+
+/** The title is "Outfit 1", or what a saved one was for. */
+export function OutfitCard({ reason, notes = [], ...actions }: Props) {
+  const { title, garments, today } = actions;
+  const { data: saved } = useSavedLooks();
+  const usage = describeOutfitUsage(
+    getHistory(
+      saved?.worn ?? [],
+      garments.map(({ id }) => id),
+      today,
+    ),
+    today,
+  );
 
   return (
     <View role="group" aria-label={title} style={styles.card}>
@@ -51,6 +65,7 @@ export function OutfitCard({ title, garments, today, reason, notes = [], save, l
           </Pressable>
         ))}
       </View>
+      {usage && <Text style={styles.usage}>{usage}</Text>}
       {reason && <Text style={styles.text}>{reason}</Text>}
       {notes.map((note) => (
         <Text key={note} style={styles.text}>
@@ -58,19 +73,29 @@ export function OutfitCard({ title, garments, today, reason, notes = [], save, l
         </Text>
       ))}
 
+      <OutfitActions {...actions} />
+    </View>
+  );
+}
+
+/** "Lo uso hoy", "Guardar" and "Me gusta" of an outfit. */
+export function OutfitActions({ title, garments, today, save, like, ...source }: ActionsProps) {
+  const wear = useWearOutfit(garments, today, source);
+  return (
+    <>
       <View style={styles.actions}>
         <View style={styles.action}>
-          {isWornToday && !canUndo ? (
+          {wear.isWornToday && !wear.canUndo ? (
             <Text role="status" style={styles.worn}>
               Lo usás hoy
             </Text>
           ) : (
             <Button
-              label={canUndo ? 'Hoy no lo uso' : 'Lo uso hoy'}
-              aria-label={`${canUndo ? 'Hoy no lo uso' : 'Lo uso hoy'}: ${title}`}
-              variant={canUndo ? 'secondary' : 'primary'}
-              isLoading={wear.isPending || undo.isPending}
-              onPress={() => (canUndo ? undo.mutate(addedLogs) : wear.mutate(today))}
+              label={wear.canUndo ? 'Hoy no lo uso' : 'Lo uso hoy'}
+              aria-label={`${wear.canUndo ? 'Hoy no lo uso' : 'Lo uso hoy'}: ${title}`}
+              variant={wear.canUndo ? 'secondary' : 'primary'}
+              isLoading={wear.isPending}
+              onPress={wear.toggle}
             />
           )}
         </View>
@@ -97,10 +122,10 @@ export function OutfitCard({ title, garments, today, reason, notes = [], save, l
           </View>
         )}
       </View>
-      {(wear.isError || undo.isError || save?.isError || like?.isError) && (
+      {(wear.isError || save?.isError || like?.isError) && (
         <FormMessage text="No pude guardar el cambio. Fijate la conexión y probá de nuevo." />
       )}
-    </View>
+    </>
   );
 }
 
@@ -118,6 +143,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.pink,
   },
   name: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: colors.wine },
+  usage: { fontFamily: fonts.bodyStrong, fontSize: 15, lineHeight: 22, color: colors.cherry },
   text: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: colors.wine },
   // On narrow phones the buttons go one below the other.
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
