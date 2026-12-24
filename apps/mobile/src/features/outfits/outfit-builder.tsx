@@ -9,20 +9,27 @@ import type { Garment } from '@/features/garments/garments';
 import { track } from '@/lib/analytics';
 import { colors, fonts } from '@/lib/theme';
 
-import { buildOutfitsWithAi, useIsAiAvailable } from './ai';
+import {
+  AiOutfitsError,
+  type AiProblem,
+  buildOutfitsWithAi,
+  type MoreOutfits,
+  useAiStatus,
+  useRefreshAiStatus,
+} from './ai';
+import { DirectionForm } from './direction-form';
 import { isSameOutfit, type SavedLooks, useLikeLook, useRecordLooks, useSaveLook } from './looks';
 import {
+  DAILY_AI_OUTFITS,
   describeRequest,
   getUsualWeather,
   MAX_PROMPT_LENGTH,
   OCCASIONS,
   type OutfitRequest,
-  type Source,
-  SOURCES,
   WEATHERS,
 } from './options';
 import { OutfitCard } from './outfit-card';
-import { buildOutfits, canBuildOutfit, type Outfit, OUTFITS_PER_ROUND } from './rules';
+import { canBuildOutfit, type Outfit } from './rules';
 
 type Props = {
   garments: Garment[];
@@ -32,28 +39,46 @@ type Props = {
   onClearFixed: () => void;
   /** null when outfits can't be saved. */
   saved: SavedLooks | null;
+  /** Opens the way to build outfits by hand, offered when the AI can't help. */
+  onBuildManually?: () => void;
 };
 
-/** An outfit on screen. The request is what its builder took into account. */
-type Suggestion = Outfit<Garment> & { source: Source; request: OutfitRequest };
+/** An outfit on screen, with the request that it answers. */
+type Suggestion = Outfit<Garment> & { request: OutfitRequest };
 
-export function OutfitBuilder({ garments, today, fixed, onClearFixed, saved }: Props) {
+const PROBLEM_MESSAGES: Record<AiProblem, string> = {
+  daily_limit: `Ya usaste tus ${DAILY_AI_OUTFITS} pedidos de hoy. Mañana tenés más.`,
+  rate_limited:
+    'La IA llegó al límite del plan gratis de Google. Probá en un minuto; si sigue igual, mañana se renueva. Este intento no te cuenta.',
+  timeout: 'La IA tardó demasiado en contestar. Probá de nuevo: este intento no te cuenta.',
+  no_result:
+    'No encontré outfits que cumplan con lo que pediste. Probá pedirlo de otra manera: este intento no te cuenta.',
+  unavailable: 'La IA no pudo contestar. Probá de nuevo en un rato: este intento no te cuenta.',
+};
+
+/** Outfits chosen by the AI: three for what she asks, and two more for each direction she gives. */
+export function OutfitBuilder({
+  garments,
+  today,
+  fixed,
+  onClearFixed,
+  saved,
+  onBuildManually,
+}: Props) {
   const [request, setRequest] = useState<OutfitRequest>({
     occasion: 'uni',
     weather: getUsualWeather(today),
     isRainy: false,
     prompt: null,
   });
-  const isAiAvailable = useIsAiAvailable();
-  const [preferredSource, setPreferredSource] = useState<Source>('ai');
-  const source = isAiAvailable ? preferredSource : 'rules';
+  const status = useAiStatus();
+  const refreshStatus = useRefreshAiStatus();
   /** Every outfit shown for the request, oldest first. null while choosing it. */
   const [shown, setShown] = useState<Suggestion[] | null>(null);
-  const [hasMore, setHasMore] = useState(true);
   const [lookIds, setLookIds] = useState<ReadonlyMap<Suggestion, string>>(new Map());
   const [isThinking, setIsThinking] = useState(false);
-  /** Why the last ones were built with the rules, when she had asked for AI. */
-  const [aiProblem, setAiProblem] = useState<'unavailable' | 'empty' | null>(null);
+  /** Why the last request gave no outfits. */
+  const [problem, setProblem] = useState<AiProblem | null>(null);
   /** To ignore an answer of the AI that arrives after changing the request. */
   const latestRound = useRef(0);
   const recordLooks = useRecordLooks();
@@ -78,59 +103,72 @@ export function OutfitBuilder({ garments, today, fixed, onClearFixed, saved }: P
     );
   }
 
-  async function showMore(previous: Suggestion[]) {
-    const round = ++latestRound.current;
-    setAiProblem(null);
-    if (source === 'ai') {
-      setShown(previous);
-      setIsThinking(true);
-      try {
-        const asked = { ...request, prompt: request.prompt?.trim() || null };
-        const outfits = await buildOutfitsWithAi(garments, asked, { fixedId, shown: previous });
-        if (round !== latestRound.current) return;
-        if (outfits.length > 0) {
-          add(previous, outfits, 'ai', asked);
-          setHasMore(true);
-          return;
-        }
-        setAiProblem('empty');
-      } catch {
-        // No connection, no quota left or a bad answer: the rules always work.
-        if (round !== latestRound.current) return;
-        setAiProblem('unavailable');
-      } finally {
-        if (round === latestRound.current) setIsThinking(false);
-      }
-    }
-    const outfits = buildOutfits(garments, request, { today, fixedId, shown: previous });
-    add(previous, outfits, 'rules', { ...request, prompt: null });
-    setHasMore(outfits.length === OUTFITS_PER_ROUND);
+  const manualButton = onBuildManually && (
+    <Button label="Armarlo yo" variant="secondary" onPress={onBuildManually} />
+  );
+
+  if (status.isPending) return <ActivityIndicator color={colors.cherry} />;
+  if (!status.data?.available) {
+    return (
+      <>
+        <EmptyState
+          icon="sparkles-outline"
+          title="La IA no está disponible"
+          text="No me pude conectar con la IA para armarte outfits. Probá de nuevo en un rato."
+        />
+        <Button
+          label="Probar de nuevo"
+          isLoading={status.isFetching}
+          onPress={() => status.refetch()}
+        />
+        {manualButton}
+      </>
+    );
   }
 
-  function add(
-    previous: Suggestion[],
-    outfits: Outfit<Garment>[],
-    builtBy: Source,
-    asked: OutfitRequest,
-  ) {
-    const suggestions = outfits.map((outfit) => ({ ...outfit, source: builtBy, request: asked }));
-    setShown([...previous, ...suggestions]);
-    track('outfits_built', { source: builtBy, count: suggestions.length });
-    if (saved && suggestions.length > 0) void record(suggestions, builtBy, asked);
+  const { remaining } = status.data;
+  const isOutOfRequests = remaining === 0;
+
+  /** more is null for the first ones. */
+  async function build(previous: Suggestion[], more: MoreOutfits | null) {
+    const round = ++latestRound.current;
+    const asked = { ...request, prompt: request.prompt?.trim() || null };
+    setProblem(null);
+    setIsThinking(true);
+    setShown(previous);
+    try {
+      const outfits = await buildOutfitsWithAi(garments, asked, {
+        fixedId,
+        shown: previous,
+        more,
+      });
+      if (round !== latestRound.current) return;
+      const suggestions = outfits.map((outfit) => ({ ...outfit, request: asked }));
+      setShown([...previous, ...suggestions]);
+      track('outfits_built', { source: 'ai', count: suggestions.length });
+      if (saved) void record(suggestions, asked);
+    } catch (error) {
+      if (round !== latestRound.current) return;
+      setProblem(error instanceof AiOutfitsError ? error.problem : 'unavailable');
+    } finally {
+      if (round === latestRound.current) setIsThinking(false);
+      void refreshStatus();
+    }
   }
 
   function changeRequest() {
     // Whatever the AI is still working on is no longer wanted.
     latestRound.current++;
     setIsThinking(false);
+    setProblem(null);
     setShown(null);
   }
 
-  async function record(outfits: Suggestion[], builtBy: Source, asked: OutfitRequest) {
+  async function record(outfits: Suggestion[], asked: OutfitRequest) {
     try {
       const ids = await recordLooks.mutateAsync({
         request: asked,
-        source: builtBy,
+        source: 'ai',
         outfits: outfits.map((outfit) => outfit.garments.map(({ id }) => id)),
       });
       setLookIds((current) => {
@@ -152,6 +190,18 @@ export function OutfitBuilder({ garments, today, fixed, onClearFixed, saved }: P
             <Button label="Quitar" variant="link" onPress={onClearFixed} />
           </View>
         )}
+        <View style={styles.prompt}>
+          <TextField
+            label="¿Qué tenés ganas de ponerte? (opcional)"
+            placeholder="Algo cómodo, sin jean…"
+            value={request.prompt ?? ''}
+            onChangeText={(prompt) => setRequest({ ...request, prompt })}
+            maxLength={MAX_PROMPT_LENGTH}
+            autoCorrect
+            spellCheck
+          />
+          <Text style={styles.hint}>La IA es de Google. No escribas datos personales.</Text>
+        </View>
         <OptionGroup
           label="¿Para qué?"
           options={OCCASIONS}
@@ -171,29 +221,13 @@ export function OutfitBuilder({ garments, today, fixed, onClearFixed, saved }: P
           onToggle={() => setRequest({ ...request, isRainy: !request.isRainy })}
           multiple
         />
-        {isAiAvailable && (
-          <OptionGroup
-            label="¿Cómo los armo?"
-            options={SOURCES}
-            selected={[source]}
-            onToggle={setPreferredSource}
-          />
-        )}
-        {source === 'ai' && (
-          <View style={styles.prompt}>
-            <TextField
-              label="¿Querés algo en especial? (opcional)"
-              placeholder="Algo cómodo, sin jean…"
-              value={request.prompt ?? ''}
-              onChangeText={(prompt) => setRequest({ ...request, prompt })}
-              maxLength={MAX_PROMPT_LENGTH}
-              autoCorrect
-              spellCheck
-            />
-            <Text style={styles.hint}>La IA es de Google. No escribas datos personales.</Text>
-          </View>
-        )}
-        <Button label="Armar outfits" onPress={() => showMore([])} />
+        <Button
+          label="Armar 3 outfits"
+          disabled={isOutOfRequests}
+          onPress={() => build([], null)}
+        />
+        <RequestsLeft remaining={remaining} />
+        {isOutOfRequests && manualButton}
       </View>
     );
   }
@@ -202,10 +236,7 @@ export function OutfitBuilder({ garments, today, fixed, onClearFixed, saved }: P
     <>
       <View style={styles.request}>
         <Text style={styles.text}>
-          {describeRequest({
-            ...request,
-            prompt: source === 'ai' ? request.prompt?.trim() || null : null,
-          })}
+          {describeRequest({ ...request, prompt: request.prompt?.trim() || null })}
           {fixed && ` · Con «${fixed.title}»`}
         </Text>
         <Button label="Cambiar" variant="link" onPress={changeRequest} />
@@ -225,28 +256,52 @@ export function OutfitBuilder({ garments, today, fixed, onClearFixed, saved }: P
           isRecording={recordLooks.isPending && !lookIds.has(outfit)}
         />
       ))}
-      {aiProblem && (
-        <Text role="status" style={styles.end}>
-          {aiProblem === 'empty'
-            ? 'La IA no encontró más combinaciones, así que sigo sin ella.'
-            : 'La IA no está disponible ahora, así que sigo sin ella.'}
-          {request.prompt?.trim() && ' No puedo tener en cuenta lo que escribiste.'}
+      {problem && (
+        <Text role="alert" style={styles.end}>
+          {PROBLEM_MESSAGES[problem]}
         </Text>
       )}
-      {isThinking ? (
+      {isThinking && (
         <View role="status" style={styles.thinking}>
           <ActivityIndicator color={colors.cherry} />
           <Text style={styles.end}>Buscando combinaciones en tu placard…</Text>
         </View>
-      ) : hasMore ? (
-        <Button label="Armame otros" variant="secondary" onPress={() => showMore(shown)} />
-      ) : (
-        <Text role="status" style={styles.end}>
-          Estos son todos los que puedo armar con lo que elegiste. Probá con otra ocasión o cargá
-          más prendas.
-        </Text>
       )}
+      {shown.length > 0 ? (
+        // Hidden and not removed, to keep what she wrote if the AI fails.
+        <View style={[styles.more, isThinking && styles.hidden]}>
+          <DirectionForm
+            // Starts blank after each round.
+            key={shown.length}
+            garments={garments}
+            today={today}
+            disabled={isOutOfRequests}
+            onSubmit={(more) => build(shown, more)}
+          />
+          {!problem && <RequestsLeft remaining={remaining} />}
+        </View>
+      ) : (
+        !isThinking && (
+          <Button
+            label="Probar de nuevo"
+            disabled={isOutOfRequests}
+            onPress={() => build([], null)}
+          />
+        )
+      )}
+      {!isThinking && (problem || isOutOfRequests) && manualButton}
     </>
+  );
+}
+
+function RequestsLeft({ remaining }: { remaining: number | null }) {
+  if (remaining === null) return null;
+  return (
+    <Text style={[styles.hint, styles.centered]}>
+      {remaining === 0
+        ? `Ya usaste tus ${DAILY_AI_OUTFITS} pedidos de hoy. Mañana tenés más.`
+        : `Te ${remaining === 1 ? 'queda 1 pedido' : `quedan ${remaining} pedidos`} de ${DAILY_AI_OUTFITS} para hoy.`}
+    </Text>
   );
 }
 
@@ -283,7 +338,7 @@ function SuggestedOutfit({
   function toggleSaved() {
     if (savedLook) saveLook.mutate({ id: savedLook.id, saved: false });
     else if (lookId) saveLook.mutate({ id: lookId, saved: true });
-    else saveLook.mutate({ request: outfit.request, source: outfit.source, garmentIds });
+    else saveLook.mutate({ request: outfit.request, source: 'ai', garmentIds });
   }
 
   return (
@@ -329,6 +384,9 @@ const styles = StyleSheet.create({
   },
   prompt: { gap: 6 },
   hint: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: colors.wine },
+  centered: { textAlign: 'center' },
+  more: { gap: 12 },
+  hidden: { display: 'none' },
   thinking: { gap: 10, paddingVertical: 24 },
   request: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   text: {

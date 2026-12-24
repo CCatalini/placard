@@ -16,6 +16,8 @@ export default aiEndpoint({
         ],
         schema: ANALYSIS_SCHEMA,
         timeoutMs: 20_000,
+        // Several photos in a row go over the free limit of the other model.
+        prefer: 'lite',
       }),
     ),
 });

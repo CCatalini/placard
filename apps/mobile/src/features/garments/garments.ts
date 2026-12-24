@@ -111,6 +111,11 @@ export function useCreateGarment(userId: string) {
   });
 }
 
+/** Whether a garment couldn't be saved because the user already has all that the free version allows. */
+export function isGarmentLimitError(error: unknown): boolean {
+  return (error as { message?: unknown } | null)?.message === 'garment_limit';
+}
+
 /** What each garment looks like, by its id. Garments without a cutout aren't there. */
 export function useGarmentEmbeddings() {
   return useQuery({ queryKey: EMBEDDINGS_KEY, queryFn: fetchEmbeddings, staleTime: Infinity });

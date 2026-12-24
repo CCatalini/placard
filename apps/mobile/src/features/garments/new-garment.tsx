@@ -24,10 +24,12 @@ import { GarmentDetailsForm } from './garment-details-form';
 import {
   type Garment,
   type GarmentDetails,
+  isGarmentLimitError,
   useCreateGarment,
   useGarmentEmbeddings,
   useGarments,
 } from './garments';
+import { LIMIT_MESSAGE } from './options';
 import type { QueuedPhoto, SourcePhoto } from './photo-queue';
 
 const ISSUE_MESSAGES: Record<PhotoIssue, string> = {
@@ -192,9 +194,11 @@ function ConfirmGarment({ source, prepared, analysis, warnings, hasNext, onDone 
         submitLabel={hasNext ? 'Guardar y seguir' : 'Guardar prenda'}
         isSaving={createGarment.isPending}
         error={
-          createGarment.isError
-            ? 'No pude guardar la prenda. Fijate la conexión y probá de nuevo.'
-            : null
+          isGarmentLimitError(createGarment.error)
+            ? LIMIT_MESSAGE
+            : createGarment.isError
+              ? 'No pude guardar la prenda. Fijate la conexión y probá de nuevo.'
+              : null
         }
         onSubmit={save}
       />

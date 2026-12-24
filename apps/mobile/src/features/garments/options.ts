@@ -5,6 +5,11 @@ export type Category = 'top' | 'bottom' | 'dress' | 'outerwear' | 'shoes' | 'acc
 export type Season = 'summer' | 'mid' | 'winter';
 export type Formality = 1 | 2 | 3;
 
+/** Garments per user in the free version. The database enforces it: check_garment_limit. */
+export const MAX_GARMENTS = 50;
+
+export const LIMIT_MESSAGE = `Llegaste a las ${MAX_GARMENTS} prendas de la versión gratis. Para sumar otra, borrá una que ya no uses.`;
+
 export const CATEGORIES: readonly Option<Category>[] = [
   { value: 'top', label: 'Arriba' },
   { value: 'bottom', label: 'Abajo' },

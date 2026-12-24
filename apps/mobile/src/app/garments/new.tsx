@@ -7,7 +7,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/button';
 import { FormMessage } from '@/components/form-message';
 import { isAnalysisAvailable } from '@/features/garments/analysis';
+import { useGarments } from '@/features/garments/garments';
 import { NewGarment } from '@/features/garments/new-garment';
+import { LIMIT_MESSAGE, MAX_GARMENTS } from '@/features/garments/options';
 import { type SourcePhoto, usePhotoQueue } from '@/features/garments/photo-queue';
 import { preloadPhotoChecks } from '@/lib/photo/process-photo';
 import { colors, fonts } from '@/lib/theme';
@@ -26,9 +28,12 @@ export default function NewGarmentScreen() {
   const { photos, add, replace, remove, analyze } = usePhotoQueue();
   const [doneCount, setDoneCount] = useState(0);
   const [message, setMessage] = useState<string | null>(null);
+  const { data: garments } = useGarments();
   const usesAi = useUsesAi();
   const current = photos[0];
   const total = doneCount + photos.length;
+  // Without the list yet, the database still checks the limit when saving.
+  const room = Math.max(0, MAX_GARMENTS - (garments?.length ?? 0) - photos.length);
 
   useEffect(preloadPhotoChecks, []);
 
@@ -47,13 +52,18 @@ export default function NewGarmentScreen() {
       const readable: SourcePhoto[] = assets
         .filter(({ width, height }) => width && height)
         .map(({ uri, width, height }) => ({ uri, size: { width, height } }));
-      const chosen = readable.slice(0, MAX_PHOTOS);
-      readable.slice(MAX_PHOTOS).forEach(({ uri }) => URL.revokeObjectURL(uri));
+      const limit = replacedId === undefined ? Math.min(MAX_PHOTOS, room) : 1;
+      const chosen = readable.slice(0, limit);
+      readable.slice(limit).forEach(({ uri }) => URL.revokeObjectURL(uri));
 
       if (replacedId !== undefined && chosen[0]) replace(replacedId, chosen[0]);
       else add(chosen);
 
-      if (readable.length > MAX_PHOTOS) {
+      if (readable.length > limit && limit === room) {
+        setMessage(
+          `Tomé ${limit === 1 ? 'la primera' : `las primeras ${limit}`}: con eso llegás a las ${MAX_GARMENTS} prendas de la versión gratis.`,
+        );
+      } else if (readable.length > MAX_PHOTOS) {
         setMessage(`Van de a ${MAX_PHOTOS}. Tomé las primeras; después sumás el resto.`);
       } else if (assets.length > readable.length) {
         setMessage(
@@ -128,14 +138,23 @@ export default function NewGarmentScreen() {
                 ropa.
               </Text>
             )}
-            <View style={styles.actions}>
-              <Button label="Sacar foto" onPress={() => pickPhotos('camera')} />
-              <Button
-                label="Elegir varias de la galería"
-                variant="secondary"
-                onPress={() => pickPhotos('library')}
-              />
-            </View>
+            {room > 0 ? (
+              <View style={styles.actions}>
+                {garments && (
+                  <Text style={[styles.note, styles.count]}>
+                    {`Tenés ${garments.length} de ${MAX_GARMENTS} prendas.`}
+                  </Text>
+                )}
+                <Button label="Sacar foto" onPress={() => pickPhotos('camera')} />
+                <Button
+                  label="Elegir varias de la galería"
+                  variant="secondary"
+                  onPress={() => pickPhotos('library')}
+                />
+              </View>
+            ) : (
+              <FormMessage text={LIMIT_MESSAGE} />
+            )}
           </>
         )}
 
@@ -174,6 +193,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.wine,
   },
+  count: { alignSelf: 'center' },
   example: { width: 180, height: 240, borderRadius: 20 },
   tips: { gap: 6 },
   actions: { width: '100%', maxWidth: 360, gap: 12, marginTop: 'auto' },

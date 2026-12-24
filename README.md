@@ -2,7 +2,7 @@
 
 App web instalable de guardarropa inteligente. «Ya tenés con qué».
 
-Estamos en el **MVP 4 (beta cerrada)**, que sale por la web. Ya se puede crear una cuenta, cargar varias prendas juntas a partir de sus fotos, buscarlas y filtrarlas, ver las olvidadas, marcar «Lo uso hoy» en la ficha de cada una y ver en Resumen cuánto usás tu ropa. La pestaña Outfits arma conjuntos con tus prendas según la ocasión y el clima, con reglas o con IA. Quien entra por primera vez ve una bienvenida, y desde Resumen, en «Tu cuenta», puede leer la política de privacidad y borrar su cuenta.
+Estamos en el **MVP 4 (beta cerrada)**, que sale por la web. Ya se puede crear una cuenta, cargar varias prendas juntas a partir de sus fotos, buscarlas y filtrarlas, ver las olvidadas, marcar «Lo uso hoy» en la ficha de cada una y ver en Resumen cuánto usás tu ropa. La pestaña Outfits arma conjuntos con tus prendas según lo que pidas, la ocasión y el clima, con IA. Quien entra por primera vez ve una bienvenida, y desde Resumen, en «Tu cuenta», puede leer la política de privacidad y borrar su cuenta.
 
 ## Estructura
 
@@ -103,6 +103,8 @@ Todos los comandos van desde la raíz del repositorio.
 
 ## Probar la carga de fotos
 
+La versión gratis permite 50 prendas por usuaria. Lo controla la base (`check_garment_limit`).
+
 Con `npm run web` andando, entrá con tu cuenta y tocá **Sumar** en la pestaña Placard. Podés elegir hasta 20 fotos juntas. A cada una le pasa esto:
 
 1. **En el teléfono, sin mandar la foto a ningún lado:** avisa si no se ve una prenda o si salió movida, oscura o con mucha luz; le saca el fondo, la centra y mide el color. Son modelos gratis; [acá](apps/mobile/public/models/README.md) está de dónde salen. El código está en `apps/mobile/src/lib/photo`.
@@ -117,15 +119,15 @@ Las fotos van a un espacio privado de Supabase (`garment-photos`). Si ya tenías
 
 ## Cómo se arman los outfits
 
-Las reglas están en `apps/mobile/src/features/outfits/rules.ts`. Cada outfit es un vestido, o una prenda de arriba y una de abajo, más calzado, abrigo y accesorio si corresponden. Primero van las prendas menos usadas que sirven para el clima y la ocasión. Las que no tienen temporada o estilo cargados también entran.
-
 En la base, los outfits se llaman `looks`. Se guardan todos los que la app muestra, y `saved` marca los que elegiste: así se mide cuántos se guardan (la meta del MVP 2 es 1 de cada 3).
 
 ### Con IA
 
 La función `supabase/functions/build-outfits` le pide los outfits a Gemini. Recibe la ocasión, el clima, la prenda fija y lo que escribiste, y le manda a Google los datos de tus prendas (nombre, tipo, color, temporada, estilo y usos) y los outfits que te gustaron. No manda fotos, ni tu nombre, ni tu mail. Antes de mostrar un outfit revisa que las prendas existan y que tenga sentido.
 
-La app ofrece la IA solo cuando la función está publicada y tiene la clave. Si la IA falla, tarda demasiado o llega a su límite, los outfits salen con las reglas. Hay un tope de 30 pedidos por persona y por día (`dailyLimit`).
+El primer pedido da 3 outfits. Para pedir 2 más hay que elegir o escribir una indicación (reusar prendas, ropa de esta semana, ropa sin usar hace más de un mes, y otras). Cada pedido cuenta como uno de los 10 por persona y por día (`dailyLimit`); los que fallan no cuentan. Si la IA falla, la app dice por qué.
+
+La función prueba primero con `gemini-3.8-flash` y, si está saturado o sin cupo, con `gemini-3.5-flash-lite`. El plan gratis de Google permite cerca de 20 pedidos por día con el primero y 500 con el segundo, para todas las usuarias juntas. Google no publica esos números: los tuyos están en <https://aistudio.google.com/rate-limit>.
 
 **Activarla en la nube** (una sola vez):
 
@@ -144,7 +146,7 @@ En el plan gratis, Google puede usar lo que recibe, fotos incluidas, para mejora
 
 **Probarla en tu computadora:** copiá `supabase/functions/.env.example` como `.env`, completá la clave y corré `npm run functions:serve` con Supabase andando.
 
-**Comparar con las reglas:** en Supabase, en **Table Editor**, abrí la vista `look_results`. Muestra cuántos outfits de cada tipo se vieron, se guardaron y gustaron. La meta del MVP 2 es que `saved_percent` pase de 33 y que `ai` le gane a `rules`.
+**Ver si la IA acierta:** en Supabase, en **Table Editor**, abrí la vista `look_results`. Muestra cuántos outfits de cada tipo se vieron, se guardaron y gustaron. La meta del MVP 2 es que `saved_percent` pase de 33. Los de `rules` son de cuando la app también armaba outfits con reglas.
 
 ## Beta cerrada
 

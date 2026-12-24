@@ -4,7 +4,14 @@
 import { AiError } from './errors.ts';
 
 const API_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
-const DEFAULT_MODEL = 'gemini-3.8-flash';
+
+// Flash chooses better, but its free plan allows about 20 requests a day for the
+// whole project, and it is often overloaded (HTTP 503). Lite allows about 500.
+const FLASH = 'gemini-3.8-flash';
+const LITE = 'gemini-3.5-flash-lite';
+
+// Part of the time that the first model can take, so the second one has a chance.
+const FIRST_MODEL_SHARE = 0.6;
 
 export type GeminiPart =
   | { type: 'text'; text: string }
@@ -17,7 +24,10 @@ type JsonRequest = {
   input: GeminiPart[];
   /** JSON Schema of the answer. Gemini follows its shape; the values still need checking. */
   schema: Record<string, unknown>;
+  /** For all the attempts together. */
   timeoutMs?: number;
+  /** Which model goes first. The other one answers if it can't. */
+  prefer?: 'flash' | 'lite';
   thinkingLevel?: 'low' | 'medium' | 'high';
 };
 
@@ -25,14 +35,29 @@ export function isGeminiConfigured(): boolean {
   return Boolean(Deno.env.get('GEMINI_API_KEY'));
 }
 
-/** Asks for an answer in JSON. Throws AiError when there is none. */
+/** Asks for an answer in JSON. Throws AiError when no model gives one. */
 export async function generateJson({
-  system,
-  input,
-  schema,
   timeoutMs = 25_000,
-  thinkingLevel = 'low',
+  prefer = 'flash',
+  ...request
 }: JsonRequest): Promise<unknown> {
+  const deadline = Date.now() + timeoutMs;
+  const [first, second] = prefer === 'flash' ? [FLASH, LITE] : [LITE, FLASH];
+  try {
+    return await askModel(first, request, timeoutMs * FIRST_MODEL_SHARE);
+  } catch (error) {
+    if (error instanceof AiError && error.code === 'not_configured') throw error;
+    // Why the first one failed is only useful to whoever reads the logs.
+    console.warn(`${first} failed, asking ${second}`, error);
+    return await askModel(second, request, Math.max(1, deadline - Date.now()));
+  }
+}
+
+async function askModel(
+  model: string,
+  { system, input, schema, thinkingLevel = 'low' }: Omit<JsonRequest, 'timeoutMs' | 'prefer'>,
+  timeoutMs: number,
+): Promise<unknown> {
   const key = Deno.env.get('GEMINI_API_KEY');
   if (!key) throw new AiError('not_configured', 'GEMINI_API_KEY is missing');
 
@@ -43,7 +68,7 @@ export async function generateJson({
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
-        model: Deno.env.get('GEMINI_MODEL') || DEFAULT_MODEL,
+        model,
         system_instruction: system,
         input,
         response_format: { type: 'text', mime_type: 'application/json', schema },
@@ -51,7 +76,7 @@ export async function generateJson({
         // By default Google keeps every interaction to continue it later.
         store: false,
       }),
-      signal: AbortSignal.timeout(timeoutMs),
+      signal: AbortSignal.timeout(Math.round(timeoutMs)),
     });
     status = response.status;
     body = await response.text();

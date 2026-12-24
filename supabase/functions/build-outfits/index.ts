@@ -1,6 +1,7 @@
 import type { SupabaseContext } from '@supabase/server';
 
 import { aiEndpoint } from '../_shared/ai-endpoint.ts';
+import { AiError } from '../_shared/errors.ts';
 import { generateJson } from '../_shared/gemini.ts';
 import {
   buildPrompt,
@@ -15,18 +16,21 @@ import {
 /** Builds outfits with the user's garments. Only their details go to Gemini, never the photos. */
 export default aiEndpoint({
   feature: 'outfits',
-  dailyLimit: 30,
+  // The app says this number too: DAILY_AI_OUTFITS in features/outfits/options.ts.
+  dailyLimit: 10,
   handle: async (body, { supabase }) => {
     const request = readRequest(body);
     const [garments, liked] = await Promise.all([fetchGarments(supabase), fetchLiked(supabase)]);
-    const { prompt, codes } = buildPrompt(request, garments, liked, new Date());
+    const { prompt, codes, required } = buildPrompt(request, garments, liked, new Date());
     const answer = await generateJson({
       system: SYSTEM_PROMPT,
       input: [{ type: 'text', text: prompt }],
       schema: OUTFIT_SCHEMA,
+      timeoutMs: 40_000,
     });
-    // Empty when it has no other good combination, or none passed the checks.
-    return { outfits: readAnswer(answer, codes, request) };
+    const outfits = readAnswer(answer, codes, request, required);
+    if (outfits.length === 0) throw new AiError('no_result', JSON.stringify(answer).slice(0, 500));
+    return { outfits };
   },
 });
 
