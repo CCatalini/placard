@@ -51,7 +51,12 @@ export function GoogleSignIn() {
       // Leaves the page and comes back to it with the session.
       const { error: signInError } = await supabase.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: window.location.origin },
+        options: {
+          redirectTo: window.location.origin,
+          // Google keeps its own session, so without this it signs in with the last
+          // account by itself, even after she signs out or deletes her account here.
+          queryParams: { prompt: 'select_account' },
+        },
       });
       if (signInError) throw signInError;
     });
