@@ -7,8 +7,16 @@ import { OptionGroup } from '@/components/option-group';
 import { colors } from '@/lib/theme';
 
 import { ColumnChart } from './column-chart';
-import { type Dashboard, useDashboard } from './dashboard';
-import { describeChange, formatDay, formatNumber, type Period, PERIODS, toShare } from './format';
+import { type Dashboard, useDashboard, useGarmentTotal } from './dashboard';
+import {
+  describeChange,
+  formatAverage,
+  formatDay,
+  formatNumber,
+  type Period,
+  PERIODS,
+  toShare,
+} from './format';
 import { MemberList } from './member-list';
 import { Card, Figure, panelText, Row, Tile } from './panel';
 import { PostHogSection } from './posthog-section';
@@ -28,6 +36,7 @@ export function AdminDashboard() {
       ) : data ? (
         <View style={[styles.content, isPlaceholderData && styles.updating]}>
           <Totals data={data} />
+          <Garments steps={data.steps} />
           <Charts data={data} />
           <PostHogSection period={period} bucketDays={data.bucket_days} />
           <Details data={data} />
@@ -80,6 +89,33 @@ function Totals({ data: { accounts, active, returning, ...data } }: { data: Dash
         <Tile label="Premium" value="0" hint="Todavía no hay plan pago" />
       </Row>
     </>
+  );
+}
+
+/** All the garments there are, whatever the period. */
+function Garments({ steps }: { steps: Dashboard['steps'] }) {
+  const { data: total, isError } = useGarmentTotal();
+  if (isError) return <FormMessage text="No pude contar las prendas. Probá de nuevo en un rato." />;
+  if (total === undefined || total === null) return null;
+  const { joined, garment: owners } = steps;
+  return (
+    <Row>
+      <Tile
+        label="Prendas en total"
+        value={formatNumber(total)}
+        hint={`De ${formatNumber(owners)} ${owners === 1 ? 'cuenta' : 'cuentas'} con alguna prenda. No cuenta las borradas.`}
+      />
+      <Tile
+        label="Promedio por cuenta"
+        value={formatAverage(total, joined) ?? 'Sin datos'}
+        hint="Con todas las cuentas, también las que no cargaron nada"
+      />
+      <Tile
+        label="Promedio de quienes cargaron"
+        value={formatAverage(total, owners) ?? 'Sin datos'}
+        hint="Solo las cuentas con alguna prenda"
+      />
+    </Row>
   );
 }
 

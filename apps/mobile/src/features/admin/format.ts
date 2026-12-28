@@ -32,6 +32,12 @@ export function formatNumber(value: number): string {
   return value.toLocaleString('es-AR');
 }
 
+/** With one decimal: "3,4". null when there is nothing to divide by. */
+export function formatAverage(total: number, count: number): string | null {
+  if (count === 0) return null;
+  return (total / count).toLocaleString('es-AR', { maximumFractionDigits: 1 });
+}
+
 /** "3 más que en los 7 días anteriores". */
 export function describeChange(now: number, before: number, period: Period): string {
   const previous =

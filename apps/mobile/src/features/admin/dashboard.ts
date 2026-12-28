@@ -4,6 +4,9 @@ import { supabase } from '@/lib/supabase';
 
 import type { Period } from './format';
 
+// PostgREST's code for a function it doesn't know.
+const MISSING_FUNCTION = 'PGRST202';
+
 /** What admin_dashboard answers. Totals count every account. */
 export type Dashboard = {
   today: string;
@@ -84,6 +87,19 @@ export function useDashboard(period: Period) {
     },
     // Changing the period keeps the numbers on screen until the new ones arrive.
     placeholderData: keepPreviousData,
+  });
+}
+
+/** Garments of every account. null until the database has the migration that counts them. */
+export function useGarmentTotal() {
+  return useQuery({
+    queryKey: ['admin-garment-total'],
+    queryFn: async (): Promise<number | null> => {
+      const { data, error } = await supabase.rpc('admin_garment_total');
+      if (error?.code === MISSING_FUNCTION) return null;
+      if (error) throw error;
+      return data as number;
+    },
   });
 }
 

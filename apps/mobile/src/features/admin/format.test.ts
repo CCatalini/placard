@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { chartTop, describeChange, formatDay, toShare } from './format';
+import { chartTop, describeChange, formatAverage, formatDay, toShare } from './format';
 
 describe('admin format', () => {
   it('writes days without moving them to another time zone', () => {
@@ -16,6 +16,12 @@ describe('admin format', () => {
   it('has no share of nothing', () => {
     expect(toShare(0, 0)).toBeNull();
     expect(toShare(1, 3)).toBe(33);
+  });
+
+  it('writes averages with one decimal', () => {
+    expect(formatAverage(17, 5)).toBe('3,4');
+    expect(formatAverage(6, 3)).toBe('2');
+    expect(formatAverage(0, 0)).toBeNull();
   });
 
   it('ends the axis in a round number', () => {

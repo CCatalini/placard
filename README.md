@@ -174,7 +174,7 @@ En el plan gratis, Google puede usar lo que recibe, fotos incluidas, para mejora
 
 ## Panel de administración
 
-Está en `/admins` y también en Resumen > **Tu cuenta**, donde el botón aparece solo para administradoras. Muestra cuentas, activas, cuántas vuelven, hasta dónde llega cada una, qué se usó, señales de interés en un plan pago y lo que registró PostHog. A las demás personas esa dirección las lleva al inicio.
+Está en `/admins` y también en Resumen > **Tu cuenta**, donde el botón aparece solo para administradoras. Muestra cuentas, activas, cuántas prendas hay en total y en promedio por cuenta, cuántas vuelven, hasta dónde llega cada una, qué se usó, señales de interés en un plan pago y lo que registró PostHog. A las demás personas esa dirección las lleva al inicio.
 
 **Cómo se protege.** La app y el repositorio son públicos, así que el control está en la base: la función `admin_dashboard` solo le responde a quien está en la tabla `admins`, y a esa tabla no se llega desde la app.
 

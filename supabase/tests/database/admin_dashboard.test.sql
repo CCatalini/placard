@@ -1,10 +1,12 @@
 -- The admin panel: who gets in, and what it tells about each account.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(19);
+select plan(22);
 
 -- The local database may already have accounts: the totals are compared with these.
-create temp table before as select count(*) as accounts from auth.users;
+create temp table before as select
+  (select count(*) from auth.users) as accounts,
+  (select count(*) from public.garments) as garments;
 grant select on before to authenticated;
 
 insert into auth.users (id, email, created_at, raw_user_meta_data) values
@@ -22,12 +24,14 @@ insert into public.garments (user_id, category) values
 set local role anon;
 select throws_ok('select public.admin_dashboard(7)', '42501', null, 'signed out: no panel');
 select throws_ok('select public.is_admin()', '42501', null, 'signed out: cannot even ask');
+select throws_ok('select public.admin_garment_total()', '42501', null, 'signed out: no garments');
 
 -- An ordinary account.
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-0000000000a2", "role": "authenticated"}';
 select is(public.is_admin(), false, 'Ana is not an admin');
 select throws_ok('select public.admin_dashboard(7)', '42501', 'not_admin', 'Ana has no panel');
+select throws_ok('select public.admin_garment_total()', '42501', 'not_admin', 'nor the garments');
 select throws_ok('select * from public.admins', '42501', null, 'nor the list of admins');
 select throws_ok(
   $$insert into public.admins (user_id) values ('00000000-0000-0000-0000-0000000000a2')$$,
@@ -41,6 +45,8 @@ select throws_ok('select public.admin_dashboard(5000)', '22023', 'bad_period', '
 select is(
   (public.admin_dashboard(7) #>> '{accounts,total}')::int,
   (select accounts::int + 3 from before), 'counts every account');
+select is(
+  public.admin_garment_total(), (select garments + 2 from before), 'counts everyone''s garments');
 select is(jsonb_array_length(public.admin_dashboard(7) -> 'series'), 7, 'by day');
 select is(jsonb_array_length(public.admin_dashboard(84) -> 'series'), 12, 'by week');
 select is(
