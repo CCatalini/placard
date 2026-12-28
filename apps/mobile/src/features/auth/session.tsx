@@ -41,9 +41,11 @@ export function SessionProvider({ children }: PropsWithChildren) {
       if (userIdRef.current !== nextUserId) queryClient.clear();
       userIdRef.current = nextUserId;
       // Only with her permission. Without it, nothing is measured.
-      const sharesUsage =
-        nextSession !== null && readPreferences(nextSession.user).sharesUsage === true;
-      setUsageUser(sharesUsage ? nextUserId : null);
+      const preferences = nextSession && readPreferences(nextSession.user);
+      setUsageUser(
+        preferences?.sharesUsage ? nextUserId : null,
+        preferences?.sharesCrashes ?? false,
+      );
       setSession(nextSession);
       setIsLoading(false);
     };

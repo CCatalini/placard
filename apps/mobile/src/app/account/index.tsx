@@ -11,6 +11,7 @@ import { readPreferences, savePreferences } from '@/features/auth/preferences';
 import { useSession } from '@/features/auth/session';
 import { useIsAdmin } from '@/features/admin/dashboard';
 import { useAuthAction } from '@/features/auth/use-auth-action';
+import { POLICY_VERSION } from '@/features/privacy/policy';
 import { isUsageMeasured } from '@/lib/analytics';
 import { supabase } from '@/lib/supabase';
 import { colors, fonts } from '@/lib/theme';
@@ -46,7 +47,9 @@ export default function AccountScreen() {
         <View style={styles.card}>
           <UsageChoice
             value={readPreferences(user).sharesUsage}
-            onChange={(shares_usage) => usage.run(() => savePreferences({ shares_usage }))}
+            onChange={(shares_usage) =>
+              usage.run(() => savePreferences({ shares_usage, privacy_version: POLICY_VERSION }))
+            }
           />
           <FormMessage text={usage.error} />
         </View>

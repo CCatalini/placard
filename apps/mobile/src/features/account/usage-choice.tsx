@@ -21,8 +21,8 @@ export function UsageChoice({ value, onChange }: Props) {
         onToggle={(option) => onChange(option === 'yes')}
       />
       <Text style={styles.hint}>
-        Nos cuenta qué partes de Placard sirven, por ejemplo si guardaste un outfit. Nunca tus
-        fotos, tu nombre ni lo que escribís.
+        Nos cuenta qué partes de Placard sirven, por ejemplo si guardaste un outfit, y si algo
+        falla. Nunca tus fotos, tu nombre ni lo que escribís.
       </Text>
     </View>
   );

@@ -1,7 +1,9 @@
 // Text of the privacy policy. It says what the app does today: when that changes
 // (another service, more data), change it here and give it a new version.
 
-export const POLICY_VERSION = '2026-12-24';
+export const POLICY_VERSION = '2026-12-28';
+/** The first version that says that crashes are recorded. */
+export const CRASHES_POLICY_VERSION = '2026-12-28';
 
 /** Shows a notice at the top. Remove it once the text is approved. */
 export const IS_POLICY_DRAFT = true;
@@ -50,7 +52,7 @@ export const POLICY: Section[] = [
   {
     title: 'Cómo usás la app',
     paragraphs: [
-      'Solo si nos das permiso, registramos con PostHog cuándo abrís la app, cuándo terminás la bienvenida, cuándo sumás una prenda, armás o guardás un outfit y tocás «Lo uso hoy». Va con un código de tu cuenta, sin tu nombre, tu mail, tus fotos ni lo que escribís. Podés cambiar de idea en «Tu cuenta».',
+      'Solo si nos das permiso, registramos con PostHog cuándo abrís la app, cuándo terminás la bienvenida, cuándo sumás una prenda, armás o guardás un outfit y tocás «Lo uso hoy». Si la app falla, también registramos qué tipo de error fue y en qué parte del código pasó, sin el mensaje del error. Va con un código de tu cuenta, sin tu nombre, tu mail, tus fotos ni lo que escribís. Podés cambiar de idea en «Tu cuenta».',
       'Quien administra Placard ve totales de todas las cuentas juntas, por ejemplo cuántas se usaron en la semana o cuántas prendas se sumaron. La actividad de una cuenta en particular la ve solo si diste ese permiso, y con un código, sin tu nombre ni tu mail.',
       'No usamos cookies de publicidad. En tu teléfono guardamos solo lo necesario para que no tengas que entrar cada vez.',
     ],

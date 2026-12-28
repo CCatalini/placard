@@ -17,6 +17,7 @@ const EVENT_LABELS: Record<string, string> = {
   outfits_built: 'Armó outfits con IA',
   outfit_saved: 'Guardó un outfit',
   worn_today: 'Tocó «Lo uso hoy»',
+  $exception: 'Le falló la app',
 };
 
 /** What only PostHog knows: who opens the app, even without doing anything in it. */
